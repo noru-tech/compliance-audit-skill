@@ -45,11 +45,13 @@
     "iso27001_2022": [
       "A.8.32",
       "A.8.4"
-    ]
+    ],
+    "fedramp_20x": []
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "mapping_basis": {
     "soc2": {
@@ -58,7 +60,8 @@
     "iso27001_2022": {
       "A.8.32": "Change management: changes follow a controlled procedure that includes approval.",
       "A.8.4": "Access to source code: write access to the default branch is restricted, so that code changes only by a reviewed merge."
-    }
+    },
+    "fedramp_20x": {}
   },
   "auditor_note": "An auditor typically takes a sample of merged changes from the audit period and asks for the pull request, the approval by someone other than the author, and the passing checks for each. A screenshot or export of the branch protection settings supports the sample.",
   "remediation_hint": "Require at least one approving review on the default branch through branch protection or a ruleset, and keep that setting in code where possible."

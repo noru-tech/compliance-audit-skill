@@ -3,7 +3,7 @@
 // plan: inventory the repository, detect its stack, select the checks that
 // apply, create the run directory, and print the estimate.
 //
-//   node plan.cjs --repo <dir> [--out <dir>] [--frameworks soc2,iso27001_2022]
+//   node plan.cjs --repo <dir> [--out <dir>] [--frameworks soc2,iso27001_2022,fedramp_20x]
 //                 [--soc2-categories security,availability] [--github owner/name|auto]
 //                 [--allow-in-repo]
 
@@ -115,7 +115,7 @@ function main() {
     util.fail('the output directory is inside the audited repository; choose another --out or pass --allow-in-repo');
   }
 
-  const frameworks = (args.frameworks || util.FRAMEWORK_IDS.join(',')).split(',').map((s) => s.trim());
+  const frameworks = (args.frameworks || util.DEFAULT_FRAMEWORK_IDS.join(',')).split(',').map((s) => s.trim());
   for (const id of frameworks) {
     if (!util.FRAMEWORK_IDS.includes(id)) util.fail(`unknown framework "${id}"; known: ${util.FRAMEWORK_IDS.join(', ')}`);
   }

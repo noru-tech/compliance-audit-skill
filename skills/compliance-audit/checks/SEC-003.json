@@ -60,7 +60,8 @@
     "iso27001_2022": [
       "A.8.12",
       "A.5.17"
-    ]
+    ],
+    "fedramp_20x": []
   },
   "mapping_basis": {
     "soc2": {
@@ -69,11 +70,13 @@
     "iso27001_2022": {
       "A.8.12": "Data leakage prevention: a detective measure is applied where sensitive information could leak.",
       "A.5.17": "Authentication information: exposure of secrets is detected."
-    }
+    },
+    "fedramp_20x": {}
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for the secret scanning configuration and for how alerts were handled in the period.",
   "remediation_hint": "Run a secret scanner on every pull request and let it fail the job."

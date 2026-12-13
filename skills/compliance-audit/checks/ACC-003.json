@@ -68,7 +68,8 @@
     "iso27001_2022": [
       "A.8.5",
       "A.5.17"
-    ]
+    ],
+    "fedramp_20x": []
   },
   "mapping_basis": {
     "soc2": {
@@ -77,11 +78,13 @@
     "iso27001_2022": {
       "A.8.5": "Secure authentication: authentication information is protected where it is stored and checked.",
       "A.5.17": "Authentication information: stored passwords are protected."
-    }
+    },
+    "fedramp_20x": {}
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks how passwords are stored and for the password policy, and may ask to see the hashing configuration.",
   "remediation_hint": "Hash passwords with Argon2id or bcrypt and verify with the library's comparison function."

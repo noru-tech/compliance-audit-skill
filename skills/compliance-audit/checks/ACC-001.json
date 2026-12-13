@@ -50,11 +50,15 @@
     "iso27001_2022": [
       "A.8.5",
       "A.8.3"
+    ],
+    "fedramp_20x": [
+      "KSI-IAM-ELP"
     ]
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "mapping_basis": {
     "soc2": {
@@ -63,6 +67,9 @@
     "iso27001_2022": {
       "A.8.5": "Secure authentication: users are authenticated before they reach the application's data.",
       "A.8.3": "Information access restriction: access to information through the application is limited to authorized users."
+    },
+    "fedramp_20x": {
+      "KSI-IAM-ELP": "The indicator asks that each user can reach only the resources they need; a route that serves data without authentication gives access to anyone."
     }
   },
   "auditor_note": "An auditor typically asks how access to the application is restricted to authenticated users, then tests a sample of endpoints or reviews a penetration test report that did.",

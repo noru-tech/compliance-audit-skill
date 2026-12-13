@@ -44,7 +44,8 @@
     ],
     "iso27001_2022": [
       "A.8.9"
-    ]
+    ],
+    "fedramp_20x": []
   },
   "mapping_basis": {
     "soc2": {
@@ -52,11 +53,13 @@
     },
     "iso27001_2022": {
       "A.8.9": "Configuration management: configuration records are stored and protected from unauthorized change."
-    }
+    },
+    "fedramp_20x": {}
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks where infrastructure state is kept and who can read or change it.",
   "remediation_hint": "Declare a remote backend with encryption and locking, and remove any committed state file."

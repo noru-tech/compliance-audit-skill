@@ -51,6 +51,9 @@
     ],
     "iso27001_2022": [
       "A.8.24"
+    ],
+    "fedramp_20x": [
+      "KSI-SVC-SIN"
     ]
   },
   "mapping_basis": {
@@ -59,11 +62,15 @@
     },
     "iso27001_2022": {
       "A.8.24": "Use of cryptography: algorithms and their use follow rules that provide effective protection."
+    },
+    "fedramp_20x": {
+      "KSI-SVC-SIN": "The indicator asks that information is encrypted or otherwise secured; a weak algorithm used for a security purpose undermines that."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for the cryptography policy and the list of algorithms in use.",
   "remediation_hint": "Replace the weak primitive with a current algorithm and a cryptographic random source."

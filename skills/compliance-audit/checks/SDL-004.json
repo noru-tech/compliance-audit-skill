@@ -65,7 +65,8 @@
     "iso27001_2022": [
       "A.8.28",
       "A.8.26"
-    ]
+    ],
+    "fedramp_20x": []
   },
   "mapping_basis": {
     "soc2": {
@@ -74,11 +75,13 @@
     "iso27001_2022": {
       "A.8.28": "Secure coding: input is validated before it is used.",
       "A.8.26": "Application security requirements: the application enforces its input requirements."
-    }
+    },
+    "fedramp_20x": {}
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks how the application protects against malformed and malicious input, and reviews the secure coding standard and a penetration test report.",
   "remediation_hint": "Validate the body, query and path parameters of every state-changing route against a schema and reject what does not match."

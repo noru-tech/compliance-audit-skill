@@ -51,11 +51,15 @@
     ],
     "iso27001_2022": [
       "A.8.24"
+    ],
+    "fedramp_20x": [
+      "KSI-SVC-SIN"
     ]
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "mapping_basis": {
     "soc2": {
@@ -63,6 +67,9 @@
     },
     "iso27001_2022": {
       "A.8.24": "Use of cryptography: cryptography, including key management, is applied to protect stored information."
+    },
+    "fedramp_20x": {
+      "KSI-SVC-SIN": "The indicator asks that information is encrypted or otherwise secured from unwanted access; encryption at rest on data stores is part of that."
     }
   },
   "auditor_note": "An auditor typically asks for the encryption settings of each production data store, as configuration or as a console export, and for how keys are managed.",

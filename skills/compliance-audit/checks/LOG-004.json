@@ -53,6 +53,9 @@
     ],
     "iso27001_2022": [
       "A.8.16"
+    ],
+    "fedramp_20x": [
+      "KSI-MLA-RVL"
     ]
   },
   "mapping_basis": {
@@ -61,11 +64,15 @@
     },
     "iso27001_2022": {
       "A.8.16": "Monitoring activities: systems are monitored for anomalous behaviour and action is taken."
+    },
+    "fedramp_20x": {
+      "KSI-MLA-RVL": "The indicator asks that logs are reviewed persistently; alert rules defined in code are automated review of the signals they cover."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for the alert definitions, who receives them, and a sample of alerts with their follow-up.",
   "remediation_hint": "Define alerts for error rate, availability and at least one security signal, with a notification destination, in code."

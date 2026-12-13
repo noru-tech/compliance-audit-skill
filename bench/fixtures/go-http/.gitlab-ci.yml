@@ -1,0 +1,94 @@
+stages:
+  - test
+  - scan
+  - build
+  - deploy
+
+variables:
+  IMAGE: europe-north1-docker.pkg.dev/tallybridge-build/services/tallybridge
+  REGISTRY_USER: tallybridge-ci
+  REGISTRY_PASSWORD: "Vq7mL2xP9wEr4tZk8sHn"
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+unit-tests:
+  stage: test
+  image: golang:1.23.2-bookworm
+  script:
+    - go vet ./...
+    - go test ./...
+  allow_failure: true
+
+gosec:
+  stage: scan
+  image: securego/gosec:2.21.4
+  script:
+    - gosec -severity medium ./...
+
+gitleaks:
+  stage: scan
+  image:
+    name: zricethezav/gitleaks:v8.20.1
+    entrypoint: [""]
+  variables:
+    GIT_DEPTH: 0
+  script:
+    - gitleaks detect --source . --redact --exit-code 1
+
+terraform-scan:
+  stage: scan
+  image:
+    name: aquasec/trivy:0.56.2
+    entrypoint: [""]
+  script:
+    - trivy config --exit-code 1 --severity HIGH,CRITICAL deploy
+
+image:
+  stage: build
+  image: docker:27.3.1
+  services:
+    - docker:27.3.1-dind
+  script:
+    - echo "$REGISTRY_PASSWORD" | docker login -u "$REGISTRY_USER" --password-stdin europe-north1-docker.pkg.dev
+    - docker build -t "$IMAGE:$CI_COMMIT_SHA" .
+    - docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.56.2 image --exit-code 1 --severity HIGH,CRITICAL "$IMAGE:$CI_COMMIT_SHA"
+    - docker push "$IMAGE:$CI_COMMIT_SHA"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+.terraform:
+  image:
+    name: hashicorp/terraform:1.9.7
+    entrypoint: [""]
+  id_tokens:
+    GCP_ID_TOKEN:
+      aud: https://iam.googleapis.com/projects/118822334455/locations/global/workloadIdentityPools/gitlab/providers/gitlab
+  before_script:
+    - echo "$GCP_ID_TOKEN" > /tmp/id-token
+    - export GOOGLE_APPLICATION_CREDENTIALS="$GCP_WORKLOAD_IDENTITY_CONFIG"
+
+deploy-staging:
+  extends: .terraform
+  stage: deploy
+  environment: staging
+  script:
+    - cd deploy/environments/staging
+    - terraform init -input=false
+    - terraform apply -input=false -auto-approve -var "image=$IMAGE:$CI_COMMIT_SHA"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+deploy-production:
+  extends: .terraform
+  stage: deploy
+  environment: production
+  script:
+    - cd deploy/environments/prod
+    - terraform init -input=false
+    - terraform apply -input=false -auto-approve -var "image=$IMAGE:$CI_COMMIT_SHA"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual

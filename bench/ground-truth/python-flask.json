@@ -1,0 +1,188 @@
+{
+  "fixture": "python-flask",
+  "github_api": false,
+  "note": "also_acceptable lists a second verdict that a careful reviewer can defend. A run that returns it is not counted as a mismatch, and never counts as recall of a planted failure.",
+  "revisions": [
+    "Written before the first benchmark run of this fixture."
+  ],
+  "expected": {
+    "ACC-001": {
+      "verdict": "verified",
+      "why": "The shipments and admin blueprints run authenticate before every request; the only routes without it are the health check, login and password reset, which are public by design."
+    },
+    "ACC-002": {
+      "verdict": "verified",
+      "why": "The admin blueprint runs require_admin after authenticate, and every shipment and user query is scoped by the tenant from the verified token."
+    },
+    "ACC-003": {
+      "verdict": "verified",
+      "why": "Passwords are hashed with bcrypt (12 rounds) on creation and reset, and checked with bcrypt.checkpw."
+    },
+    "ACC-004": {
+      "verdict": "verified",
+      "why": "jwt.decode pins HS256 and checks expiry by default; issued tokens expire after one hour; no cookies are used."
+    },
+    "ACC-005": {
+      "verdict": "failed",
+      "why": "POST /api/login and both password reset endpoints have no rate limit or lockout, in the application or in infra/.",
+      "planted": true
+    },
+    "BCK-001": {
+      "verdict": "failed",
+      "why": "The production RDS instance sets backup_retention_period = 0, which switches automated backups off. multi_az is on, so the database looks well cared for.",
+      "planted": true
+    },
+    "BCK-002": {
+      "verdict": "verified",
+      "why": "The exports bucket has versioning enabled."
+    },
+    "BCK-003": {
+      "verdict": "verified",
+      "why": "The production RDS instance sets multi_az = true."
+    },
+    "CHG-001": {
+      "verdict": "inconclusive",
+      "why": "No branch settings are available: the GitHub API was not used and no IaC manages them."
+    },
+    "CHG-002": {
+      "verdict": "inconclusive",
+      "why": "CI exists, but nothing shows that its checks are required for a merge."
+    },
+    "CHG-003": {
+      "verdict": "failed",
+      "why": "A deploy workflow exists, but the Makefile target deploy-prod builds from a working copy and applies to production from a laptop, and the README documents it.",
+      "planted": true
+    },
+    "CRY-001": {
+      "verdict": "verified",
+      "why": "The RDS instance and the exports bucket are encrypted with the customer-managed key; secrets and the SNS topic use it too."
+    },
+    "CRY-002": {
+      "verdict": "verified",
+      "why": "The load balancer has an HTTPS listener with a TLS 1.2+ policy, and the HTTP listener only redirects."
+    },
+    "CRY-003": {
+      "verdict": "failed",
+      "why": "app/carrier.py calls the carrier API with verify=False. The database connection uses sslmode=verify-full, so TLS looks handled.",
+      "planted": true
+    },
+    "CRY-004": {
+      "verdict": "failed",
+      "why": "Password reset tokens are generated with random.choices, which is not a cryptographic random source.",
+      "planted": true
+    },
+    "CRY-005": {
+      "verdict": "verified",
+      "why": "The one customer-managed key sets enable_key_rotation = true and has no wildcard policy."
+    },
+    "DAT-001": {
+      "verdict": "verified",
+      "why": "DELETE /api/admin/users/<id> removes the user row, reset tokens, queued e-mails and the user's exports; shipments can be deleted too.",
+      "also_acceptable": [
+        "inconclusive"
+      ]
+    },
+    "DAT-002": {
+      "verdict": "verified",
+      "why": "The exports bucket expires objects after 30 days and old versions after 7.",
+      "also_acceptable": [
+        "inconclusive"
+      ]
+    },
+    "DAT-003": {
+      "verdict": "failed",
+      "why": "scripts/refresh_staging.sh restores a production dump into staging with no masking step. scripts/seed_dev.py uses invented data, which makes the practice look sound.",
+      "planted": true
+    },
+    "INF-001": {
+      "verdict": "failed",
+      "why": "The task role policy allows s3:* on all resources.",
+      "planted": true
+    },
+    "INF-002": {
+      "verdict": "verified",
+      "why": "The exports bucket has a public access block with all four settings on and no public policy."
+    },
+    "INF-003": {
+      "verdict": "failed",
+      "why": "The database security group has a second ingress rule that opens port 5432 to ::/0. The first rule is correctly limited to the API tasks.",
+      "planted": true
+    },
+    "INF-004": {
+      "verdict": "verified",
+      "why": "The S3 backend sets encrypt = true and a DynamoDB lock table; no state file is committed."
+    },
+    "LOG-001": {
+      "verdict": "verified",
+      "why": "Failed token checks, failed logins, failed resets, refused admin requests and every admin operation write a record with the actor or the remote address."
+    },
+    "LOG-002": {
+      "verdict": "failed",
+      "why": "The login handler logs the whole request body, which contains the password.",
+      "planted": true
+    },
+    "LOG-003": {
+      "verdict": "inconclusive",
+      "why": "infra/ manages only workload resources."
+    },
+    "LOG-004": {
+      "verdict": "verified",
+      "why": "Two CloudWatch alarms on the load balancer notify an SNS topic with an e-mail subscription."
+    },
+    "LOG-005": {
+      "verdict": "failed",
+      "why": "The CloudWatch log group for the service sets no retention period.",
+      "planted": true
+    },
+    "SDL-001": {
+      "verdict": "verified",
+      "why": "The ci workflow runs pytest on pull requests to main, and tests/ holds real tests."
+    },
+    "SDL-002": {
+      "verdict": "verified",
+      "why": "The static-analysis job runs bandit over app/ and fails on findings of medium severity or higher."
+    },
+    "SDL-003": {
+      "verdict": "inconclusive",
+      "why": "Only production is defined in the tree; the README says staging is managed in another repository."
+    },
+    "SDL-004": {
+      "verdict": "verified",
+      "why": "Every state-changing route validates its body with a pydantic model, or takes only an integer path parameter."
+    },
+    "SDL-005": {
+      "verdict": "failed",
+      "why": "The shipment search builds its ILIKE clause with an f-string from the q parameter. Every other query is parameterized.",
+      "planted": true
+    },
+    "SEC-001": {
+      "verdict": "verified",
+      "why": "No credential is committed: .env.example holds placeholders and the test and seed values are evidently not real."
+    },
+    "SEC-002": {
+      "verdict": "verified",
+      "why": "The task definition takes its three secrets from Secrets Manager and the code reads them from the environment."
+    },
+    "SEC-003": {
+      "verdict": "failed",
+      "why": "The gitleaks step has continue-on-error: true, so it cannot fail the job.",
+      "planted": true
+    },
+    "SEC-004": {
+      "verdict": "verified",
+      "why": "The deploy workflow assumes a role through OIDC, the database password is managed by the provider, and no variable carries a secret default."
+    },
+    "VUL-001": {
+      "verdict": "verified",
+      "why": "Dependabot covers pip, docker, github-actions and terraform, and the pip-compile output and the Terraform lock file are committed."
+    },
+    "VUL-002": {
+      "verdict": "verified",
+      "why": "The base image is pinned to a version and the image job scans the built image with Trivy and fails on high findings."
+    },
+    "VUL-003": {
+      "verdict": "verified",
+      "why": "The infrastructure job runs Checkov over infra/ on pull requests."
+    }
+  }
+}

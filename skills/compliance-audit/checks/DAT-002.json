@@ -55,7 +55,8 @@
     ],
     "iso27001_2022": [
       "A.8.10"
-    ]
+    ],
+    "fedramp_20x": []
   },
   "mapping_basis": {
     "soc2": {
@@ -64,11 +65,13 @@
     },
     "iso27001_2022": {
       "A.8.10": "Information deletion: information is not kept longer than required."
-    }
+    },
+    "fedramp_20x": {}
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for the retention schedule and for the settings or jobs that enforce it.",
   "remediation_hint": "Add lifecycle or time-to-live rules to stores that hold data with a limited useful life."

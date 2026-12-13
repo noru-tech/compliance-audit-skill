@@ -58,6 +58,9 @@
     "iso27001_2022": [
       "A.5.17",
       "A.8.4"
+    ],
+    "fedramp_20x": [
+      "KSI-SVC-ASM"
     ]
   },
   "mapping_basis": {
@@ -67,11 +70,15 @@
     "iso27001_2022": {
       "A.5.17": "Authentication information: secrets are not exposed to people who can read the source.",
       "A.8.4": "Access to source code: the source does not carry information that grants access to other systems."
+    },
+    "fedramp_20x": {
+      "KSI-SVC-ASM": "The indicator asks that secrets are managed and protected through automation; a credential hardcoded in the tree is outside any such management."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks how secrets are kept out of source code and for the output of a secret scanning tool over the repository and its history.",
   "remediation_hint": "Remove the credential from the tree, rotate it, and load it from a secret store at run time."

@@ -66,6 +66,10 @@
     ],
     "iso27001_2022": [
       "A.8.8"
+    ],
+    "fedramp_20x": [
+      "KSI-SCR-MON",
+      "KSI-SVC-VRI"
     ]
   },
   "mapping_basis": {
@@ -74,11 +78,16 @@
     },
     "iso27001_2022": {
       "A.8.8": "Management of technical vulnerabilities: vulnerabilities in deployed components are identified."
+    },
+    "fedramp_20x": {
+      "KSI-SCR-MON": "The indicator asks that third-party software is monitored automatically for upstream vulnerabilities; image scanning does this for base images.",
+      "KSI-SVC-VRI": "The indicator asks for cryptographic validation of resource integrity; pinning an image by digest is such a validation."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for image scan results and for how findings above a severity threshold are handled.",
   "remediation_hint": "Pin base images to a version or digest and scan built images in CI."

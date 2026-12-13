@@ -63,6 +63,10 @@
     ],
     "iso27001_2022": [
       "A.8.24"
+    ],
+    "fedramp_20x": [
+      "KSI-SVC-SIN",
+      "KSI-SVC-VCM"
     ]
   },
   "mapping_basis": {
@@ -71,11 +75,16 @@
     },
     "iso27001_2022": {
       "A.8.24": "Use of cryptography: information in transit between components is protected by encryption."
+    },
+    "fedramp_20x": {
+      "KSI-SVC-SIN": "The indicator asks that information is encrypted or otherwise secured; TLS between components protects it in transit.",
+      "KSI-SVC-VCM": "The indicator asks that the authenticity and integrity of communications between resources is validated automatically; certificate verification on client connections does this."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks how connections between the application and its data stores are encrypted, and for the data store settings that require it.",
   "remediation_hint": "Enable TLS with certificate verification on every client connection and require encrypted connections on the data store."

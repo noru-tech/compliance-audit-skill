@@ -55,7 +55,8 @@
     "iso27001_2022": [
       "A.8.33",
       "A.8.11"
-    ]
+    ],
+    "fedramp_20x": []
   },
   "mapping_basis": {
     "soc2": {
@@ -64,11 +65,13 @@
     "iso27001_2022": {
       "A.8.33": "Test information: information used for testing is selected and protected.",
       "A.8.11": "Data masking: data is masked where real values are not needed."
-    }
+    },
+    "fedramp_20x": {}
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks what data is used in test environments and how production data is kept out or masked.",
   "remediation_hint": "Use synthetic seed data, and mask production data before any copy leaves production."

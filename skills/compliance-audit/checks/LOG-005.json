@@ -35,7 +35,8 @@
     ],
     "iso27001_2022": [
       "A.8.15"
-    ]
+    ],
+    "fedramp_20x": []
   },
   "mapping_basis": {
     "soc2": {
@@ -43,11 +44,13 @@
     },
     "iso27001_2022": {
       "A.8.15": "Logging: logs are stored and kept for a defined period."
-    }
+    },
+    "fedramp_20x": {}
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for the log retention policy and for the settings that implement it.",
   "remediation_hint": "Set an explicit retention period on every log destination."

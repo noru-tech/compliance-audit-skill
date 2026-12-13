@@ -48,6 +48,9 @@
     "iso27001_2022": [
       "A.8.2",
       "A.8.3"
+    ],
+    "fedramp_20x": [
+      "KSI-IAM-ELP"
     ]
   },
   "mapping_basis": {
@@ -58,11 +61,15 @@
     "iso27001_2022": {
       "A.8.2": "Privileged access rights: privileged rights are restricted and allocated narrowly.",
       "A.8.3": "Information access restriction: access by workloads is limited to what they need."
+    },
+    "fedramp_20x": {
+      "KSI-IAM-ELP": "The indicator asks that each user or device can reach only the resources it needs; least-privilege IAM policies in infrastructure code enforce that for cloud identities."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for the list of roles with administrative rights and the justification for each.",
   "remediation_hint": "Replace wildcard grants with the specific actions and resources the workload needs."

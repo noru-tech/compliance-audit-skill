@@ -74,11 +74,15 @@ const SERIES = {
     P1: 1, P2: 1, P3: 2, P4: 3, P5: 2, P6: 7, P7: 1, P8: 1,
   },
   iso27001_2022: { 'A.5': 37, 'A.6': 8, 'A.7': 14, 'A.8': 34 },
+  fedramp_20x: {
+    'KSI-CED': 1, 'KSI-CMT': 4, 'KSI-CNA': 8, 'KSI-IAM': 6, 'KSI-INR': 3, 'KSI-MLA': 5, 'KSI-PIY': 5, 'KSI-RPL': 4,
+    'KSI-SCR': 2, 'KSI-SVC': 8,
+  },
 };
 
 test('framework files are consistent', () => {
   /** @type {Record<string, number>} */
-  const expected = { soc2: 61, iso27001_2022: 93 };
+  const expected = { soc2: 61, iso27001_2022: 93, fedramp_20x: 46 };
   for (const fwId of util.FRAMEWORK_IDS) {
     const fw = util.loadFramework(fwId);
     const all = frameworkControls(fw, fw.categories.map((c) => c.id)).map((c) => c.id);
@@ -86,7 +90,7 @@ test('framework files are consistent', () => {
     /** @type {Record<string, number>} */
     const series = {};
     for (const id of all) {
-      const key = id.replace(/\.\d+$/, '');
+      const key = id.replace(/(\.\d+|-[A-Z]{3})$/, '');
       series[key] = (series[key] || 0) + 1;
     }
     assert.deepStrictEqual(series, SERIES[fwId], `${fwId}: controls per series`);
@@ -122,7 +126,7 @@ test('the README lists every check with its current mappings', () => {
   const readme = fs.readFileSync(path.join(util.SKILL_DIR, '..', '..', 'README.md'), 'utf8');
   const table = readme.slice(readme.indexOf('<!-- checks:start -->'), readme.indexOf('<!-- checks:end -->'));
   for (const check of util.loadChecks()) {
-    const row = `| ${check.id} | ${check.title} | ${check.mappings.soc2.join(', ') || '-'} | ${check.mappings.iso27001_2022.join(', ') || '-'} |`;
+    const row = `| ${check.id} | ${check.title} | ${check.mappings.soc2.join(', ') || '-'} | ${check.mappings.iso27001_2022.join(', ') || '-'} | ${check.mappings.fedramp_20x.join(', ') || '-'} |`;
     assert.ok(table.includes(row), `README row for ${check.id} is missing or stale`);
   }
 });

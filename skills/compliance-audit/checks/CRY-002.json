@@ -51,6 +51,9 @@
     "iso27001_2022": [
       "A.8.24",
       "A.8.20"
+    ],
+    "fedramp_20x": [
+      "KSI-SVC-SIN"
     ]
   },
   "mapping_basis": {
@@ -61,11 +64,15 @@
     "iso27001_2022": {
       "A.8.24": "Use of cryptography: information in transit is protected by encryption.",
       "A.8.20": "Networks security: information in networks is protected."
+    },
+    "fedramp_20x": {
+      "KSI-SVC-SIN": "The indicator asks that information is encrypted or otherwise secured from unwanted access; TLS on inbound traffic protects it in transit."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for the TLS configuration of each public endpoint, often as a scan report.",
   "remediation_hint": "Serve every public endpoint over HTTPS with a TLS 1.2 or later policy and redirect plain HTTP."

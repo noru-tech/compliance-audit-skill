@@ -53,6 +53,9 @@
     ],
     "iso27001_2022": [
       "A.8.10"
+    ],
+    "fedramp_20x": [
+      "KSI-SVC-RUD"
     ]
   },
   "mapping_basis": {
@@ -62,11 +65,15 @@
     },
     "iso27001_2022": {
       "A.8.10": "Information deletion: information is deleted when it is no longer required."
+    },
+    "fedramp_20x": {
+      "KSI-SVC-RUD": "The indicator asks that unwanted customer data can be removed promptly on request; a deletion path in the code is the capability it depends on."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for the deletion procedure and for a sample of completed deletion requests.",
   "remediation_hint": "Add a deletion path that removes or anonymises a user's personal data in every store that holds it."

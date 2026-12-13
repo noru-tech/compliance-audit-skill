@@ -68,7 +68,8 @@
     ],
     "iso27001_2022": [
       "A.8.31"
-    ]
+    ],
+    "fedramp_20x": []
   },
   "mapping_basis": {
     "soc2": {
@@ -76,11 +77,13 @@
     },
     "iso27001_2022": {
       "A.8.31": "Separation of development, test and production environments."
-    }
+    },
+    "fedramp_20x": {}
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for the list of environments, how they are separated, and who has access to each.",
   "remediation_hint": "Define a non-production environment with its own state, data stores and credentials."

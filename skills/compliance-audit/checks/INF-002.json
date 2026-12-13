@@ -44,6 +44,9 @@
     ],
     "iso27001_2022": [
       "A.8.3"
+    ],
+    "fedramp_20x": [
+      "KSI-SVC-SIN"
     ]
   },
   "mapping_basis": {
@@ -53,11 +56,15 @@
     },
     "iso27001_2022": {
       "A.8.3": "Information access restriction: stored information is not available to unauthorized parties."
+    },
+    "fedramp_20x": {
+      "KSI-SVC-SIN": "The indicator asks that information is secured from unwanted access; blocking public access to object storage is such a safeguard."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for the access settings of each storage bucket, as configuration or as output of a cloud posture tool.",
   "remediation_hint": "Block public access on every bucket that holds application data."

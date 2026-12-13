@@ -53,6 +53,9 @@
     "iso27001_2022": [
       "A.8.9",
       "A.8.8"
+    ],
+    "fedramp_20x": [
+      "KSI-MLA-EVC"
     ]
   },
   "mapping_basis": {
@@ -62,11 +65,15 @@
     "iso27001_2022": {
       "A.8.9": "Configuration management: security configurations are defined and checked.",
       "A.8.8": "Management of technical vulnerabilities: weaknesses in configuration are identified."
+    },
+    "fedramp_20x": {
+      "KSI-MLA-EVC": "The indicator asks that configuration, especially infrastructure as code, is evaluated and tested persistently; a misconfiguration scanner in CI does this."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks how infrastructure configuration is checked against a baseline and for a sample of scan results.",
   "remediation_hint": "Add an infrastructure scanner to the pull request workflow and let it fail on findings."

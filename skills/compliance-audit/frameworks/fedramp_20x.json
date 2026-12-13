@@ -1,0 +1,244 @@
+{
+  "id": "fedramp_20x",
+  "name": "FedRAMP 20x",
+  "label": "FedRAMP 20x (Key Security Indicators)",
+  "source_note": "Indicator identifiers and names follow the Key Security Indicators in the FedRAMP Consolidated Rules for 2026, version 33 (2026-12-03), published by FedRAMP as a machine-readable file. Evidence notes and mapping reasons are original wording. Whether an indicator is required depends on the certification class of the service; this report does not take the class into account. The other FedRAMP rules (process requirements and control guidance) are not covered.",
+  "categories": [
+    {
+      "id": "ced",
+      "name": "Cybersecurity Education",
+      "default": true,
+      "controls": [
+        "KSI-CED-RAT"
+      ]
+    },
+    {
+      "id": "cmt",
+      "name": "Change Management",
+      "default": true,
+      "controls": [
+        "KSI-CMT-LMC",
+        "KSI-CMT-RMV",
+        "KSI-CMT-RVP",
+        "KSI-CMT-VTD"
+      ]
+    },
+    {
+      "id": "cna",
+      "name": "Cloud Native Architecture",
+      "default": true,
+      "controls": [
+        "KSI-CNA-DFP",
+        "KSI-CNA-EIS",
+        "KSI-CNA-IBP",
+        "KSI-CNA-MAT",
+        "KSI-CNA-OFA",
+        "KSI-CNA-RNT",
+        "KSI-CNA-RVP",
+        "KSI-CNA-ULN"
+      ]
+    },
+    {
+      "id": "iam",
+      "name": "Identity and Access Management",
+      "default": true,
+      "controls": [
+        "KSI-IAM-AAM",
+        "KSI-IAM-APM",
+        "KSI-IAM-ELP",
+        "KSI-IAM-JIT",
+        "KSI-IAM-SNU",
+        "KSI-IAM-SUS"
+      ]
+    },
+    {
+      "id": "inr",
+      "name": "Incident Response",
+      "default": true,
+      "controls": [
+        "KSI-INR-AAR",
+        "KSI-INR-RIR",
+        "KSI-INR-RPI"
+      ]
+    },
+    {
+      "id": "mla",
+      "name": "Monitoring, Logging, and Auditing",
+      "default": true,
+      "controls": [
+        "KSI-MLA-ALA",
+        "KSI-MLA-EVC",
+        "KSI-MLA-LET",
+        "KSI-MLA-OSM",
+        "KSI-MLA-RVL"
+      ]
+    },
+    {
+      "id": "piy",
+      "name": "Policy and Inventory",
+      "default": true,
+      "controls": [
+        "KSI-PIY-GIV",
+        "KSI-PIY-RES",
+        "KSI-PIY-RIS",
+        "KSI-PIY-RSD",
+        "KSI-PIY-RVD"
+      ]
+    },
+    {
+      "id": "rpl",
+      "name": "Recovery Planning",
+      "default": true,
+      "controls": [
+        "KSI-RPL-ABO",
+        "KSI-RPL-ARP",
+        "KSI-RPL-RRO",
+        "KSI-RPL-TRC"
+      ]
+    },
+    {
+      "id": "scr",
+      "name": "Supply Chain Risk",
+      "default": true,
+      "controls": [
+        "KSI-SCR-MIT",
+        "KSI-SCR-MON"
+      ]
+    },
+    {
+      "id": "svc",
+      "name": "Service Configuration",
+      "default": true,
+      "controls": [
+        "KSI-SVC-ACM",
+        "KSI-SVC-ASM",
+        "KSI-SVC-EIS",
+        "KSI-SVC-PRR",
+        "KSI-SVC-RUD",
+        "KSI-SVC-SIN",
+        "KSI-SVC-VCM",
+        "KSI-SVC-VRI"
+      ]
+    }
+  ],
+  "topics": {
+    "KSI-CMT-LMC": "Logging Changes",
+    "KSI-CMT-RMV": "Redeploying vs Modifying",
+    "KSI-CMT-VTD": "Validating Throughout Deployment",
+    "KSI-CNA-DFP": "Defining Functionality and Privileges",
+    "KSI-CNA-EIS": "Enforcing Intended State",
+    "KSI-CNA-MAT": "Minimizing Attack Surface",
+    "KSI-CNA-OFA": "Optimizing for Availability",
+    "KSI-CNA-RNT": "Restricting Network Traffic",
+    "KSI-CNA-RVP": "Reviewing Protections",
+    "KSI-CNA-ULN": "Using Logical Networking",
+    "KSI-IAM-ELP": "Ensuring Least Privilege",
+    "KSI-IAM-SNU": "Securing Non-User Authentication",
+    "KSI-MLA-EVC": "Evaluating Configurations",
+    "KSI-MLA-LET": "Logging Event Types",
+    "KSI-MLA-OSM": "Operating SIEM Capability",
+    "KSI-MLA-RVL": "Reviewing Logs",
+    "KSI-PIY-GIV": "Generating Inventories",
+    "KSI-RPL-ABO": "Aligning Backups with Objectives",
+    "KSI-SCR-MON": "Monitoring Supply Chain Risk",
+    "KSI-SVC-ACM": "Automating Configuration Management",
+    "KSI-SVC-ASM": "Automating Secret Management",
+    "KSI-SVC-RUD": "Removing Unwanted Data",
+    "KSI-SVC-SIN": "Securing Information",
+    "KSI-SVC-VCM": "Validating Communications",
+    "KSI-SVC-VRI": "Validating Resource Integrity"
+  },
+  "outside_repo": {
+    "KSI-CED-RAT": {
+      "topic": "Reviewing All Training",
+      "evidence": "Training content and completion records for all staff and for high-risk, engineering and response roles, and records of reviews of how well the training works."
+    },
+    "KSI-CMT-RVP": {
+      "topic": "Reviewing Change Procedures",
+      "evidence": "The documented change management procedure and records of its periodic review."
+    },
+    "KSI-CNA-IBP": {
+      "topic": "Implementing Best Practices",
+      "evidence": "Records comparing the configuration of third-party services against each provider's published guidance, for example benchmark or posture reports."
+    },
+    "KSI-IAM-AAM": {
+      "topic": "Automating Account Management",
+      "evidence": "Identity provider configuration and provisioning records showing that accounts, roles and groups are created, changed and removed through automation."
+    },
+    "KSI-IAM-APM": {
+      "topic": "Adopting Passwordless Methods",
+      "evidence": "Identity provider settings showing passwordless sign-in or phishing-resistant MFA, and the enrolment status of all users."
+    },
+    "KSI-IAM-JIT": {
+      "topic": "Authorizing Just-in-Time",
+      "evidence": "Configuration and request records of just-in-time access for user and service accounts, and records of its review."
+    },
+    "KSI-IAM-SUS": {
+      "topic": "Responding to Suspicious Activity",
+      "evidence": "Detection rules and response records showing that privileged accounts were disabled or secured after suspicious activity."
+    },
+    "KSI-INR-AAR": {
+      "topic": "Generating After Action Reports",
+      "evidence": "After-action reports for past incidents and records showing that the lessons were acted on."
+    },
+    "KSI-INR-RIR": {
+      "topic": "Reviewing Incident Response Procedures",
+      "evidence": "The incident response procedure and records of its review and exercises."
+    },
+    "KSI-INR-RPI": {
+      "topic": "Reviewing Past Incidents",
+      "evidence": "Records of periodic review of past incidents for patterns."
+    },
+    "KSI-MLA-ALA": {
+      "topic": "Authorizing Log Access",
+      "evidence": "Access settings on the logging platform, the list of who can read which logs, and records of access reviews."
+    },
+    "KSI-PIY-RES": {
+      "topic": "Reviewing Executive Support",
+      "evidence": "Records showing leadership involvement in security goals, such as meeting minutes and approved plans."
+    },
+    "KSI-PIY-RIS": {
+      "topic": "Reviewing Investments in Security",
+      "evidence": "Records of reviews of security spending and staffing against the security goals."
+    },
+    "KSI-PIY-RSD": {
+      "topic": "Reviewing Security in the SDLC",
+      "evidence": "The secure development procedure, and records of reviews of how well security is built into the development life cycle."
+    },
+    "KSI-PIY-RVD": {
+      "topic": "Reviewing Vulnerability Disclosures",
+      "evidence": "The published vulnerability disclosure policy, reports received, and records of reviews of the programme."
+    },
+    "KSI-RPL-ARP": {
+      "topic": "Aligning Recovery Plan",
+      "evidence": "The recovery plan and records of its review against the recovery objectives."
+    },
+    "KSI-RPL-RRO": {
+      "topic": "Reviewing Recovery Objectives",
+      "evidence": "Documented recovery time and recovery point objectives and records of their review."
+    },
+    "KSI-RPL-TRC": {
+      "topic": "Testing Recovery Capabilities",
+      "evidence": "Records of recovery tests, with results measured against the recovery objectives."
+    },
+    "KSI-SCR-MIT": {
+      "topic": "Mitigating Supply Chain Risk",
+      "evidence": "The supplier inventory, supplier risk assessments, and records of mitigation."
+    },
+    "KSI-SVC-EIS": {
+      "topic": "Evaluating and Improving Security",
+      "evidence": "Records of periodic security evaluations of the service and of the improvements that followed."
+    },
+    "KSI-SVC-PRR": {
+      "topic": "Preventing Residual Risk",
+      "evidence": "Post-change review records showing that leftover resources, accounts and data were found and removed."
+    }
+  },
+  "verification": {
+    "date": "2026-12-13",
+    "identifiers": "Confirmed. All 46 indicator identifiers and names were generated from the official file fedramp-consolidated-rules.json in github.com/FedRAMP/rules at commit 43e916b3ad2c (version 33, last updated 2026-12-03).",
+    "topics_and_notes": "Indicator names are the official names. Each mapping was written against the official statement of the indicator in the same file.",
+    "mappings_basis": "official_statements"
+  },
+  "not_yet_covered_note": "KSI-CNA-DFP, KSI-CNA-EIS, KSI-CNA-MAT, KSI-CNA-ULN, KSI-IAM-SNU, KSI-PIY-GIV, KSI-SVC-ACM can be shown in part from code and have no check yet."
+}

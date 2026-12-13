@@ -63,6 +63,9 @@
     ],
     "iso27001_2022": [
       "A.8.32"
+    ],
+    "fedramp_20x": [
+      "KSI-CMT-RMV"
     ]
   },
   "mapping_basis": {
@@ -71,11 +74,15 @@
     },
     "iso27001_2022": {
       "A.8.32": "Change management: changes reach production only through the controlled procedure."
+    },
+    "fedramp_20x": {
+      "KSI-CMT-RMV": "The indicator asks that changes are made by redeploying version-controlled resources rather than by direct modification; a deployment pipeline that builds from the repository does this."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks how code reaches production and who can deploy, then matches a sample of production deployments to approved changes.",
   "remediation_hint": "Deploy to production only from a pipeline job tied to the default branch or a protected environment, and remove local deploy paths."

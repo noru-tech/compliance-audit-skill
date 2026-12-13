@@ -54,6 +54,9 @@
     "iso27001_2022": [
       "A.8.20",
       "A.8.22"
+    ],
+    "fedramp_20x": [
+      "KSI-CNA-RNT"
     ]
   },
   "mapping_basis": {
@@ -64,11 +67,15 @@
     "iso27001_2022": {
       "A.8.20": "Networks security: networks are controlled to protect the systems on them.",
       "A.8.22": "Segregation of networks: data stores are separated from public networks."
+    },
+    "fedramp_20x": {
+      "KSI-CNA-RNT": "The indicator asks that resources are configured to limit inbound and outbound network traffic; firewall rules on data stores and administration ports are that configuration."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for a network diagram and the firewall rules for production data stores.",
   "remediation_hint": "Disable public access on data stores and limit administration and database ports to named private ranges."

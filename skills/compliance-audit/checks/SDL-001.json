@@ -69,11 +69,15 @@
     "iso27001_2022": [
       "A.8.25",
       "A.8.32"
+    ],
+    "fedramp_20x": [
+      "KSI-CMT-VTD"
     ]
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "mapping_basis": {
     "soc2": {
@@ -82,6 +86,9 @@
     "iso27001_2022": {
       "A.8.25": "Secure development life cycle: testing is a defined step of the development process for every change.",
       "A.8.32": "Change management: changes are tested before they are put into use."
+    },
+    "fedramp_20x": {
+      "KSI-CMT-VTD": "The indicator asks for automated testing and validation of changes; tests that run in CI on every proposed change are that automation."
     }
   },
   "auditor_note": "An auditor typically asks for the CI configuration and for the test results attached to a sample of merged changes.",

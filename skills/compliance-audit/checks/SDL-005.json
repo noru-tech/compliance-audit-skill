@@ -60,17 +60,20 @@
     "soc2": [],
     "iso27001_2022": [
       "A.8.28"
-    ]
+    ],
+    "fedramp_20x": []
   },
   "mapping_basis": {
     "soc2": {},
     "iso27001_2022": {
       "A.8.28": "Secure coding: queries are built in a way that prevents injection."
-    }
+    },
+    "fedramp_20x": {}
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for the secure coding standard and for evidence that injection is tested for, such as a penetration test report.",
   "remediation_hint": "Pass every value as a bound parameter and take dynamic identifiers from an allow-list."
