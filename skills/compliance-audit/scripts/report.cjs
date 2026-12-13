@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// report: render findings.json as REPORT.md, coverage.csv and results.sarif, with --oscal also
+// report: render findings.json as REPORT.md, SUMMARY.md, coverage.csv and results.sarif, with --oscal also
 // as an OSCAL assessment-results document, and with --sdr also as a draft FedRAMP 20x Security
 // Decision Record.
 // Pure rendering: it makes no decision about any verdict.
@@ -276,6 +276,98 @@ function renderMarkdown(report) {
 }
 
 /**
+ * The start of a text, cut at a sentence end where one falls inside the limit.
+ * @param {string | null | undefined} text
+ * @param {number} limit
+ * @returns {string}
+ */
+function brief(text, limit) {
+  const flat = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (flat.length <= limit) return flat;
+  const head = flat.slice(0, limit);
+  const end = Math.max(head.lastIndexOf('. '), head.lastIndexOf('; '));
+  return end > limit / 3 ? `${head.slice(0, end + 1).replace(/;$/, '.')} […]` : `${head.slice(0, head.lastIndexOf(' '))} […]`;
+}
+
+/**
+ * SUMMARY.md: the result on a page or two. It shows no source code and cuts long texts short;
+ * REPORT.md is the full record.
+ * @param {Report} report
+ * @returns {string}
+ */
+function renderSummary(report) {
+  const { run, scope, findings } = report;
+  const repo = run.repository;
+  /** @type {string[]} */
+  const md = [];
+  const push = (/** @type {string[]} */ ...lines) => md.push(...lines);
+  const full = (/** @type {string} */ id) => `[${id}](REPORT.md#${id.toLowerCase()})`;
+  const of = (/** @type {string} */ verdict) => findings.filter((f) => f.verdict === verdict).sort((a, b) => a.check_id.localeCompare(b.check_id));
+  const failed = of('failed');
+  const inconclusive = of('inconclusive');
+  const verified = of('verified');
+
+  push(`# Compliance readiness summary: ${repo.name}`, '');
+  push(
+    '> **This is a readiness signal. It is not an audit opinion, an attestation, or a certification.**',
+    '> It reports what the source code of one repository proves about a fixed list of checks.',
+    '> Only an independent auditor can conclude that a control is met.',
+    '',
+  );
+  push(
+    `\`${repo.name}\`${repo.commit ? ` at commit \`${repo.commit.slice(0, 12)}\`` : ' (not a git checkout)'}${repo.uncommitted_changes ? ', **with uncommitted changes**' : ''}` +
+      ` · ${run.id}, ${run.created_at.slice(0, 10)} · compliance-audit ${report.tool.version}`,
+    '',
+  );
+  if (!run.complete) push(`**This run is incomplete.** ${run.incomplete.join('; ')}. The affected checks are reported as inconclusive.`, '');
+
+  push(`**${findings.length} checks: ${verified.length} verified, ${failed.length} failed, ${inconclusive.length} inconclusive.**`, '');
+  push(
+    '| Framework | Controls | Assessed from code | Verified | Failed | Inconclusive | Outside the repository | No check yet |',
+    '|---|---:|---:|---:|---:|---:|---:|---:|',
+    ...Object.values(scope).map(
+      (s) => `| ${s.label} | ${s.controls_in_scope} | ${s.assessed_from_code} | ${s.verified} | ${s.failed} | ${s.inconclusive} | ${s.outside_repo} | ${s.not_covered} |`,
+    ),
+    '',
+  );
+  push(
+    'A control takes the weakest verdict of its checks, so one failed check fails every control it maps to. Controls outside the repository are not failures. `coverage.csv` lists every control.',
+    '',
+  );
+
+  push(`## Failed (${failed.length})`, '');
+  if (failed.length === 0) push('No check failed.', '');
+  for (const f of failed) {
+    const cited = /** @type {SnippetEvidence[]} */ (f.evidence.filter((ev) => ev.kind === 'snippet'));
+    const where = cited.slice(0, 3).map((ev) => evidenceRef(ev, repo));
+    if (cited.length > 3) where.push(`and ${cited.length - 3} more`);
+    const searches = f.evidence.length - cited.length;
+    if (searches > 0) where.push(`${searches} search${searches === 1 ? '' : 'es'} that found nothing`);
+    push(`### ${full(f.check_id)} · ${f.title}`, '');
+    push(brief(f.rationale, 420), '');
+    if (where.length > 0) push(`- Evidence: ${where.join(', ')}`);
+    if (f.remediation) push(`- Fix: ${brief(f.remediation, 320)}`);
+    push(`- Controls: ${controlList(f, scope) || 'none in the selected frameworks'}`, '');
+  }
+
+  push(`## Inconclusive (${inconclusive.length})`, '');
+  push('A person has to look: the evidence was partial, it is outside the repository, or the two agents did not agree.', '');
+  if (inconclusive.length > 0) {
+    push('| Check | What it checks | Why |', '|---|---|---|', ...inconclusive.map((f) => `| ${full(f.check_id)} | ${cell(f.title)} | ${cell(brief(f.rationale, 200))} |`), '');
+  }
+
+  push(`## Verified (${verified.length})`, '');
+  if (verified.length > 0) {
+    push('| Check | What it checks | Controls |', '|---|---|---|', ...verified.map((f) => `| ${full(f.check_id)} | ${cell(f.title)} | ${cell(controlList(f, scope))} |`), '');
+  } else {
+    push('No check was verified.', '');
+  }
+
+  push('The evidence for every check, the full findings, the verifier\'s reasoning and the controls outside the repository are in [REPORT.md](REPORT.md).', '');
+  return `${md.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
+}
+
+/**
  * @param {unknown} value
  * @returns {string}
  */
@@ -349,9 +441,10 @@ function writeReports(report, runDir, options = {}) {
   // Rendered first: it throws when the run has no FedRAMP 20x results, before any file is written.
   const sdr = options.sdr ? renderSdr(report, { overviewUri: options.sdrOverviewUri }) : null;
   fs.writeFileSync(path.join(runDir, 'REPORT.md'), renderMarkdown(report));
+  fs.writeFileSync(path.join(runDir, 'SUMMARY.md'), renderSummary(report));
   fs.writeFileSync(path.join(runDir, 'coverage.csv'), renderCsv(report));
   util.writeJson(path.join(runDir, 'results.sarif'), renderSarif(report));
-  const written = ['REPORT.md', 'coverage.csv', 'results.sarif'];
+  const written = ['REPORT.md', 'SUMMARY.md', 'coverage.csv', 'results.sarif'];
   if (options.oscal) {
     util.writeJson(path.join(runDir, OSCAL_FILE), renderOscal(report));
     written.push(OSCAL_FILE);
@@ -391,4 +484,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { writeReports, reportOptions, REPORT_OPTIONS, renderMarkdown, renderCsv, renderSarif };
+module.exports = { writeReports, reportOptions, REPORT_OPTIONS, renderMarkdown, renderSummary, renderCsv, renderSarif };

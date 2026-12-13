@@ -6,6 +6,10 @@ All notable changes to this project are documented here. This project adheres to
 
 ## Unreleased
 
+- Every run also writes `SUMMARY.md`: the counts, each failed check with its evidence locations
+  and fix, and why each inconclusive check is open, without source code.
+- `docs/real-run/healthchecks/` holds a full run on a real open source repository, with what it
+  cost and what it showed about the skill.
 - `merge.cjs --oscal` and `report.cjs --oscal` also write `assessment-results.oscal.json`, an
   OSCAL 1.1.3 assessment-results document with one result per framework. Off by default. CI
   validates the output against the NIST schema (`npm run test:oscal`).

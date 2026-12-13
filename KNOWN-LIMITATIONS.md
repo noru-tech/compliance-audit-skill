@@ -55,6 +55,9 @@ From [bench/README.md](./bench/README.md), "Limits of these numbers":
 - The fixtures are small (15 to 40 files) and were written by the authors of the checks. Recall on
   a large repository with gaps nobody planted will be lower.
 - Six runs are a small sample, and all of them used one model through one agent.
+- One run on a real repository is in [docs/real-run/healthchecks](./docs/real-run/healthchecks/README.md). It has no
+  ground truth, every verifier upheld its reviewer, and only half of its failed findings were
+  checked by hand.
 
 ## Not built or not tested yet
 

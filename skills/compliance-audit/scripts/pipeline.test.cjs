@@ -435,3 +435,40 @@ test('--sdr is refused for a run without FedRAMP 20x, before anything is written
   assert.notStrictEqual(report.code, 0);
   assert.match(report.err, /--sdr needs a run that includes FedRAMP 20x/);
 });
+
+test('SUMMARY.md is short, carries the scope statement and shows no source code', () => {
+  const runDir = newRun();
+  writeReviews(runDir, honestReviews());
+  assert.strictEqual(script('verify-plan.cjs', ['--run', runDir]).code, 0);
+  writeVerifications(runDir, {});
+  assert.strictEqual(script('merge.cjs', ['--run', runDir]).code, 0);
+  const summary = fs.readFileSync(path.join(runDir, 'SUMMARY.md'), 'utf8');
+  const report = /** @type {LooseReport} */ (util.readJson(path.join(runDir, 'findings.json')));
+
+  assert.match(summary, /not an audit opinion, an attestation, or a certification/);
+  assert.ok(!summary.includes('```'), 'a code block in the summary');
+  for (const ev of report.findings.flatMap((f) => f.evidence)) {
+    if (typeof ev.snippet === 'string' && ev.snippet.trim().length > 40) assert.ok(!summary.includes(ev.snippet), 'snippet text in the summary');
+  }
+  // Every check is named once, under its verdict, and the counts are the counts of findings.json.
+  const count = (/** @type {string} */ v) => report.findings.filter((f) => f.verdict === v).length;
+  assert.ok(summary.includes(`**${report.findings.length} checks: ${count('verified')} verified, ${count('failed')} failed, ${count('inconclusive')} inconclusive.**`));
+  const section = (/** @type {string} */ name) => summary.split(new RegExp(`^## ${name} \\(\\d+\\)$`, 'm'))[1].split(/^## /m)[0];
+  for (const f of report.findings) {
+    const name = { verified: 'Verified', failed: 'Failed', inconclusive: 'Inconclusive' }[/** @type {'verified'} */ (f.verdict)];
+    assert.ok(section(name).includes(`[${f.check_id}](REPORT.md#${f.check_id.toLowerCase()})`), `${f.check_id} under ${name}`);
+    assert.strictEqual(summary.split(`[${f.check_id}](`).length, 2, `${f.check_id} named once`);
+  }
+  assert.ok(section('Failed').includes('Add requireAuth to the mount.'), 'the fix of a failed check');
+  assert.ok(summary.length < fs.readFileSync(path.join(runDir, 'REPORT.md'), 'utf8').length / 3);
+});
+
+test('the committed runs are what report.cjs renders from their findings.json', () => {
+  const { renderMarkdown, renderSummary } = require('./report.cjs');
+  const docs = path.resolve(__dirname, '..', '..', '..', 'docs');
+  for (const dir of [path.join(docs, 'sample-run'), path.join(docs, 'real-run', 'healthchecks')]) {
+    const report = /** @type {any} */ (util.readJson(path.join(dir, 'findings.json')));
+    assert.strictEqual(fs.readFileSync(path.join(dir, 'SUMMARY.md'), 'utf8'), renderSummary(report), `${dir}/SUMMARY.md`);
+    assert.strictEqual(fs.readFileSync(path.join(dir, 'REPORT.md'), 'utf8'), renderMarkdown(report), `${dir}/REPORT.md`);
+  }
+});

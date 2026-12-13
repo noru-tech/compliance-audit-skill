@@ -62,7 +62,7 @@ Three fixtures, each audited twice from scratch (runs A and B) in Claude Code on
 
 ### Limits of these numbers
 
-- The fixtures are small (15 to 40 files) and were written by the same people as the checks. Recall on a large repository with gaps nobody planted will be lower.
+- The fixtures are small (15 to 40 files) and were written by the same people as the checks. Recall on a large repository with gaps nobody planted will be lower. One run on a real repository of 1,283 files is in [`docs/real-run/healthchecks`](../docs/real-run/healthchecks/README.md); it has no ground truth, so it adds no recall figure.
 - Six runs are a small sample. One missed planted failure moves recall by 1.4 points.
 - All runs used one model through one agent. Other agents and models are not measured.
 - The first `node-express` runs, during development, led to corrections of its ground truth (`revisions` in the file). The two runs counted here were made after the last correction.
@@ -70,4 +70,4 @@ Three fixtures, each audited twice from scratch (runs A and B) in Claude Code on
 
 ### Cost
 
-A verifier used about 85,000 input tokens (mostly the agent's own system prompt) and cost about 0.45 USD, as reported by the CLI, when run as a separate process; a reviewer used about 100,000 tokens. A full audit of one of these fixtures is 10 reviewers and 25 to 34 verifiers.
+A verifier used about 85,000 input tokens (mostly the agent's own system prompt) and cost about 0.45 USD, as reported by the CLI, when run as a separate process; a reviewer used about 100,000 tokens. A full audit of one of these fixtures is 10 reviewers and 25 to 34 verifiers. On a real repository of 1,283 files, 8 reviewers cost 2.06 USD each and 18 verifiers 0.58 USD each, 27.00 USD in all.

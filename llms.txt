@@ -17,7 +17,7 @@ Or as a Claude Code plugin:
 /plugin install compliance-audit@compliance-audit
 ```
 
-Then ask the agent: `run a compliance audit of this repository`. Output goes to `~/compliance-audit/<repo>/run-<N>/`: `REPORT.md`, `findings.json`, `coverage.csv`, `evidence-manifest.json`, `results.sarif`, with `--oscal` an OSCAL 1.1.3 assessment-results file, and with `--sdr` a draft FedRAMP 20x Security Decision Record.
+Then ask the agent: `run a compliance audit of this repository`. Output goes to `~/compliance-audit/<repo>/run-<N>/`: `SUMMARY.md`, `REPORT.md`, `findings.json`, `coverage.csv`, `evidence-manifest.json`, `results.sarif`, with `--oscal` an OSCAL 1.1.3 assessment-results file, and with `--sdr` a draft FedRAMP 20x Security Decision Record.
 
 ## Docs
 
@@ -27,5 +27,6 @@ Then ask the agent: `run a compliance audit of this repository`. Output goes to 
 - [Framework sources and limits](https://github.com/noru-tech/compliance-audit-skill/blob/main/docs/framework-sources.md)
 - [Benchmark method and results](https://github.com/noru-tech/compliance-audit-skill/blob/main/bench/README.md)
 - [Sample report](https://github.com/noru-tech/compliance-audit-skill/blob/main/docs/sample-run/REPORT.md)
+- [A run on a real repository](https://github.com/noru-tech/compliance-audit-skill/blob/main/docs/real-run/healthchecks/README.md)
 - [Known limitations](https://github.com/noru-tech/compliance-audit-skill/blob/main/KNOWN-LIMITATIONS.md)
 - [Security policy and threat model](https://github.com/noru-tech/compliance-audit-skill/blob/main/SECURITY.md)

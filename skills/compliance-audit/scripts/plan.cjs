@@ -200,7 +200,7 @@ function main() {
     'estimate:',
     `  ${groups.length} reviewer agent(s), one per check domain`,
     `  up to ${applicable} verifier agent(s), one per verified or failed verdict`,
-    '  each agent reads a few files; expect a few minutes per agent. Cost has not been benchmarked yet.',
+    '  each agent reads a few files; expect a few minutes per agent. Measured cost: see "Cost" in bench/README.md.',
     '',
     `next: node ${path.join(__dirname, 'collect.cjs')} --run ${runDir}`,
   ];

@@ -1,0 +1,3584 @@
+{
+  "schema_version": "0.1",
+  "repository": {
+    "name": "healthchecks",
+    "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05",
+    "uncommitted_changes": false
+  },
+  "hash": "snippet_sha256 is the SHA-256 of the cited lines, joined with \"\\n\", as read from the working tree at the time of the run.",
+  "entries": [
+    {
+      "id": "ACC-001/reviewer/1",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/urls.py",
+      "start_line": 15,
+      "end_line": 21,
+      "snippet_sha256": "97be8472b115e4301a468b90284676c6c23842949ee9e539720fbbf0c31d51f1",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/reviewer/2",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/decorators.py",
+      "start_line": 56,
+      "end_line": 61,
+      "snippet_sha256": "922bfc4d99462c39e7989eb869b853f6c925d4f28fdc209b92be9e66305e05c4",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/reviewer/3",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/decorators.py",
+      "start_line": 79,
+      "end_line": 84,
+      "snippet_sha256": "fbe50f49d926b19b85e045e466e319b2416e01a57517b1fa349aa11bc44ebb4c",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/reviewer/4",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/views.py",
+      "start_line": 317,
+      "end_line": 319,
+      "snippet_sha256": "ba7b09d4ae19fdfc1d1500b09aa550dd4a28121e030f634b2d71a7836ce0835a",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/reviewer/5",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/views.py",
+      "start_line": 386,
+      "end_line": 388,
+      "snippet_sha256": "5bd1f504e91186a84decb752ef440d3f9a79e5164e82152b5823cb1972da2a75",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/reviewer/6",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/views.py",
+      "start_line": 1128,
+      "end_line": 1130,
+      "snippet_sha256": "5215143d2d7a16a1480dbb329da2ee20076c0dcf418a83467a2a9f7b4534ff09",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/reviewer/7",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/views.py",
+      "start_line": 1404,
+      "end_line": 1406,
+      "snippet_sha256": "2a5577a4f0cb3a11d4caa93dd5b963ccfb2e46b82180877d6424ebf3d38e9c2c",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/reviewer/8",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 877,
+      "end_line": 883,
+      "snippet_sha256": "3cae98252ff1c24f75cad5494d4e2411c6550e026ac6020cf380518318b439e3",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/reviewer/9",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/integrations/prometheus/views.py",
+      "start_line": 47,
+      "end_line": 52,
+      "snippet_sha256": "47d673089cc12617936dcae4a47da51857277bc273adc6c2962866309d9aae6a",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/reviewer/10",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 761,
+      "end_line": 762,
+      "snippet_sha256": "87f9a256444a65d16a690b508a527685613ef2738935b02a997901e6a9faeb15",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/reviewer/11",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 908,
+      "end_line": 913,
+      "snippet_sha256": "107054337eb8824ba11fe4a053b36390150645e35fe1bb13aa428d2e765f78d2",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/reviewer/12",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 631,
+      "end_line": 635,
+      "snippet_sha256": "7fb0e11b2abb7bb8e8e5f919deec45e319083ee4d658982695859eea48304b93",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/reviewer/13",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 647,
+      "end_line": 652,
+      "snippet_sha256": "464aaee5d4afcba61280696a80a733ddb53af93864b1d7060f7caa133c859162",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/reviewer/14",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/integrations/email/views.py",
+      "start_line": 75,
+      "end_line": 82,
+      "snippet_sha256": "b1eefb4687d989fe0c00b006f92bc3584842a7a4ac25a88ae2420f4cb704c4e0",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/reviewer/15",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/integrations/telegram/views.py",
+      "start_line": 61,
+      "end_line": 64,
+      "snippet_sha256": "e651654dfbf56a3190a656e07c3dfe7a85ba13688d7494217d3565cca8494967",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/verifier/1",
+      "check_id": "ACC-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 431,
+      "end_line": 432,
+      "snippet_sha256": "947b13ea7aa23738e2c039ca2bfb0a506bf71d7bbab67e8a33eaa86e3f483e27",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/verifier/2",
+      "check_id": "ACC-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 460,
+      "end_line": 461,
+      "snippet_sha256": "f8a03b1ce69b6e8650d9448f21103499f12e2f1f332ec3151f76806251e08ed8",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/verifier/3",
+      "check_id": "ACC-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 521,
+      "end_line": 522,
+      "snippet_sha256": "3d37b4755265e8a1c010ba07ba88b8608eba0cb4bbd2b4c08cb7631767426051",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/verifier/4",
+      "check_id": "ACC-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 542,
+      "end_line": 543,
+      "snippet_sha256": "f47e45e515af5f52064a5b7a4001dae74b1e8fdbf8e610c3a0a6cb72eb4a3f14",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/verifier/5",
+      "check_id": "ACC-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 838,
+      "end_line": 847,
+      "snippet_sha256": "a7cea0037e02f5475f97fbaeb74aef5219203430a95ac79311ea32ad13d7cb0a",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/verifier/6",
+      "check_id": "ACC-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/views.py",
+      "start_line": 441,
+      "end_line": 442,
+      "snippet_sha256": "d3c42c72f17d2ed0a69e6f6af659feec31056a3f5fd9b33080870909d3cbe68b",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/verifier/7",
+      "check_id": "ACC-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/integrations/prometheus/views.py",
+      "start_line": 41,
+      "end_line": 43,
+      "snippet_sha256": "fa1ca1a29924d201c4b3659b7dcbe4881aa51a8a84a8ea9582e258bee1a8d53a",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-001/verifier/8",
+      "check_id": "ACC-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/decorators.py",
+      "start_line": 17,
+      "end_line": 20,
+      "snippet_sha256": "252e7f54b04c2ce5e27ed2c4f73c1a6f2e6730b2b8726e81c7f9b0e129c19f5f",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/reviewer/1",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/views.py",
+      "start_line": 129,
+      "end_line": 137,
+      "snippet_sha256": "46f5400d7c29b8230e49d091ae22d3f2279c7ae854dbeb478de8bca2a9e2f3c2",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/reviewer/2",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/views.py",
+      "start_line": 140,
+      "end_line": 145,
+      "snippet_sha256": "6e2e1499eaf1c5fbf8cbf68419beb6de86d54e692560ab6b86a863ff8e048b7e",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/reviewer/3",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/views.py",
+      "start_line": 172,
+      "end_line": 184,
+      "snippet_sha256": "ad3c1e52c7d4536ec1aae7f6aad2da6c4cdf01e9b1982e3725c03cecd2fde89b",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/reviewer/4",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/views.py",
+      "start_line": 350,
+      "end_line": 352,
+      "snippet_sha256": "3ea175dcafd7f913472315d9c715902deccee76542940e25deb4271d8e7dc2d4",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/reviewer/5",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 363,
+      "end_line": 372,
+      "snippet_sha256": "a9ddae904b4ed5162f8b56e7c780c4a592703203d44daf23392bf8e09226e97d",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/reviewer/6",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 413,
+      "end_line": 415,
+      "snippet_sha256": "5146ec14fbe1d309705daa91546de9b1551e760086800ef47bf6648b54944bb8",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/reviewer/7",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 472,
+      "end_line": 474,
+      "snippet_sha256": "011775a808ad5320a840bd72437d194ddcc5397e79b4616b81fe3aefaa5a1a70",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/reviewer/8",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 711,
+      "end_line": 711,
+      "snippet_sha256": "d956b6bcddbec6c171f524f259982d80858299f7d0fbfe320f72f467f9860e11",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/reviewer/9",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 321,
+      "end_line": 326,
+      "snippet_sha256": "80fecb1555eae7da2f78fbca61cd91a2e4bc41bb7399d1e1d54d60229a975b21",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/reviewer/10",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 809,
+      "end_line": 812,
+      "snippet_sha256": "c490dbb3c4c8a39565655d23c1e7d9b58747f17fd00d5f5778eaab18a68307cf",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/reviewer/11",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 504,
+      "end_line": 506,
+      "snippet_sha256": "99871caf62c08503dfe8ea04df3ea5daf4db246af5df42198c6a06224fe5d801",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/reviewer/12",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 546,
+      "end_line": 548,
+      "snippet_sha256": "99871caf62c08503dfe8ea04df3ea5daf4db246af5df42198c6a06224fe5d801",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/reviewer/13",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 619,
+      "end_line": 621,
+      "snippet_sha256": "99871caf62c08503dfe8ea04df3ea5daf4db246af5df42198c6a06224fe5d801",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/reviewer/14",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 347,
+      "end_line": 347,
+      "snippet_sha256": "64172124af8cbeffcba337503788bbbe4e666766d2479aa17402285ca21a6011",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/reviewer/15",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/integrations/signal/views.py",
+      "start_line": 67,
+      "end_line": 68,
+      "snippet_sha256": "4b2c806db6d12f0655d6dfc192e877c8597a33a5df4bea106ab3886b129e01f7",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/verifier/1",
+      "check_id": "ACC-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/views.py",
+      "start_line": 1214,
+      "end_line": 1216,
+      "snippet_sha256": "b697d41c4bdaa281600c15da4b4917af152f30ced382fdddb431468484265dfd",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/verifier/2",
+      "check_id": "ACC-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/views.py",
+      "start_line": 1222,
+      "end_line": 1225,
+      "snippet_sha256": "46d75ce83fa0a44dd5edd7379e78573ce233195a61e58bec5c5c739ca8bb5c91",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/verifier/3",
+      "check_id": "ACC-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/views.py",
+      "start_line": 1233,
+      "end_line": 1236,
+      "snippet_sha256": "b990288d13fa28407ca01704d0cc95db92471f4219a45f22fc879b0c51bdd49a",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/verifier/4",
+      "check_id": "ACC-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/views.py",
+      "start_line": 1068,
+      "end_line": 1068,
+      "snippet_sha256": "17a7cc5ab9666a1e69e4dd590a24c7f20153822e48d2b98b22dd2f7fa1dac6a3",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/verifier/5",
+      "check_id": "ACC-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/views.py",
+      "start_line": 1315,
+      "end_line": 1315,
+      "snippet_sha256": "273144500d8a195d5d4e6f3c0e0890f22f10c8675595d0fc7628e566ff14e783",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/verifier/6",
+      "check_id": "ACC-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 672,
+      "end_line": 673,
+      "snippet_sha256": "3d2c774d1329f086b247368159b932b1b5c00caddc30ec0461094bcbfefefdd8",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/verifier/7",
+      "check_id": "ACC-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/decorators.py",
+      "start_line": 59,
+      "end_line": 63,
+      "snippet_sha256": "b0208a9e680e12da53f328886e75495cb1cb948a5f54715d67b78543f23c6038",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/verifier/8",
+      "check_id": "ACC-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 881,
+      "end_line": 883,
+      "snippet_sha256": "ae014610e82e27d85fc6fb0049468e8b3fe493267f00fef1a24a098670bd1235",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/verifier/9",
+      "check_id": "ACC-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/integrations/telegram/views.py",
+      "start_line": 130,
+      "end_line": 130,
+      "snippet_sha256": "ae2d754d1e87d5deba9639f2875e9f8167985ea3669230f346edc980d06642dc",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/verifier/10",
+      "check_id": "ACC-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/integrations/github/views.py",
+      "start_line": 50,
+      "end_line": 51,
+      "snippet_sha256": "7214f6e032068cbcde58c8103079e8773b349e56709e8090a3440a9a4261817b",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/verifier/11",
+      "check_id": "ACC-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/integrations/prometheus/views.py",
+      "start_line": 50,
+      "end_line": 54,
+      "snippet_sha256": "b11a9e085d863ff833d6d5e283ef4e731d456606dc932cbbf9e7f980b0c163f2",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/verifier/12",
+      "check_id": "ACC-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 440,
+      "end_line": 441,
+      "snippet_sha256": "ed2342f5324129cba4e462a650a05284e34c364ce2321f5a90f502ea0c74fde6",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-002/verifier/13",
+      "check_id": "ACC-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 500,
+      "end_line": 502,
+      "snippet_sha256": "38deb6f83ba1b5fd2256e4cd93e0bdcc799b585b72d4ea8e21c49a241e634573",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-003/reviewer/1",
+      "check_id": "ACC-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 259,
+      "end_line": 265,
+      "snippet_sha256": "83c0a99880fcdfd4970290a55b7ea183f1ec029ff4575bc7348cd4a8a8b8fd70",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-003/reviewer/2",
+      "check_id": "ACC-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "requirements.txt",
+      "start_line": 2,
+      "end_line": 2,
+      "snippet_sha256": "f5c834e507448d37995b19fdb4fc2b571b71155cea23f14d5ec72f9b13623395",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-003/reviewer/3",
+      "check_id": "ACC-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 584,
+      "end_line": 586,
+      "snippet_sha256": "5abeb693a5a12c7746bdc236e7f7981ee53de7a4fe7726aeaf49958159ca8eec",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-003/reviewer/4",
+      "check_id": "ACC-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/backends.py",
+      "start_line": 59,
+      "end_line": 60,
+      "snippet_sha256": "1c8fe0e0e83a45747daabe7fc1f91069b2bb37c69f33b364c8f9f69381a62b51",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-003/reviewer/5",
+      "check_id": "ACC-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/models.py",
+      "start_line": 129,
+      "end_line": 143,
+      "snippet_sha256": "d39d3883d7debacbc463159f2a800121e88f5bf48107d846e20090c3c27d4c22",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-003/reviewer/6",
+      "check_id": "ACC-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/management/commands/createsuperuser.py",
+      "start_line": 86,
+      "end_line": 86,
+      "snippet_sha256": "96605d3035bd25c27f0f6831e00497b6d2f4a59448e70abbc19e68e80c6fe85a",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-003/reviewer/7",
+      "check_id": "ACC-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 455,
+      "end_line": 458,
+      "snippet_sha256": "c7b3f8293dfb324a24df1bd6fe9f807293c7a66418610eb1adcbae68bca779ec",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-003/verifier/1",
+      "check_id": "ACC-003",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 79,
+      "end_line": 79,
+      "snippet_sha256": "1f568283e1c66bd3c745eeaa49c6c0a2e73082479279facf24dca73c4ff846a0",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-003/verifier/2",
+      "check_id": "ACC-003",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 456,
+      "end_line": 458,
+      "snippet_sha256": "521f81bace0d0ad9732ccd6b14b7b7f50664b5ceedb1a196848cc7900e43bd89",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-003/verifier/3",
+      "check_id": "ACC-003",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "hc/accounts/**/*.py"
+      ],
+      "regex": "hashlib",
+      "files_searched": 105
+    },
+    {
+      "id": "ACC-003/verifier/4",
+      "check_id": "ACC-003",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "hc/local_settings.py.example",
+        "docker/**"
+      ],
+      "regex": "PASSWORD_HASHERS",
+      "files_searched": 8
+    },
+    {
+      "id": "ACC-004/reviewer/1",
+      "check_id": "ACC-004",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "hc/settings.py",
+        "hc/local_settings.py.example",
+        "docker/*",
+        "templates/docs/*.md",
+        "README.md"
+      ],
+      "regex": "SESSION_COOKIE",
+      "files_searched": 45
+    },
+    {
+      "id": "ACC-004/reviewer/2",
+      "check_id": "ACC-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 139,
+      "end_line": 151,
+      "snippet_sha256": "712cbc5312d04976b263ed80bddebd6a6ce2c1f267a070f70bfedd517cb2ecb0",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-004/reviewer/3",
+      "check_id": "ACC-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 151,
+      "end_line": 158,
+      "snippet_sha256": "3ff6347420d86ffc17dc7e4ee09fedddd814f7409a7549be8be9abe89298438a",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-004/reviewer/4",
+      "check_id": "ACC-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/Dockerfile",
+      "start_line": 45,
+      "end_line": 46,
+      "snippet_sha256": "1e649be9758ed80c5943bd3012822e63b3a7c262975bf1b9ec0d3680c98e0b43",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-004/reviewer/5",
+      "check_id": "ACC-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 451,
+      "end_line": 453,
+      "snippet_sha256": "24d294890a54e6c8d143bbaab01cda039fbd0df5b3a9b432f6e552ebc58e500a",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-004/reviewer/6",
+      "check_id": "ACC-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/models.py",
+      "start_line": 137,
+      "end_line": 143,
+      "snippet_sha256": "8c15aa4aa93a31ff3a47de68aecd00eea4791839881b108f660f690aecf8b26e",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-004/verifier/1",
+      "check_id": "ACC-004",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "hc/*.py",
+        "hc/**/middleware.py",
+        "hc/**/apps.py",
+        "docker/**",
+        "hc/local_settings.py.example",
+        "*.md"
+      ],
+      "regex": "(SESSION|CSRF)_COOKIE_SECURE",
+      "files_searched": 22
+    },
+    {
+      "id": "ACC-004/verifier/2",
+      "check_id": "ACC-004",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 79,
+      "end_line": 80,
+      "snippet_sha256": "b2495ef21733387458f2b87f3ab352c8c3752530f41b4c26ed3c3f85d40ed999",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-005/reviewer/1",
+      "check_id": "ACC-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/forms.py",
+      "start_line": 100,
+      "end_line": 110,
+      "snippet_sha256": "3dc94ffdcb777462874fbdc87f72602e1e655de350477e000187dd37dca928c6",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-005/reviewer/2",
+      "check_id": "ACC-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/forms.py",
+      "start_line": 76,
+      "end_line": 85,
+      "snippet_sha256": "967c7affe356d0c2818dcdf4c24813984b225326692805d5681f92bdf572e053",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-005/reviewer/3",
+      "check_id": "ACC-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/forms.py",
+      "start_line": 37,
+      "end_line": 50,
+      "snippet_sha256": "e1e0b66f7f703c9cf7c043056e4b098ddab117b3a131f4cb1957ac607a6e1a46",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-005/reviewer/4",
+      "check_id": "ACC-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 904,
+      "end_line": 908,
+      "snippet_sha256": "56e7a8262f707466734175ea50410741796f824cbc031bbe143c6bc845ee0414",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-005/reviewer/5",
+      "check_id": "ACC-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/decorators.py",
+      "start_line": 31,
+      "end_line": 36,
+      "snippet_sha256": "d079e015a833b3204cd65ca3b63fadfffa5f6b41b53a76dfdc4dca8dd1665ea0",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-005/reviewer/6",
+      "check_id": "ACC-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/models.py",
+      "start_line": 1445,
+      "end_line": 1468,
+      "snippet_sha256": "2c2730aa2b3b59e06fd5180d48f5411c18706e0d98c7a2c8d68cf39e7e4674c0",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-005/reviewer/7",
+      "check_id": "ACC-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/models.py",
+      "start_line": 1505,
+      "end_line": 1511,
+      "snippet_sha256": "46f240902f67268889577ec37cf8a6974f7afed10ae56e9904b814b1d28f3438",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-005/reviewer/8",
+      "check_id": "ACC-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/models.py",
+      "start_line": 1556,
+      "end_line": 1562,
+      "snippet_sha256": "ccf801a334e1fd982675d8a3b79c6405d9861f23345cbc7b5c31b5bc42e363b3",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-005/reviewer/9",
+      "check_id": "ACC-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/urls.py",
+      "start_line": 16,
+      "end_line": 16,
+      "snippet_sha256": "2f5e913af63560f04d1640b599feee3630434b1a9e03147bd5656d6949504a22",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-005/verifier/1",
+      "check_id": "ACC-005",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 269,
+      "end_line": 269,
+      "snippet_sha256": "31e6bd94dae50fca7e3080ae0e5481e35fb2d379a649c0f1395fda1daba99f57",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-005/verifier/2",
+      "check_id": "ACC-005",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/models.py",
+      "start_line": 129,
+      "end_line": 130,
+      "snippet_sha256": "a41e09680f0123422b47e1ceb37f63dc7ef55ce3a33c07b527f3f9dd6d37bb1e",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "ACC-005/verifier/3",
+      "check_id": "ACC-005",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/decorators.py",
+      "start_line": 59,
+      "end_line": 61,
+      "snippet_sha256": "5b0fde288ddc30006096fd47afe82391416e7d9d2a58f1e27b4fa7340d75cfc0",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CHG-001/reviewer/1",
+      "check_id": "CHG-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/pull_request_template.md",
+      "start_line": 3,
+      "end_line": 4,
+      "snippet_sha256": "c5889c46130236acd700e10d3680da379cbe759b49b18558ea21b463119b2f6a",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CHG-001/reviewer/2",
+      "check_id": "CHG-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "CODEOWNERS",
+        ".github/CODEOWNERS",
+        "docs/CODEOWNERS"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "CHG-001/reviewer/3",
+      "check_id": "CHG-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf",
+        "**/*.tf.json"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "CHG-001/reviewer/4",
+      "check_id": "CHG-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/settings.yml",
+        ".github/rulesets/*"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "CHG-001/reviewer/5",
+      "check_id": "CHG-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.{yml,yaml}"
+      ],
+      "regex": "git push|contents:\\s*write",
+      "files_searched": 4
+    },
+    {
+      "id": "CHG-002/reviewer/1",
+      "check_id": "CHG-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/tests.yml",
+      "start_line": 3,
+      "end_line": 7,
+      "snippet_sha256": "058f1f9c0ff058771b446e06f23924e7ff9329436ae26bc134cdd452a3e57dbe",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CHG-002/reviewer/2",
+      "check_id": "CHG-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/mypy.yml",
+      "start_line": 3,
+      "end_line": 7,
+      "snippet_sha256": "058f1f9c0ff058771b446e06f23924e7ff9329436ae26bc134cdd452a3e57dbe",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CHG-002/reviewer/3",
+      "check_id": "CHG-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf",
+        "**/*.tf.json"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "CHG-002/reviewer/4",
+      "check_id": "CHG-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/settings.yml",
+        ".github/rulesets/*"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "CHG-003/reviewer/1",
+      "check_id": "CHG-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/publish_docker_image.yml",
+      "start_line": 3,
+      "end_line": 6,
+      "snippet_sha256": "7bb53469adfefcb1e84d0a783a00da9f23a9490df6ee7df5e9d2e171d86a0834",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CHG-003/reviewer/2",
+      "check_id": "CHG-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/publish_docker_image.yml",
+      "start_line": 36,
+      "end_line": 43,
+      "snippet_sha256": "25dc021c457ee2e49ff959078e00f06b68efeaa5c4ddfb25d1cebd78bcc5c9d9",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CHG-003/reviewer/3",
+      "check_id": "CHG-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "README.md",
+      "start_line": 537,
+      "end_line": 540,
+      "snippet_sha256": "fd193a1fba9710e94926fe13007f39fa7d6fefa029635b274ff3b00c5734d66d",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CHG-003/reviewer/4",
+      "check_id": "CHG-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.{yml,yaml}"
+      ],
+      "regex": "environment:|id-token|kubectl|terraform|helm |ssh|rsync",
+      "files_searched": 4
+    },
+    {
+      "id": "CHG-003/reviewer/5",
+      "check_id": "CHG-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/deploy*.{sh,js,ts,py}",
+        "**/release*.{sh,js,ts,py}",
+        "Makefile",
+        "**/Makefile",
+        "Procfile",
+        "fly.toml",
+        "render.yaml",
+        "vercel.json",
+        "netlify.toml",
+        "app.yaml"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "CHG-003/reviewer/6",
+      "check_id": "CHG-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf",
+        "**/fabfile.py",
+        "**/Chart.yaml",
+        "**/kustomization.yaml"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "CRY-002/reviewer/1",
+      "check_id": "CRY-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/gunicorn.conf.py",
+      "start_line": 3,
+      "end_line": 4,
+      "snippet_sha256": "972497210b3efd4aacf5f26a859d4a5298a2e5c89a6adf09369a9bbe0280060f",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-002/reviewer/2",
+      "check_id": "CRY-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/gunicorn.conf.py",
+      "start_line": 13,
+      "end_line": 14,
+      "snippet_sha256": "4adb7573db91e5f91c51b13fdb7cb17a8f54a968929cbe1bb5eb172be2af0c20",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-002/reviewer/3",
+      "check_id": "CRY-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/docker-compose.yml",
+      "start_line": 21,
+      "end_line": 22,
+      "snippet_sha256": "1562e140fbe83c484275ced18295c311afd7945b30bd4d667f978a3f36fe4335",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-002/reviewer/4",
+      "check_id": "CRY-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/run.sh",
+      "start_line": 27,
+      "end_line": 27,
+      "snippet_sha256": "ab87b3a6fb754b193308ea5620263025ba0392d34ac2b73bfa04e8f30a974a7a",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-002/reviewer/5",
+      "check_id": "CRY-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 79,
+      "end_line": 80,
+      "snippet_sha256": "b2495ef21733387458f2b87f3ab352c8c3752530f41b4c26ed3c3f85d40ed999",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-002/reviewer/6",
+      "check_id": "CRY-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf",
+        "**/nginx*",
+        "**/Caddyfile",
+        "**/traefik*",
+        "**/*ingress*"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "CRY-002/reviewer/7",
+      "check_id": "CRY-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "docker/**",
+        "hc/settings.py"
+      ],
+      "regex": "certfile|keyfile|ssl_context|SECURE_SSL_REDIRECT|SECURE_HSTS",
+      "files_searched": 8
+    },
+    {
+      "id": "CRY-003/reviewer/1",
+      "check_id": "CRY-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 221,
+      "end_line": 239,
+      "snippet_sha256": "5ad671ca6a15176e32137064559c849b9c6af7d46792b4de831cd33456b221ae",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-003/reviewer/2",
+      "check_id": "CRY-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 242,
+      "end_line": 253,
+      "snippet_sha256": "c3a561cfcf2a4a7a0abb18b539bb13eb3b6df240ed9b57139140ec8b4de25d89",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-003/reviewer/3",
+      "check_id": "CRY-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/.env.example",
+      "start_line": 17,
+      "end_line": 25,
+      "snippet_sha256": "778e220996448d86f0c73372ed98c606852001930b8de9c19eab9ff698a4b75d",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-003/reviewer/4",
+      "check_id": "CRY-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "hc/settings.py",
+        "docker/**",
+        "docker/.env.example"
+      ],
+      "regex": "verify-full|verify-ca|sslrootcert|ssl_mode|ssl_ca",
+      "files_searched": 8
+    },
+    {
+      "id": "CRY-003/verifier/1",
+      "check_id": "CRY-003",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 234,
+      "end_line": 234,
+      "snippet_sha256": "81e97de9bc138638d248b8e99ef429e6092e477e55b946a924b803be96393786",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-003/verifier/2",
+      "check_id": "CRY-003",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/docker-compose.yml",
+      "start_line": 5,
+      "end_line": 11,
+      "snippet_sha256": "957a883e02ded2fa37619ac33487ecd0396400531f28064e1191ad8a21c0a72a",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-003/verifier/3",
+      "check_id": "CRY-003",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.py",
+        "**/*.yml",
+        "**/*.yaml",
+        "**/*.example",
+        "**/*.sh",
+        "**/*.toml",
+        "**/*.cfg"
+      ],
+      "regex": "verify-full|verify-ca|sslrootcert",
+      "files_searched": 675
+    },
+    {
+      "id": "CRY-004/reviewer/1",
+      "check_id": "CRY-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/lib/badges.py",
+      "start_line": 103,
+      "end_line": 105,
+      "snippet_sha256": "d81be46302d8f88aae27ad8bc370d5ef01e84c5708bd6f644a717593e0d43504",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-004/reviewer/2",
+      "check_id": "CRY-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/lib/badges.py",
+      "start_line": 111,
+      "end_line": 111,
+      "snippet_sha256": "543ade921f5a9c800f68ab6a00d20829fac212382a2f0e32c250b13820c5468e",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-004/reviewer/3",
+      "check_id": "CRY-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 761,
+      "end_line": 762,
+      "snippet_sha256": "87f9a256444a65d16a690b508a527685613ef2738935b02a997901e6a9faeb15",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-004/reviewer/4",
+      "check_id": "CRY-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/models.py",
+      "start_line": 431,
+      "end_line": 434,
+      "snippet_sha256": "082678b21dddadc3f846383555703ac920128fd86ceb53ea386f39410d055481",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-004/reviewer/5",
+      "check_id": "CRY-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/models.py",
+      "start_line": 1492,
+      "end_line": 1493,
+      "snippet_sha256": "9ecfeb4969ea9e1cbf3addc99e9d82be2b55a789783ca175f5f65d7845970adf",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-004/verifier/1",
+      "check_id": "CRY-004",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 749,
+      "end_line": 753,
+      "snippet_sha256": "9f6b8d513ae9e4c226509f9e6806b206048b10b7db3500b786e38604ab09f5ec",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "CRY-004/verifier/2",
+      "check_id": "CRY-004",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/models.py",
+      "start_line": 471,
+      "end_line": 475,
+      "snippet_sha256": "073463034b11c2093f5f52ef0e9d64525d8f385c69f5a794aafd4adcfd2d3583",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/1",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 683,
+      "end_line": 699,
+      "snippet_sha256": "4565ad8869390bc1d3df9f7c2ec5b64162aaf900dfc672bac0e53bbb59dfbc63",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/2",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/management/commands/pruneusers.py",
+      "start_line": 37,
+      "end_line": 45,
+      "snippet_sha256": "804214b25fa06a0d7c646a8bfb3388c69c7173b18ebc87ebc6929421befb760f",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/3",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/models.py",
+      "start_line": 84,
+      "end_line": 84,
+      "snippet_sha256": "0bb73c2a25e009dac391149b98cb47adfe69b01e8499d9b619a8ea13046ede94",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/4",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/models.py",
+      "start_line": 459,
+      "end_line": 459,
+      "snippet_sha256": "dc5454f8071383293d3fb57266275c381276c45b511b9c8736c033eb629e9e87",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/5",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/models.py",
+      "start_line": 620,
+      "end_line": 621,
+      "snippet_sha256": "22b1682b2178d9f95e32d0a39218ef7f9a5448a11a1437318010a2c0a0c788f8",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/6",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/models.py",
+      "start_line": 643,
+      "end_line": 643,
+      "snippet_sha256": "c2d085a989370228dec298dc987cebe2e6793fc300a1dcd45abb583f9c43ce9c",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/7",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/payments/models.py",
+      "start_line": 8,
+      "end_line": 8,
+      "snippet_sha256": "0bb73c2a25e009dac391149b98cb47adfe69b01e8499d9b619a8ea13046ede94",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/8",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/models.py",
+      "start_line": 198,
+      "end_line": 198,
+      "snippet_sha256": "8cfc00513650473789db7415716378f311b560510a1c30556dc206d572832684",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/9",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/models.py",
+      "start_line": 691,
+      "end_line": 691,
+      "snippet_sha256": "bb080ffc20f8c2dd6d1015c185239f867c6de2d79d33503c0d51cd499c8cfde7",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/10",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/models.py",
+      "start_line": 1021,
+      "end_line": 1021,
+      "snippet_sha256": "8cfc00513650473789db7415716378f311b560510a1c30556dc206d572832684",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/11",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/models.py",
+      "start_line": 1345,
+      "end_line": 1347,
+      "snippet_sha256": "1b968cba2ede1695a1c8a3447ae8d01359153d67bd24b6d41dc5f02d71b7333f",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/12",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/models.py",
+      "start_line": 1365,
+      "end_line": 1365,
+      "snippet_sha256": "bb080ffc20f8c2dd6d1015c185239f867c6de2d79d33503c0d51cd499c8cfde7",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/13",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "README.md",
+      "start_line": 278,
+      "end_line": 285,
+      "snippet_sha256": "1c675393c1098ba9a30a1e5ef7610b66fce493c4dde258fd6095a6382c4a2a36",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/14",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/management/commands/pruneobjects.py",
+      "start_line": 21,
+      "end_line": 44,
+      "snippet_sha256": "f788a964bcbce7340731433d35fb1b6d6a35aec5b2eb265ddaa96bb03514fb52",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/15",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 187,
+      "end_line": 200,
+      "snippet_sha256": "75d758e080558863e290b20857692abf5f3c9a6469c6fce6fc1ecc75fce87b55",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/16",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/logs/__init__.py",
+      "start_line": 21,
+      "end_line": 27,
+      "snippet_sha256": "de1079e131d45087c2d6bcce4e35625c43eb8460bad3d61d4eaad917ad19b6ab",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/17",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 738,
+      "end_line": 738,
+      "snippet_sha256": "6819913ad894321a9e376dfe8a28c49a50a27a9a876776764f4fa6225fbb54ee",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-001/reviewer/18",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "hc/logs/**/*.py"
+      ],
+      "regex": "\\.delete\\(",
+      "files_searched": 11
+    },
+    {
+      "id": "DAT-001/reviewer/19",
+      "check_id": "DAT-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "docker/run.sh",
+        "docker/docker-compose.yml",
+        "docker/Dockerfile",
+        ".github/workflows/*.yml"
+      ],
+      "regex": "pruneobjects",
+      "files_searched": 7
+    },
+    {
+      "id": "DAT-002/reviewer/1",
+      "check_id": "DAT-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/models.py",
+      "start_line": 571,
+      "end_line": 603,
+      "snippet_sha256": "091fc290fd79ec635fb62d5579f08600de67d6c2dcca335e52c785dae4521093",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-002/reviewer/2",
+      "check_id": "DAT-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/models.py",
+      "start_line": 89,
+      "end_line": 89,
+      "snippet_sha256": "4afd2b83a9e6ad7b22dee5791d94ffe7646c8ba02490f5bb373ebf828d6f7cf3",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-002/reviewer/3",
+      "check_id": "DAT-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/lib/s3.py",
+      "start_line": 120,
+      "end_line": 128,
+      "snippet_sha256": "27d1006f2492849848d694fb3e705d780f91ea0756ad1dac1e173be156a7f6e6",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-002/reviewer/4",
+      "check_id": "DAT-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/management/commands/prunetokenbucket.py",
+      "start_line": 16,
+      "end_line": 18,
+      "snippet_sha256": "bdec70eee4f2efbf90dd4b6d480d9c967f3a30b30f3f267772755c8c43271cd8",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-002/reviewer/5",
+      "check_id": "DAT-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/management/commands/pruneusers.py",
+      "start_line": 26,
+      "end_line": 33,
+      "snippet_sha256": "0a26f54e87f388aad977cc02872d5a2647e7ffdbe107886356c1b1862cd64bf6",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-002/reviewer/6",
+      "check_id": "DAT-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "README.md",
+      "start_line": 260,
+      "end_line": 262,
+      "snippet_sha256": "39baf1017f1bbc5b43f7d72e142e95044343b790f02a6b438431e142b2c8e678",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-002/reviewer/7",
+      "check_id": "DAT-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/run.sh",
+      "start_line": 17,
+      "end_line": 27,
+      "snippet_sha256": "87f14cbed11f9c78966ab3963eb536275dfef6c53f45a77e50a73366ad20674c",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-002/reviewer/8",
+      "check_id": "DAT-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/logs/management/commands/sendlogs.py",
+      "start_line": 15,
+      "end_line": 19,
+      "snippet_sha256": "9d5cd567908be07b7944c885a7adfcd594069e51292c4a0c6efd86111c7a1597",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-002/reviewer/9",
+      "check_id": "DAT-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/logs/models.py",
+      "start_line": 18,
+      "end_line": 24,
+      "snippet_sha256": "5aff96a5e9dbd1831417dd98be7bc9832e3e441f37d0602ee925d7301b848dcd",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-002/reviewer/10",
+      "check_id": "DAT-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "hc/logs/**/*.py"
+      ],
+      "regex": "\\.delete\\(",
+      "files_searched": 11
+    },
+    {
+      "id": "DAT-002/reviewer/11",
+      "check_id": "DAT-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "docker/run.sh",
+        "docker/docker-compose.yml",
+        "docker/Dockerfile",
+        ".github/workflows/*.yml"
+      ],
+      "regex": "prune|clearsessions|cron",
+      "files_searched": 7
+    },
+    {
+      "id": "DAT-002/reviewer/12",
+      "check_id": "DAT-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.py",
+        "**/*.sh",
+        "**/*.md",
+        "**/*.yml"
+      ],
+      "regex": "clearsessions",
+      "files_searched": 714
+    },
+    {
+      "id": "DAT-002/reviewer/13",
+      "check_id": "DAT-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "DAT-003/reviewer/1",
+      "check_id": "DAT-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/test.py",
+      "start_line": 30,
+      "end_line": 33,
+      "snippet_sha256": "b4a5578ae2600a1a9fc1e536935ff0a561ad8342038b37fed98ad153b0f17fcc",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-003/reviewer/2",
+      "check_id": "DAT-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/test.py",
+      "start_line": 45,
+      "end_line": 47,
+      "snippet_sha256": "360e05c90f926b030bfb975f6383a19b7aa035eaa4a01658401181affaa0a82f",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-003/reviewer/3",
+      "check_id": "DAT-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/test.py",
+      "start_line": 61,
+      "end_line": 63,
+      "snippet_sha256": "d6e41b2380222b331608e1c1cedb5ec6b9ea70e4ef3ae306ef3fe7467cee45bf",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-003/reviewer/4",
+      "check_id": "DAT-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/tests.yml",
+      "start_line": 53,
+      "end_line": 59,
+      "snippet_sha256": "dff80fb9fd82540034cbf0b1a454ab119d4787314066afbcfc3de85907ce86ae",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-003/reviewer/5",
+      "check_id": "DAT-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "README.md",
+      "start_line": 291,
+      "end_line": 294,
+      "snippet_sha256": "960fb515f8d71c7962437d7c105cf1c467b5f8baa24d5cc7858d14beac2fd757",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-003/reviewer/6",
+      "check_id": "DAT-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "templates/docs/self_hosted.md",
+      "start_line": 200,
+      "end_line": 202,
+      "snippet_sha256": "d0645727f0b4d3763ef5716d6b89176d3afc6691410f7c1ddf21b3a517c30ff5",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "DAT-003/reviewer/7",
+      "check_id": "DAT-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/seed*",
+        "**/seeds/**",
+        "**/fixtures/**",
+        "**/factories/**",
+        "**/testdata/**",
+        "**/*.fixture.*",
+        "**/mock*/**"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "DAT-003/reviewer/8",
+      "check_id": "DAT-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.py",
+        "**/*.sh",
+        "**/*.yml",
+        "docker/*"
+      ],
+      "regex": "pg_restore|mysqldump|mongodump|loaddata|dumpdata",
+      "files_searched": 676
+    },
+    {
+      "id": "LOG-001/reviewer/1",
+      "check_id": "LOG-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/forms.py",
+      "start_line": 108,
+      "end_line": 110,
+      "snippet_sha256": "0f0fe723e87497b9d9a6ecce610d2497db841ad8b9a1fe8e7c8719ade685ebe9",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-001/reviewer/2",
+      "check_id": "LOG-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/backends.py",
+      "start_line": 59,
+      "end_line": 60,
+      "snippet_sha256": "1c8fe0e0e83a45747daabe7fc1f91069b2bb37c69f33b364c8f9f69381a62b51",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-001/reviewer/3",
+      "check_id": "LOG-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/admin.py",
+      "start_line": 210,
+      "end_line": 213,
+      "snippet_sha256": "21b481c40c4e2eb49f49ad1f64b00d7e0d7fb748594a45485b381803cbc7e230",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-001/reviewer/4",
+      "check_id": "LOG-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/admin.py",
+      "start_line": 227,
+      "end_line": 234,
+      "snippet_sha256": "3f7f13b30d74edb3ed49f6525fb7479d644bc8529d7fdd03ca7122c74ba5b2c2",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-001/reviewer/5",
+      "check_id": "LOG-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/admin.py",
+      "start_line": 340,
+      "end_line": 346,
+      "snippet_sha256": "0f423cfc31e7a127857db7772a7adb821bfe72a31395d40c58823282f51365a8",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-001/reviewer/6",
+      "check_id": "LOG-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.py"
+      ],
+      "regex": "user_login_failed|user_logged_in|LogEntry",
+      "files_searched": 665
+    },
+    {
+      "id": "LOG-001/reviewer/7",
+      "check_id": "LOG-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "hc/accounts/forms.py",
+        "hc/accounts/backends.py",
+        "hc/accounts/admin.py",
+        "hc/accounts/middleware.py",
+        "hc/accounts/models.py"
+      ],
+      "regex": "logger\\.|logging\\.",
+      "files_searched": 5
+    },
+    {
+      "id": "LOG-001/verifier/1",
+      "check_id": "LOG-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.py"
+      ],
+      "regex": "@receiver|log_addition|log_change|log_deletion|log_actions",
+      "files_searched": 665
+    },
+    {
+      "id": "LOG-001/verifier/2",
+      "check_id": "LOG-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "hc/accounts/admin.py",
+        "hc/accounts/forms.py",
+        "hc/accounts/backends.py",
+        "hc/accounts/middleware.py",
+        "hc/accounts/decorators.py"
+      ],
+      "regex": "logger\\.|logging\\.",
+      "files_searched": 5
+    },
+    {
+      "id": "LOG-001/verifier/3",
+      "check_id": "LOG-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 196,
+      "end_line": 199,
+      "snippet_sha256": "c56a59a75cb1150887bd4a48bca8eb7dd1fe8b57adc9a5954d9b1a5413d8ad42",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-001/verifier/4",
+      "check_id": "LOG-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 738,
+      "end_line": 738,
+      "snippet_sha256": "6819913ad894321a9e376dfe8a28c49a50a27a9a876776764f4fa6225fbb54ee",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-001/verifier/5",
+      "check_id": "LOG-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/admin.py",
+      "start_line": 236,
+      "end_line": 239,
+      "snippet_sha256": "0908db3884e3c5f89156ab0f568b840a106ed5128057f5bb65303c373d5be91d",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-002/reviewer/1",
+      "check_id": "LOG-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "manage.py",
+      "start_line": 11,
+      "end_line": 16,
+      "snippet_sha256": "bf908c80d7d26e65a60d17b6067139647e4f8f85d62782b61c461924800a45b8",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-002/reviewer/2",
+      "check_id": "LOG-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/management/commands/createsuperuser.py",
+      "start_line": 45,
+      "end_line": 50,
+      "snippet_sha256": "0497c2c978deec374bf915396b3346a5ce78c847ed0c90b638698de7cf755687",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-002/reviewer/3",
+      "check_id": "LOG-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/management/commands/createsuperuser.py",
+      "start_line": 85,
+      "end_line": 86,
+      "snippet_sha256": "d02dd0e0bbff3b9eb165eb35d5bc98b297f49561aec2e82cb3c2d9b023907845",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-002/reviewer/4",
+      "check_id": "LOG-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/views.py",
+      "start_line": 736,
+      "end_line": 739,
+      "snippet_sha256": "e9bf8aa7b25e90ff68af91a0a809acad70aeb835ac0af1a2df1ef961115a000a",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-002/reviewer/5",
+      "check_id": "LOG-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 187,
+      "end_line": 200,
+      "snippet_sha256": "75d758e080558863e290b20857692abf5f3c9a6469c6fce6fc1ecc75fce87b55",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-002/reviewer/6",
+      "check_id": "LOG-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "hc/**/*.py",
+        "manage.py"
+      ],
+      "regex": "filter_parameters|redact|scrub|addFilter",
+      "files_searched": 663
+    },
+    {
+      "id": "LOG-002/verifier/1",
+      "check_id": "LOG-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/management/commands/createsuperuser.py",
+      "start_line": 26,
+      "end_line": 26,
+      "snippet_sha256": "f8276e7dbc2783ac969362b57f569e64ed6e16ad571fd9afd3be58c0699a1d63",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-002/verifier/2",
+      "check_id": "LOG-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 71,
+      "end_line": 71,
+      "snippet_sha256": "7c09e773e110feaafd9d8eff974de2b5151ae3d504e341874c3807045955cf00",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-002/verifier/3",
+      "check_id": "LOG-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/logs/__init__.py",
+      "start_line": 21,
+      "end_line": 27,
+      "snippet_sha256": "de1079e131d45087c2d6bcce4e35625c43eb8460bad3d61d4eaad917ad19b6ab",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-004/reviewer/1",
+      "check_id": "LOG-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 76,
+      "end_line": 77,
+      "snippet_sha256": "f68df3cb129891c2364e413dbf775f69a7a5366da8d2ecd9ee243c60558b22e5",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-004/reviewer/2",
+      "check_id": "LOG-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "README.md",
+      "start_line": 547,
+      "end_line": 552,
+      "snippet_sha256": "7bd0bbd0ab35014fef424b98b8f4673560fc05d7227e4fee5e28110899de4b4a",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-004/reviewer/3",
+      "check_id": "LOG-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 187,
+      "end_line": 200,
+      "snippet_sha256": "75d758e080558863e290b20857692abf5f3c9a6469c6fce6fc1ecc75fce87b55",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "LOG-004/reviewer/4",
+      "check_id": "LOG-004",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "LOG-004/reviewer/5",
+      "check_id": "LOG-004",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "docker/**/*.{yml,yaml}",
+        ".github/**/*.{yml,yaml}"
+      ],
+      "regex": "alert:|PrometheusRule|alertmanager|sentry|pagerduty|datadog|cloudwatch",
+      "files_searched": 6
+    },
+    {
+      "id": "SDL-001/reviewer/1",
+      "check_id": "SDL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/tests.yml",
+      "start_line": 3,
+      "end_line": 7,
+      "snippet_sha256": "058f1f9c0ff058771b446e06f23924e7ff9329436ae26bc134cdd452a3e57dbe",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-001/reviewer/2",
+      "check_id": "SDL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/tests.yml",
+      "start_line": 53,
+      "end_line": 59,
+      "snippet_sha256": "dff80fb9fd82540034cbf0b1a454ab119d4787314066afbcfc3de85907ce86ae",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-001/reviewer/3",
+      "check_id": "SDL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/coverage.yml",
+      "start_line": 27,
+      "end_line": 30,
+      "snippet_sha256": "06a4db459152a7f8d4622760a10e3a9dd3e456036b189d2c8d41250934a1cf5d",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-001/reviewer/4",
+      "check_id": "SDL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/test.py",
+      "start_line": 24,
+      "end_line": 28,
+      "snippet_sha256": "b10b6ce32eff3975a29d5f56b9e91fc7ca851533970c279c632505ef5743eeca",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-001/reviewer/5",
+      "check_id": "SDL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/accounts/tests/test_add_project.py",
+      "start_line": 10,
+      "end_line": 10,
+      "snippet_sha256": "f35248d57396e17fd113e4f1a98ec0111afc334f44639561882caee6798f3990",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-001/reviewer/6",
+      "check_id": "SDL-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.yml"
+      ],
+      "regex": "continue-on-error|\\|\\| true",
+      "files_searched": 4
+    },
+    {
+      "id": "SDL-001/verifier/1",
+      "check_id": "SDL-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "hc/settings.py",
+        "manage.py"
+      ],
+      "regex": "TEST_RUNNER",
+      "files_searched": 2
+    },
+    {
+      "id": "SDL-001/verifier/2",
+      "check_id": "SDL-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "manage.py",
+      "start_line": 13,
+      "end_line": 17,
+      "snippet_sha256": "53e5cb1f4f4890b5bcaabb929d9329bec902a15647ee5390efdbc40102edc7b7",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-002/reviewer/1",
+      "check_id": "SDL-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.yml"
+      ],
+      "regex": "codeql|semgrep|bandit|sonar|snyk|sarif",
+      "files_searched": 4
+    },
+    {
+      "id": "SDL-002/reviewer/2",
+      "check_id": "SDL-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.yml"
+      ],
+      "regex": "ruff|pylint|flake8|gosec|brakeman|trivy|grype",
+      "files_searched": 4
+    },
+    {
+      "id": "SDL-002/reviewer/3",
+      "check_id": "SDL-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".semgrep.yml",
+        ".semgrep/**",
+        ".github/codeql/**",
+        "sonar-project.properties",
+        ".bandit",
+        "bandit.yml",
+        "pyproject.toml",
+        "setup.cfg",
+        "tox.ini",
+        ".pre-commit-config.yaml",
+        ".flake8",
+        "ruff.toml"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "SDL-002/reviewer/4",
+      "check_id": "SDL-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/mypy.yml",
+      "start_line": 27,
+      "end_line": 28,
+      "snippet_sha256": "79cd7df700be6f0ddf23f9ab84c7c3db45411dd925398b25a74e32ca8d5c5fcf",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-002/verifier/1",
+      "check_id": "SDL-002",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.yml"
+      ],
+      "regex": "security|scan|lint|analy",
+      "files_searched": 4
+    },
+    {
+      "id": "SDL-002/verifier/2",
+      "check_id": "SDL-002",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        ".gitlab-ci.yml",
+        ".travis.yml",
+        ".circleci/**",
+        "Jenkinsfile",
+        "azure-pipelines.yml",
+        ".pre-commit-config.yaml",
+        "tox.ini",
+        "pyproject.toml",
+        "setup.cfg",
+        "Makefile"
+      ],
+      "regex": ".",
+      "files_searched": 0
+    },
+    {
+      "id": "SDL-002/verifier/3",
+      "check_id": "SDL-002",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "requirements*.txt"
+      ],
+      "regex": "bandit|semgrep|ruff|pylint|flake8|safety",
+      "files_searched": 2
+    },
+    {
+      "id": "SDL-002/verifier/4",
+      "check_id": "SDL-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/tests.yml",
+      "start_line": 59,
+      "end_line": 59,
+      "snippet_sha256": "0c620b7682f567442a141db3107e0f7a0f17fe09f819767d2d9d7ae3b7d493ca",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-002/verifier/5",
+      "check_id": "SDL-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "CONTRIBUTING.md",
+      "start_line": 24,
+      "end_line": 24,
+      "snippet_sha256": "1d25df4b5759f81ae011cc76a6d54d54f8214ad4b655c147370aa55bfda1be58",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-003/reviewer/1",
+      "check_id": "SDL-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/docker-compose.yml",
+      "start_line": 4,
+      "end_line": 20,
+      "snippet_sha256": "6d0acb2ac35ad3cf52079032c1b185153c94dcf6bfac734629f71be556e4cd64",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-003/reviewer/2",
+      "check_id": "SDL-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 221,
+      "end_line": 229,
+      "snippet_sha256": "df02884c237272f98576e4c71935758cdf7ade33d1b953e87257d51ca90eb7f7",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-003/reviewer/3",
+      "check_id": "SDL-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/tests.yml",
+      "start_line": 53,
+      "end_line": 59,
+      "snippet_sha256": "dff80fb9fd82540034cbf0b1a454ab119d4787314066afbcfc3de85907ce86ae",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-003/reviewer/4",
+      "check_id": "SDL-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf",
+        "**/*.tfvars",
+        "**/environments/**",
+        "**/envs/**",
+        "**/overlays/**",
+        "**/values-*.yml",
+        "**/values-*.yaml"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "SDL-004/reviewer/1",
+      "check_id": "SDL-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/integrations/pd/views.py",
+      "start_line": 74,
+      "end_line": 82,
+      "snippet_sha256": "e8d72844b45f2ebbab81d657af255589d7415cb9d9f46c54d650307c67ab184a",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-004/reviewer/2",
+      "check_id": "SDL-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 214,
+      "end_line": 226,
+      "snippet_sha256": "7ef22d9c1a1cf0cef992220bccdfc96410c3bc8f006e3a85115c40376ab31372",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-004/reviewer/3",
+      "check_id": "SDL-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 255,
+      "end_line": 255,
+      "snippet_sha256": "5d393d752ddaff86a6b27d816f221bd169b4e661c8a7c567d8a95fe876716e0c",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-004/reviewer/4",
+      "check_id": "SDL-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/models.py",
+      "start_line": 553,
+      "end_line": 554,
+      "snippet_sha256": "79c1ddde42a809a81a8aa85d86752efe736efd9ebce8c8560d50bd3347a9c51c",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-004/verifier/1",
+      "check_id": "SDL-004",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/integrations/pd/urls.py",
+      "start_line": 8,
+      "end_line": 8,
+      "snippet_sha256": "6c89afde8cb53d28c8aa602d067ca16f2bafefe9bde29f71c5281443ac0184ca",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-004/verifier/2",
+      "check_id": "SDL-004",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/integrations/pd/views.py",
+      "start_line": 67,
+      "end_line": 74,
+      "snippet_sha256": "91a1ec15ac4f073437917938d67eee84d81cded51aceab7c8e928c065640f2de",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-004/verifier/3",
+      "check_id": "SDL-004",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/integrations/pd/views.py",
+      "start_line": 45,
+      "end_line": 46,
+      "snippet_sha256": "99cabc7b46979828fc0cec0cd52f3f23e4e072a534a8d450efb32c48acbfde9c",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-005/reviewer/1",
+      "check_id": "SDL-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/views.py",
+      "start_line": 506,
+      "end_line": 519,
+      "snippet_sha256": "00bc86bfec69995fdc1cfedd541f38f6af2466837bc1c0ed65d0b080e56daf59",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-005/reviewer/2",
+      "check_id": "SDL-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/apps.py",
+      "start_line": 96,
+      "end_line": 108,
+      "snippet_sha256": "f2af41a0079d7864bcf5e5096b499ed9a2de09c93280c975bbbb0f422b503737",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-005/reviewer/3",
+      "check_id": "SDL-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/middleware.py",
+      "start_line": 13,
+      "end_line": 15,
+      "snippet_sha256": "7479f0811954ef9b0ae3863a3d6c6eed149bac90b58b06a97492214285ecc4cf",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-005/reviewer/4",
+      "check_id": "SDL-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/api/views.py",
+      "start_line": 896,
+      "end_line": 898,
+      "snippet_sha256": "f3c8adec17bc27e0b4cf4f76120fa16a661a418cdcba6a89e119ac23fb84a8bc",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-005/reviewer/5",
+      "check_id": "SDL-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/management/commands/populate_searchdb.py",
+      "start_line": 19,
+      "end_line": 23,
+      "snippet_sha256": "9c5a9c11bdac175f621e1817a8beecf2e7089493e437ce01adadc1296df83363",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-005/reviewer/6",
+      "check_id": "SDL-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/management/commands/populate_searchdb.py",
+      "start_line": 40,
+      "end_line": 40,
+      "snippet_sha256": "7c904c54c89835c7276fd22b152a92fd257b2bccd91e7954aa7830201b6ccd67",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-005/reviewer/7",
+      "check_id": "SDL-005",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "hc/**/*.py"
+      ],
+      "regex": "\\.raw\\(|\\.extra\\(|RawSQL|RunSQL|executemany|executescript",
+      "files_searched": 662
+    },
+    {
+      "id": "SDL-005/verifier/1",
+      "check_id": "SDL-005",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/front/forms.py",
+      "start_line": 182,
+      "end_line": 183,
+      "snippet_sha256": "b9a89ad44fd3c1170e0ec6376d36491b39b62c9a4d7d4cfd232b49dd634048b9",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SDL-005/verifier/2",
+      "check_id": "SDL-005",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.py"
+      ],
+      "regex": "\\.raw\\(|\\.extra\\(|RawSQL|RunSQL|executemany|executescript",
+      "files_searched": 665
+    },
+    {
+      "id": "SDL-005/verifier/3",
+      "check_id": "SDL-005",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.py"
+      ],
+      "regex": "execute\\(\\s*f[\"']|execute\\(.*(%|\\.format\\(|\\+)",
+      "files_searched": 665
+    },
+    {
+      "id": "SEC-001/reviewer/1",
+      "check_id": "SEC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 49,
+      "end_line": 69,
+      "snippet_sha256": "a09d00b0ccec70e468ba2742aed354589031dc7f9936ef029e13dd9635a63c6c",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-001/reviewer/2",
+      "check_id": "SEC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 229,
+      "end_line": 229,
+      "snippet_sha256": "07f46449241f17590750176447364bd5161000e6c0fa0d4bb6fcf939b7797d54",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-001/reviewer/3",
+      "check_id": "SEC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 331,
+      "end_line": 331,
+      "snippet_sha256": "20ef7a1388039e02147cb84e99428e8cb8bd93f08f2a94541e5627b168776723",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-001/reviewer/4",
+      "check_id": "SEC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 344,
+      "end_line": 344,
+      "snippet_sha256": "c2622abeba0575d5530beaf6a7a88a16011c97b1ab32a260d991dfe64d62f467",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-001/reviewer/5",
+      "check_id": "SEC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 426,
+      "end_line": 427,
+      "snippet_sha256": "8bdf70ff11f498b771992fecd12f65021a39afba52cd1912e320a9988cb148b8",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-001/reviewer/6",
+      "check_id": "SEC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/.env.example",
+      "start_line": 22,
+      "end_line": 22,
+      "snippet_sha256": "3252edd2667e7ad84887d298fcb82920fd33deaccae68fb716b4d4c3113c3499",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-001/reviewer/7",
+      "check_id": "SEC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/.env.example",
+      "start_line": 70,
+      "end_line": 72,
+      "snippet_sha256": "8b36829bd550f5a41f5bc495d2ecd206cc6294a93426cd1cf31f812fec769c75",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-001/reviewer/8",
+      "check_id": "SEC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".gitignore",
+      "start_line": 4,
+      "end_line": 8,
+      "snippet_sha256": "023793f6b50cd41f673bcfd7352eab8b13d847e88d555d0a0ef62700dd2dc6ce",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-001/reviewer/9",
+      "check_id": "SEC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/Dockerfile",
+      "start_line": 47,
+      "end_line": 48,
+      "snippet_sha256": "48a46f281d3e4d69aa327438f6fc0a62d34753863b2d29fbf73f732e21f06810",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-001/reviewer/10",
+      "check_id": "SEC-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/.env",
+        "**/*.pem",
+        "**/*.key",
+        "**/id_rsa",
+        "**/id_ed25519",
+        "**/*.p12",
+        "**/*.pfx",
+        "**/*.tfvars"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "SEC-001/reviewer/11",
+      "check_id": "SEC-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.py",
+        "**/*.yml",
+        "**/*.yaml",
+        "**/*.sh",
+        "**/*.md",
+        "**/*.example",
+        "**/*.txt",
+        "**/*.html"
+      ],
+      "regex": "AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{36}|github_pat_|xox[baprs]-|sk_live_",
+      "files_searched": 931
+    },
+    {
+      "id": "SEC-001/verifier/1",
+      "check_id": "SEC-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/publish_docker_image.yml",
+      "start_line": 21,
+      "end_line": 22,
+      "snippet_sha256": "d8015ce87b599389f9d5f19a4c9822d7bacb8b72a7520878b83606b1fe575f5a",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-001/verifier/2",
+      "check_id": "SEC-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/tests.yml",
+      "start_line": 57,
+      "end_line": 58,
+      "snippet_sha256": "4382f9d8b64011759cd2a08ce7d857320748a88ce62b44bd0cdc2a7c3ef114e9",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-001/verifier/3",
+      "check_id": "SEC-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/docker-compose.yml",
+      "start_line": 11,
+      "end_line": 11,
+      "snippet_sha256": "2ff9b078b957e04faf3ba96126275aa97eaa3199a5d74c75d201825879686a62",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-001/verifier/4",
+      "check_id": "SEC-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.py",
+        "**/*.yml",
+        "**/*.md",
+        "**/*.html",
+        "**/*.js",
+        "**/*.json",
+        "**/*.sh",
+        "**/*.example",
+        "**/*.txt",
+        "**/Dockerfile"
+      ],
+      "regex": "AIza[0-9A-Za-z_-]{35}|eyJ[A-Za-z0-9_-]{20,}\\.|hooks\\.slack\\.com/services/T[A-Z0-9]|[0-9]{8,10}:AA[A-Za-z0-9_-]{30,}|sk_test_|whsec_|glpat-|dckr_pat_",
+      "files_searched": 975
+    },
+    {
+      "id": "SEC-002/reviewer/1",
+      "check_id": "SEC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 49,
+      "end_line": 66,
+      "snippet_sha256": "ee42ae68ec869ddb20c8b32647d9b98129dad80f3aee08ae03022e5251243f65",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-002/reviewer/2",
+      "check_id": "SEC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "hc/settings.py",
+      "start_line": 229,
+      "end_line": 229,
+      "snippet_sha256": "07f46449241f17590750176447364bd5161000e6c0fa0d4bb6fcf939b7797d54",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-002/reviewer/3",
+      "check_id": "SEC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/docker-compose.yml",
+      "start_line": 9,
+      "end_line": 11,
+      "snippet_sha256": "d59510c77335ff08b5ebfaa79feae9992893c7d0d95b204332e4754b6428d4fa",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-002/reviewer/4",
+      "check_id": "SEC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/docker-compose.yml",
+      "start_line": 19,
+      "end_line": 20,
+      "snippet_sha256": "7daf2e0721a8b2cd9afa2117712dfb249fa1fecedaaa74270684e4413a086bfc",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-002/reviewer/5",
+      "check_id": "SEC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".gitignore",
+      "start_line": 4,
+      "end_line": 4,
+      "snippet_sha256": "e9cbb0224c4a3d23a6019ba557e0cd568c1ad5e1582ff1e335fb7d99b7a1055d",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-002/reviewer/6",
+      "check_id": "SEC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/README.md",
+      "start_line": 12,
+      "end_line": 12,
+      "snippet_sha256": "1ae45e8009ab1c16e4d47b0282353d341b370d1a79861e2211a31e14b663ece5",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-002/reviewer/7",
+      "check_id": "SEC-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/.env",
+        "**/.env.production",
+        "**/.env.prod",
+        "**/secrets.yml",
+        "**/secrets.yaml",
+        "**/secrets.json",
+        "**/*.tfvars"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "SEC-002/reviewer/8",
+      "check_id": "SEC-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "SEC-003/reviewer/1",
+      "check_id": "SEC-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.yml",
+        ".github/workflows/*.yaml",
+        ".gitlab-ci.yml",
+        ".circleci/config.yml",
+        "Jenkinsfile",
+        "azure-pipelines.yml",
+        "bitbucket-pipelines.yml"
+      ],
+      "regex": "gitleaks|trufflehog|detect-secrets|ggshield|gitguardian|git-secrets|secretlint",
+      "files_searched": 4
+    },
+    {
+      "id": "SEC-003/reviewer/2",
+      "check_id": "SEC-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".pre-commit-config.yaml",
+        ".pre-commit-config.yml",
+        ".gitleaks.toml",
+        ".gitleaksignore",
+        ".secrets.baseline",
+        ".trufflehog*",
+        ".secretlintrc*",
+        ".husky/**",
+        "lefthook.yml",
+        "lefthook.yaml"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "SEC-003/reviewer/3",
+      "check_id": "SEC-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "requirements*.txt",
+        "**/*.md",
+        "**/*.sh",
+        "**/*.toml",
+        "**/*.cfg",
+        "**/*.ini"
+      ],
+      "regex": "gitleaks|trufflehog|detect-secrets|ggshield|gitguardian|git-secrets|secretlint",
+      "files_searched": 46
+    },
+    {
+      "id": "SEC-003/reviewer/4",
+      "check_id": "SEC-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/tests.yml",
+      "start_line": 53,
+      "end_line": 59,
+      "snippet_sha256": "dff80fb9fd82540034cbf0b1a454ab119d4787314066afbcfc3de85907ce86ae",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-003/reviewer/5",
+      "check_id": "SEC-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/mypy.yml",
+      "start_line": 27,
+      "end_line": 28,
+      "snippet_sha256": "79cd7df700be6f0ddf23f9ab84c7c3db45411dd925398b25a74e32ca8d5c5fcf",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-003/reviewer/6",
+      "check_id": "SEC-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".gitignore",
+      "start_line": 4,
+      "end_line": 8,
+      "snippet_sha256": "023793f6b50cd41f673bcfd7352eab8b13d847e88d555d0a0ef62700dd2dc6ce",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-003/verifier/1",
+      "check_id": "SEC-003",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.md",
+        "**/*.yml",
+        "**/*.yaml",
+        "**/*.txt",
+        "**/*.toml",
+        "**/*.ini",
+        "**/*.cfg",
+        "**/*.json",
+        "**/*.sh",
+        "**/Dockerfile"
+      ],
+      "regex": "secret.{0,20}scan|scan.{0,20}secret|push protection|gitleaks|trufflehog|detect-secrets|ggshield|gitguardian|git-secrets|secretlint|talisman|pre-commit",
+      "files_searched": 69
+    },
+    {
+      "id": "SEC-003/verifier/2",
+      "check_id": "SEC-003",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/mypy.yml",
+      "start_line": 20,
+      "end_line": 26,
+      "snippet_sha256": "099f606e76761731b7020db3e54d4b1293aeb61a3d81de4a39b79c6f2fc59d6d",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-004/reviewer/1",
+      "check_id": "SEC-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/publish_docker_image.yml",
+      "start_line": 3,
+      "end_line": 8,
+      "snippet_sha256": "ba14a9cfa01d8fdfd793f90696fa909600d0ad8cc8817c004cea42eeacbbdaa0",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-004/reviewer/2",
+      "check_id": "SEC-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/publish_docker_image.yml",
+      "start_line": 18,
+      "end_line": 22,
+      "snippet_sha256": "80d3923c248b316a357bdfed52e334eae3905a4fac0a1074132511cec17db980",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-004/reviewer/3",
+      "check_id": "SEC-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/coverage.yml",
+      "start_line": 3,
+      "end_line": 9,
+      "snippet_sha256": "e8a922d5c0702740315f9a72e2730979a425625cad5cf2baf822b40c13c61785",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-004/reviewer/4",
+      "check_id": "SEC-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/coverage.yml",
+      "start_line": 27,
+      "end_line": 34,
+      "snippet_sha256": "773abc98b3f0da4eba48f2a8eb7681e01c8fa69a5403526bdf4578b74bebb104",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-004/reviewer/5",
+      "check_id": "SEC-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/tests.yml",
+      "start_line": 3,
+      "end_line": 9,
+      "snippet_sha256": "e8a922d5c0702740315f9a72e2730979a425625cad5cf2baf822b40c13c61785",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-004/reviewer/6",
+      "check_id": "SEC-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/tests.yml",
+      "start_line": 18,
+      "end_line": 27,
+      "snippet_sha256": "4f7d6da82a9d9b1e8d9d16bf59a6cce9455b25f65a58f18f2fdd37e0aa69399b",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-004/reviewer/7",
+      "check_id": "SEC-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/tests.yml",
+      "start_line": 53,
+      "end_line": 59,
+      "snippet_sha256": "dff80fb9fd82540034cbf0b1a454ab119d4787314066afbcfc3de85907ce86ae",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-004/reviewer/8",
+      "check_id": "SEC-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/mypy.yml",
+      "start_line": 3,
+      "end_line": 9,
+      "snippet_sha256": "e8a922d5c0702740315f9a72e2730979a425625cad5cf2baf822b40c13c61785",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-004/reviewer/9",
+      "check_id": "SEC-004",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.yml",
+        ".github/workflows/*.yaml"
+      ],
+      "regex": "pull_request_target|workflow_call|workflow_run",
+      "files_searched": 4
+    },
+    {
+      "id": "SEC-004/reviewer/10",
+      "check_id": "SEC-004",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.yml",
+        ".github/workflows/*.yaml"
+      ],
+      "regex": "echo .*(SECRET|TOKEN|PASSWORD)",
+      "files_searched": 4
+    },
+    {
+      "id": "SEC-004/reviewer/11",
+      "check_id": "SEC-004",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf",
+        "**/*.tfvars"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "SEC-004/verifier/1",
+      "check_id": "SEC-004",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/docker-compose.yml",
+      "start_line": 9,
+      "end_line": 11,
+      "snippet_sha256": "d59510c77335ff08b5ebfaa79feae9992893c7d0d95b204332e4754b6428d4fa",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-004/verifier/2",
+      "check_id": "SEC-004",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/docker-compose.yml",
+      "start_line": 19,
+      "end_line": 20,
+      "snippet_sha256": "7daf2e0721a8b2cd9afa2117712dfb249fa1fecedaaa74270684e4413a086bfc",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-004/verifier/3",
+      "check_id": "SEC-004",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/Dockerfile",
+      "start_line": 47,
+      "end_line": 48,
+      "snippet_sha256": "48a46f281d3e4d69aa327438f6fc0a62d34753863b2d29fbf73f732e21f06810",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-004/verifier/4",
+      "check_id": "SEC-004",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/.env.example",
+      "start_line": 22,
+      "end_line": 22,
+      "snippet_sha256": "3252edd2667e7ad84887d298fcb82920fd33deaccae68fb716b4d4c3113c3499",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-004/verifier/5",
+      "check_id": "SEC-004",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/.env.example",
+      "start_line": 72,
+      "end_line": 72,
+      "snippet_sha256": "9aa31483caf5787d97539fa476f0f58812d6f91a9216a2e96195607bd452bac3",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "SEC-004/verifier/6",
+      "check_id": "SEC-004",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "docker/docker-compose.yml"
+      ],
+      "regex": "\\$\\{[A-Z_]+:-",
+      "files_searched": 1
+    },
+    {
+      "id": "SEC-004/verifier/7",
+      "check_id": "SEC-004",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "docker/Dockerfile"
+      ],
+      "regex": "^\\s*(ENV|ARG)\\s+.*(SECRET|PASSWORD|TOKEN)",
+      "files_searched": 1
+    },
+    {
+      "id": "VUL-001/reviewer/1",
+      "check_id": "VUL-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/dependabot.yml",
+        ".github/dependabot.yaml",
+        "renovate.json",
+        "renovate.json5",
+        ".renovaterc",
+        ".renovaterc.json",
+        ".github/renovate.json",
+        ".github/renovate.json5",
+        ".gitlab/renovate.json"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "VUL-001/reviewer/2",
+      "check_id": "VUL-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.yml",
+        ".github/workflows/*.yaml"
+      ],
+      "regex": "schedule:|cron:|pip-audit|osv-scanner|safety|trivy|snyk|grype|dependabot|renovate",
+      "files_searched": 4
+    },
+    {
+      "id": "VUL-001/reviewer/3",
+      "check_id": "VUL-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/poetry.lock",
+        "**/uv.lock",
+        "**/Pipfile.lock",
+        "**/pdm.lock",
+        "**/package-lock.json",
+        "**/yarn.lock",
+        "**/pnpm-lock.yaml"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "VUL-001/reviewer/4",
+      "check_id": "VUL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "requirements-dev.txt",
+      "start_line": 8,
+      "end_line": 10,
+      "snippet_sha256": "7d3b0626880a80bfa75bf06e919e5878027abcf478a5a6ea9cb5b60d2c228b96",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "VUL-001/reviewer/5",
+      "check_id": "VUL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/Dockerfile",
+      "start_line": 15,
+      "end_line": 15,
+      "snippet_sha256": "f006fe853ce0e8e5322e3833ca49ae3e7295ba8519ab068dc319723962f3a9ba",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "VUL-001/reviewer/6",
+      "check_id": "VUL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/tests.yml",
+      "start_line": 3,
+      "end_line": 7,
+      "snippet_sha256": "058f1f9c0ff058771b446e06f23924e7ff9329436ae26bc134cdd452a3e57dbe",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "VUL-001/verifier/1",
+      "check_id": "VUL-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.{yml,yaml,json,json5,toml,md,txt,cfg,ini}"
+      ],
+      "regex": "dependabot|renovate|pip-audit|osv-scanner",
+      "files_searched": 66
+    },
+    {
+      "id": "VUL-001/verifier/2",
+      "check_id": "VUL-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/dependabot*",
+        "**/renovate*",
+        "**/.renovaterc*",
+        "**/*.lock",
+        "**/constraints*.txt",
+        "**/requirements*.in"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "VUL-001/verifier/3",
+      "check_id": "VUL-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/publish_docker_image.yml",
+      "start_line": 3,
+      "end_line": 6,
+      "snippet_sha256": "7bb53469adfefcb1e84d0a783a00da9f23a9490df6ee7df5e9d2e171d86a0834",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "VUL-002/reviewer/1",
+      "check_id": "VUL-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/publish_docker_image.yml",
+      "start_line": 36,
+      "end_line": 46,
+      "snippet_sha256": "1e43f556a44e860113ac2d7781c525d585995841799ba204cb82717f78637b8c",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "VUL-002/reviewer/2",
+      "check_id": "VUL-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.yml",
+        ".github/workflows/*.yaml",
+        ".gitlab-ci.yml",
+        ".circleci/config.yml",
+        "Jenkinsfile",
+        "azure-pipelines.yml",
+        "bitbucket-pipelines.yml"
+      ],
+      "regex": "trivy|grype|snyk|docker scout|scout-action|anchore|clair|container_scanning",
+      "files_searched": 4
+    },
+    {
+      "id": "VUL-002/reviewer/3",
+      "check_id": "VUL-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": null,
+      "files_searched": 1283
+    },
+    {
+      "id": "VUL-002/reviewer/4",
+      "check_id": "VUL-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/Dockerfile",
+      "start_line": 1,
+      "end_line": 1,
+      "snippet_sha256": "ae2b276ed561d54bb44c5ea721665301136c720150618e8b35a6dd933c17413e",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "VUL-002/reviewer/5",
+      "check_id": "VUL-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "docker/Dockerfile",
+      "start_line": 24,
+      "end_line": 24,
+      "snippet_sha256": "f7faddad485cf4e059223322d00ce9e82bf6ad2d5efc89c5ea54ca496a6c7ff6",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "VUL-002/verifier/1",
+      "check_id": "VUL-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/publish_docker_image.yml",
+      "start_line": 3,
+      "end_line": 6,
+      "snippet_sha256": "7bb53469adfefcb1e84d0a783a00da9f23a9490df6ee7df5e9d2e171d86a0834",
+      "commit": "e668112d968ab10a3c53a79d5bf87fd1b9fe1c05"
+    },
+    {
+      "id": "VUL-002/verifier/2",
+      "check_id": "VUL-002",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        ".github/**",
+        "docker/**"
+      ],
+      "regex": "trivy|grype|snyk|scout|anchore|clair|scan",
+      "files_searched": 13
+    },
+    {
+      "id": "VUL-002/verifier/3",
+      "check_id": "VUL-002",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "scan",
+      "files_searched": 0
+    }
+  ]
+}

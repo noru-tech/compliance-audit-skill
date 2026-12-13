@@ -67,6 +67,7 @@ The run directory then holds:
 
 | File | Content |
 |---|---|
+| `SUMMARY.md` | The result on a page or two, without source code |
 | `REPORT.md` | Scope statement, summary, one section per check with evidence, control matrix |
 | `findings.json` | The same results, valid against `report-schema.json` |
 | `coverage.csv` | Every control of each framework with its status |
@@ -79,7 +80,7 @@ If the user asked for a FedRAMP Security Decision Record and the run includes `f
 
 ## Reporting to the user
 
-Give the path of `REPORT.md`, the count of each verdict, and the failed checks by id and title. State that the result is a readiness signal, not an audit opinion or a certification. Do not add verdicts, scores, or grades of your own, and do not restate an `inconclusive` verdict as a pass or a failure.
+Give the paths of `SUMMARY.md` and `REPORT.md`, the count of each verdict, and the failed checks by id and title. State that the result is a readiness signal, not an audit opinion or a certification. Do not add verdicts, scores, or grades of your own, and do not restate an `inconclusive` verdict as a pass or a failure.
 
 ## When a script has a defect
 

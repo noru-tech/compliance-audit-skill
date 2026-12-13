@@ -1,0 +1,173 @@
+framework,control,category,topic,status,checks,evidence_an_auditor_would_ask_for
+soc2,CC1.1,security,Integrity and ethical values,outside_repo,,"Code of conduct, signed acknowledgements from staff, and records of how breaches were handled."
+soc2,CC1.2,security,Board oversight,outside_repo,,"Board or oversight body charter, and minutes showing that security and internal control were reviewed."
+soc2,CC1.3,security,Structure and reporting lines,outside_repo,,Organization chart and documented security roles and responsibilities.
+soc2,CC1.4,security,Competent people,outside_repo,,"Job descriptions, hiring and background check records, and training records for a sample of staff."
+soc2,CC1.5,security,Accountability for control duties,outside_repo,,Performance review records and policy acknowledgements showing that people are held to their control responsibilities.
+soc2,CC2.1,security,Quality of information used for control,outside_repo,,"Descriptions of the data sources that controls rely on, and how their completeness and accuracy are checked."
+soc2,CC2.2,security,Internal communication,outside_repo,,"Published policies, security awareness communication, and the channel staff use to report concerns."
+soc2,CC2.3,security,Communication with outside parties,outside_repo,,"Customer-facing commitments (terms, security page, status page) and the process for notifying customers of incidents and changes."
+soc2,CC3.1,security,Objectives for risk assessment,outside_repo,,Documented security objectives and service commitments against which risk is assessed.
+soc2,CC3.2,security,Risk identification and analysis,outside_repo,,Risk assessment method and the current risk register with owners and ratings.
+soc2,CC3.3,security,Fraud risk,outside_repo,,"Risk assessment entries that consider fraud, including misuse of privileged access."
+soc2,CC3.4,security,Changes that affect internal control,outside_repo,,"Records showing that the risk assessment was revisited after significant business, technology or vendor changes."
+soc2,CC4.1,security,Ongoing and separate evaluations,outside_repo,,"Internal audit reports, control testing results, penetration test reports and continuous monitoring output."
+soc2,CC4.2,security,Reporting control deficiencies,outside_repo,,"Tracked deficiencies with owners and remediation dates, and evidence that management reviewed them."
+soc2,CC5.1,security,Selecting control activities,outside_repo,,The control matrix that links risks to the controls chosen to mitigate them.
+soc2,CC5.2,security,General controls over technology,outside_repo,,"The description of technology general controls (access, change, operations) and who owns each."
+soc2,CC5.3,security,Policies and procedures,outside_repo,,"Approved policies and procedures, their review history, and staff acknowledgements."
+soc2,CC6.1,security,Logical access to systems and data,failed,ACC-001 ACC-002 ACC-003 ACC-004 ACC-005 CRY-001 CRY-004 CRY-005 INF-001 INF-002 INF-003 INF-004 SEC-001 SEC-002 SEC-003 SEC-004,
+soc2,CC6.2,security,Registering and authorizing users,outside_repo,,"Access request and approval records for a sample of new users, and the joiner process."
+soc2,CC6.3,security,Role-based access and least privilege,inconclusive,ACC-002 INF-001,
+soc2,CC6.4,security,Physical access,outside_repo,,"Physical access lists and logs for offices and data centres, or the provider's assurance report."
+soc2,CC6.5,security,Disposal of physical assets,outside_repo,,"Device and media disposal records, including wipe or destruction certificates."
+soc2,CC6.6,security,Protection against threats from outside the system boundary,inconclusive,ACC-005 CRY-002 INF-002 INF-003,
+soc2,CC6.7,security,Protecting information in transmission and movement,failed,CRY-002 CRY-003,
+soc2,CC6.8,security,Unauthorized and malicious software,outside_repo,,Endpoint protection coverage reports and the rules for who may install software on production systems.
+soc2,CC7.1,security,Detecting vulnerabilities and configuration changes,failed,VUL-001 VUL-002 VUL-003,
+soc2,CC7.2,security,Monitoring for anomalies and security events,failed,LOG-001 LOG-003 LOG-004 LOG-005,
+soc2,CC7.3,security,Evaluating security events,outside_repo,,Triage records showing how events were assessed and which became incidents.
+soc2,CC7.4,security,Incident response,outside_repo,,The incident response plan and the records of incidents handled in the period.
+soc2,CC7.5,security,Recovery from incidents,outside_repo,,Post-incident reviews and evidence that recovery actions and improvements were completed.
+soc2,CC8.1,security,"Authorizing, testing and approving changes",failed,CHG-001 CHG-002 CHG-003 DAT-003 SDL-001 SDL-002 SDL-003,
+soc2,CC9.1,security,Mitigating business disruption risk,outside_repo,,"Business continuity plan, risk treatment for disruption scenarios, and insurance where relevant."
+soc2,CC9.2,security,Vendor and partner risk,outside_repo,,"Vendor inventory, due diligence and review records, and security terms in contracts."
+iso27001_2022,A.5.1,organizational,Information security policies,outside_repo,,"The approved policy set, its review dates, and how it is communicated."
+iso27001_2022,A.5.2,organizational,Security roles and responsibilities,outside_repo,,Documented roles and the people assigned to them.
+iso27001_2022,A.5.3,organizational,Segregation of duties,outside_repo,,The analysis of conflicting duties and how they are separated or compensated.
+iso27001_2022,A.5.4,organizational,Management responsibilities,outside_repo,,"Evidence that management requires staff to follow the security policies, such as objectives and communications."
+iso27001_2022,A.5.5,organizational,Contact with authorities,outside_repo,,The list of authorities to contact and who is responsible for doing so.
+iso27001_2022,A.5.6,organizational,Contact with special interest groups,outside_repo,,Memberships and subscriptions to security forums and advisories.
+iso27001_2022,A.5.7,organizational,Threat intelligence,outside_repo,,Threat intelligence sources and records of how the information was used.
+iso27001_2022,A.5.8,organizational,Security in project management,outside_repo,,Project templates or records that show security requirements and risk were considered.
+iso27001_2022,A.5.9,organizational,Inventory of information and assets,outside_repo,,The asset inventory with owners.
+iso27001_2022,A.5.10,organizational,Acceptable use,outside_repo,,The acceptable use policy and staff acknowledgements.
+iso27001_2022,A.5.11,organizational,Return of assets,outside_repo,,Offboarding records showing that assets were returned.
+iso27001_2022,A.5.12,organizational,Classification of information,outside_repo,,The classification scheme and examples of classified information.
+iso27001_2022,A.5.13,organizational,Labelling of information,outside_repo,,The labelling procedure and examples of labelled documents or data.
+iso27001_2022,A.5.14,organizational,Information transfer,outside_repo,,"Transfer rules and agreements, and the approved transfer channels."
+iso27001_2022,A.5.15,organizational,Access control rules,outside_repo,,The access control policy and the rules derived from it.
+iso27001_2022,A.5.16,organizational,Identity management,outside_repo,,"Joiner, mover and leaver records, and the identity provider's user list."
+iso27001_2022,A.5.17,organizational,Authentication information,failed,ACC-003 SEC-001 SEC-002 SEC-003 SEC-004,
+iso27001_2022,A.5.18,organizational,Access rights,outside_repo,,Access provisioning records and periodic access review results.
+iso27001_2022,A.5.19,organizational,Security in supplier relationships,outside_repo,,The supplier security policy and supplier risk assessments.
+iso27001_2022,A.5.20,organizational,Security in supplier agreements,outside_repo,,Contracts with security and data protection clauses for a sample of suppliers.
+iso27001_2022,A.5.21,organizational,Security in the ICT supply chain,outside_repo,,Requirements passed down the supply chain and how critical components are assessed.
+iso27001_2022,A.5.22,organizational,Monitoring and review of supplier services,outside_repo,,"Supplier review records, including assurance reports received."
+iso27001_2022,A.5.23,organizational,Security for use of cloud services,outside_repo,,"The cloud service policy, the shared responsibility analysis, and provider assurance reports."
+iso27001_2022,A.5.24,organizational,Incident management planning,outside_repo,,"The incident response plan, roles, and contact lists."
+iso27001_2022,A.5.25,organizational,Assessment of security events,outside_repo,,Triage criteria and records of how events were classified.
+iso27001_2022,A.5.26,organizational,Response to incidents,outside_repo,,Incident records with timeline and actions.
+iso27001_2022,A.5.27,organizational,Learning from incidents,outside_repo,,Post-incident reviews and the improvements that followed.
+iso27001_2022,A.5.28,organizational,Collection of evidence,outside_repo,,"The procedure for preserving evidence, and examples of its use."
+iso27001_2022,A.5.29,organizational,Security during disruption,outside_repo,,Continuity plans that state how security is maintained during a disruption.
+iso27001_2022,A.5.30,organizational,ICT readiness for business continuity,outside_repo,,"Recovery objectives, continuity plans, and the results of continuity tests."
+iso27001_2022,A.5.31,organizational,"Legal, regulatory and contractual requirements",outside_repo,,The register of applicable requirements and how each is met.
+iso27001_2022,A.5.32,organizational,Intellectual property rights,outside_repo,,Licence inventory and the procedure for use of third-party software and content.
+iso27001_2022,A.5.33,organizational,Protection of records,outside_repo,,The records retention schedule and how records are protected.
+iso27001_2022,A.5.34,organizational,Privacy and protection of personal data,outside_repo,,"The privacy programme: records of processing, impact assessments, and data subject request handling."
+iso27001_2022,A.5.35,organizational,Independent review of information security,outside_repo,,Internal audit or external review reports.
+iso27001_2022,A.5.36,organizational,Compliance with policies and standards,outside_repo,,Results of compliance checks and the follow-up of deviations.
+iso27001_2022,A.5.37,organizational,Documented operating procedures,outside_repo,,Runbooks and operating procedures for the systems in scope.
+iso27001_2022,A.6.1,people,Screening,outside_repo,,"Background verification records for a sample of new hires, and the screening policy."
+iso27001_2022,A.6.2,people,Terms of employment,outside_repo,,Employment contracts or contractor agreements that state information security responsibilities.
+iso27001_2022,A.6.3,people,Security awareness and training,outside_repo,,"Training content, completion records per person, and the schedule for refreshers."
+iso27001_2022,A.6.4,people,Disciplinary process,outside_repo,,The documented process for handling security policy violations.
+iso27001_2022,A.6.5,people,Responsibilities after employment ends or changes,outside_repo,,Offboarding checklists and contract clauses that continue after termination.
+iso27001_2022,A.6.6,people,Confidentiality agreements,outside_repo,,Signed non-disclosure agreements for a sample of staff and contractors.
+iso27001_2022,A.6.7,people,Remote working,outside_repo,,Remote working policy and device management records showing the required safeguards.
+iso27001_2022,A.6.8,people,Reporting security events,outside_repo,,"The reporting channel, and a sample of events that staff reported through it."
+iso27001_2022,A.7.1,physical,Physical security perimeters,outside_repo,,"Site plans, or the data centre or cloud provider's assurance report where facilities are outsourced."
+iso27001_2022,A.7.2,physical,Physical entry,outside_repo,,"Entry control records and visitor logs, or the provider's assurance report."
+iso27001_2022,A.7.3,physical,"Securing offices, rooms and facilities",outside_repo,,Description of office security measures and inspection records.
+iso27001_2022,A.7.4,physical,Physical security monitoring,outside_repo,,"Alarm or camera coverage records, or the provider's assurance report."
+iso27001_2022,A.7.5,physical,Physical and environmental threats,outside_repo,,"Site risk assessment covering fire, flood and similar events, and the protections in place."
+iso27001_2022,A.7.6,physical,Working in secure areas,outside_repo,,Rules for secure areas and records that they are applied.
+iso27001_2022,A.7.7,physical,Clear desk and clear screen,outside_repo,,"The policy, screen lock settings from device management, and spot check records."
+iso27001_2022,A.7.8,physical,Equipment siting and protection,outside_repo,,Description of where equipment is placed and how it is protected.
+iso27001_2022,A.7.9,physical,Assets off premises,outside_repo,,"Policy for devices used off site, and device encryption status from device management."
+iso27001_2022,A.7.10,physical,Storage media,outside_repo,,"Media handling procedure, and records of media transport and disposal."
+iso27001_2022,A.7.11,physical,Supporting utilities,outside_repo,,"Power and connectivity resilience records, or the provider's assurance report."
+iso27001_2022,A.7.12,physical,Cabling security,outside_repo,,"Description of cabling protection, or the provider's assurance report."
+iso27001_2022,A.7.13,physical,Equipment maintenance,outside_repo,,Maintenance records for equipment the organization operates.
+iso27001_2022,A.7.14,physical,Secure disposal or re-use of equipment,outside_repo,,Disposal and wipe records or certificates for retired devices.
+iso27001_2022,A.8.1,technological,User endpoint devices,outside_repo,,"Device management reports showing encryption, screen lock and patch status of staff devices."
+iso27001_2022,A.8.2,technological,Privileged access rights,inconclusive,ACC-002 INF-001,
+iso27001_2022,A.8.3,technological,Restricting access to information,inconclusive,ACC-001 ACC-002 INF-001 INF-002,
+iso27001_2022,A.8.4,technological,Access to source code,inconclusive,CHG-001 SEC-001,
+iso27001_2022,A.8.5,technological,Secure authentication,failed,ACC-001 ACC-003 ACC-004 ACC-005,
+iso27001_2022,A.8.6,technological,,not_covered,,
+iso27001_2022,A.8.7,technological,Protection against malware,outside_repo,,Endpoint protection coverage and alert handling records.
+iso27001_2022,A.8.8,technological,Managing technical vulnerabilities,failed,VUL-001 VUL-002 VUL-003,
+iso27001_2022,A.8.9,technological,Configuration management,inconclusive,INF-004 VUL-003,
+iso27001_2022,A.8.10,technological,Information deletion,inconclusive,DAT-001 DAT-002,
+iso27001_2022,A.8.11,technological,Data masking,failed,DAT-003 LOG-002,
+iso27001_2022,A.8.12,technological,Data leakage prevention,failed,SEC-003,
+iso27001_2022,A.8.13,technological,Information backup,inconclusive,BCK-001 BCK-002,
+iso27001_2022,A.8.14,technological,Redundancy of processing facilities,inconclusive,BCK-003,
+iso27001_2022,A.8.15,technological,Logging,failed,LOG-001 LOG-002 LOG-003 LOG-005,
+iso27001_2022,A.8.16,technological,Monitoring activities,inconclusive,LOG-004,
+iso27001_2022,A.8.17,technological,Clock synchronization,outside_repo,,"The time source configuration of systems, or the cloud provider's statement where time is managed."
+iso27001_2022,A.8.18,technological,Use of privileged utility programs,outside_repo,,"The list of privileged utilities, who may use them, and usage logs."
+iso27001_2022,A.8.19,technological,Installation of software on operational systems,outside_repo,,The rules for installing software on production systems and records of who did.
+iso27001_2022,A.8.20,technological,Network security,inconclusive,CRY-002 INF-003,
+iso27001_2022,A.8.21,technological,Security of network services,outside_repo,,Service agreements and security features of the network services in use.
+iso27001_2022,A.8.22,technological,Segregation of networks,inconclusive,INF-003,
+iso27001_2022,A.8.23,technological,Web filtering,outside_repo,,The web filtering configuration applied to staff devices or networks.
+iso27001_2022,A.8.24,technological,Use of cryptography,failed,CRY-001 CRY-002 CRY-003 CRY-004 CRY-005 SEC-002,
+iso27001_2022,A.8.25,technological,Secure development life cycle,verified,SDL-001,
+iso27001_2022,A.8.26,technological,Application security requirements,failed,SDL-004,
+iso27001_2022,A.8.27,technological,Secure architecture and engineering principles,outside_repo,,The documented engineering principles and design reviews that applied them.
+iso27001_2022,A.8.28,technological,Secure coding,failed,SDL-002 SDL-004 SDL-005,
+iso27001_2022,A.8.29,technological,Security testing in development and acceptance,failed,SDL-002,
+iso27001_2022,A.8.30,technological,Outsourced development,outside_repo,,Contracts and oversight records for development done by third parties.
+iso27001_2022,A.8.31,technological,"Separation of development, test and production",inconclusive,SDL-003,
+iso27001_2022,A.8.32,technological,Change management,inconclusive,CHG-001 CHG-002 CHG-003 SDL-001,
+iso27001_2022,A.8.33,technological,Test information,inconclusive,DAT-003,
+iso27001_2022,A.8.34,technological,Protecting systems during audit testing,outside_repo,,Agreements on the scope and timing of audit tests and the access granted for them.
+fedramp_20x,KSI-CED-RAT,ced,Reviewing All Training,outside_repo,,"Training content and completion records for all staff and for high-risk, engineering and response roles, and records of reviews of how well the training works."
+fedramp_20x,KSI-CMT-LMC,cmt,Logging Changes,inconclusive,LOG-003,
+fedramp_20x,KSI-CMT-RMV,cmt,Redeploying vs Modifying,inconclusive,CHG-003,
+fedramp_20x,KSI-CMT-RVP,cmt,Reviewing Change Procedures,outside_repo,,The documented change management procedure and records of its periodic review.
+fedramp_20x,KSI-CMT-VTD,cmt,Validating Throughout Deployment,failed,CHG-002 SDL-001 SDL-002,
+fedramp_20x,KSI-CNA-DFP,cna,Defining Functionality and Privileges,not_covered,,
+fedramp_20x,KSI-CNA-EIS,cna,Enforcing Intended State,not_covered,,
+fedramp_20x,KSI-CNA-IBP,cna,Implementing Best Practices,outside_repo,,"Records comparing the configuration of third-party services against each provider's published guidance, for example benchmark or posture reports."
+fedramp_20x,KSI-CNA-MAT,cna,Minimizing Attack Surface,not_covered,,
+fedramp_20x,KSI-CNA-OFA,cna,Optimizing for Availability,inconclusive,BCK-003,
+fedramp_20x,KSI-CNA-RNT,cna,Restricting Network Traffic,inconclusive,INF-003,
+fedramp_20x,KSI-CNA-RVP,cna,Reviewing Protections,verified,ACC-005,
+fedramp_20x,KSI-CNA-ULN,cna,Using Logical Networking,not_covered,,
+fedramp_20x,KSI-IAM-AAM,iam,Automating Account Management,outside_repo,,"Identity provider configuration and provisioning records showing that accounts, roles and groups are created, changed and removed through automation."
+fedramp_20x,KSI-IAM-APM,iam,Adopting Passwordless Methods,outside_repo,,"Identity provider settings showing passwordless sign-in or phishing-resistant MFA, and the enrolment status of all users."
+fedramp_20x,KSI-IAM-ELP,iam,Ensuring Least Privilege,inconclusive,ACC-001 ACC-002 INF-001,
+fedramp_20x,KSI-IAM-JIT,iam,Authorizing Just-in-Time,outside_repo,,"Configuration and request records of just-in-time access for user and service accounts, and records of its review."
+fedramp_20x,KSI-IAM-SNU,iam,Securing Non-User Authentication,not_covered,,
+fedramp_20x,KSI-IAM-SUS,iam,Responding to Suspicious Activity,outside_repo,,Detection rules and response records showing that privileged accounts were disabled or secured after suspicious activity.
+fedramp_20x,KSI-INR-AAR,inr,Generating After Action Reports,outside_repo,,After-action reports for past incidents and records showing that the lessons were acted on.
+fedramp_20x,KSI-INR-RIR,inr,Reviewing Incident Response Procedures,outside_repo,,The incident response procedure and records of its review and exercises.
+fedramp_20x,KSI-INR-RPI,inr,Reviewing Past Incidents,outside_repo,,Records of periodic review of past incidents for patterns.
+fedramp_20x,KSI-MLA-ALA,mla,Authorizing Log Access,outside_repo,,"Access settings on the logging platform, the list of who can read which logs, and records of access reviews."
+fedramp_20x,KSI-MLA-EVC,mla,Evaluating Configurations,inconclusive,VUL-003,
+fedramp_20x,KSI-MLA-LET,mla,Logging Event Types,failed,LOG-001,
+fedramp_20x,KSI-MLA-OSM,mla,Operating SIEM Capability,inconclusive,LOG-003,
+fedramp_20x,KSI-MLA-RVL,mla,Reviewing Logs,inconclusive,LOG-004,
+fedramp_20x,KSI-PIY-GIV,piy,Generating Inventories,not_covered,,
+fedramp_20x,KSI-PIY-RES,piy,Reviewing Executive Support,outside_repo,,"Records showing leadership involvement in security goals, such as meeting minutes and approved plans."
+fedramp_20x,KSI-PIY-RIS,piy,Reviewing Investments in Security,outside_repo,,Records of reviews of security spending and staffing against the security goals.
+fedramp_20x,KSI-PIY-RSD,piy,Reviewing Security in the SDLC,outside_repo,,"The secure development procedure, and records of reviews of how well security is built into the development life cycle."
+fedramp_20x,KSI-PIY-RVD,piy,Reviewing Vulnerability Disclosures,outside_repo,,"The published vulnerability disclosure policy, reports received, and records of reviews of the programme."
+fedramp_20x,KSI-RPL-ABO,rpl,Aligning Backups with Objectives,inconclusive,BCK-001 BCK-002,
+fedramp_20x,KSI-RPL-ARP,rpl,Aligning Recovery Plan,outside_repo,,The recovery plan and records of its review against the recovery objectives.
+fedramp_20x,KSI-RPL-RRO,rpl,Reviewing Recovery Objectives,outside_repo,,Documented recovery time and recovery point objectives and records of their review.
+fedramp_20x,KSI-RPL-TRC,rpl,Testing Recovery Capabilities,outside_repo,,"Records of recovery tests, with results measured against the recovery objectives."
+fedramp_20x,KSI-SCR-MIT,scr,Mitigating Supply Chain Risk,outside_repo,,"The supplier inventory, supplier risk assessments, and records of mitigation."
+fedramp_20x,KSI-SCR-MON,scr,Monitoring Supply Chain Risk,failed,VUL-001 VUL-002,
+fedramp_20x,KSI-SVC-ACM,svc,Automating Configuration Management,not_covered,,
+fedramp_20x,KSI-SVC-ASM,svc,Automating Secret Management,inconclusive,CRY-005 SEC-001 SEC-002 SEC-004,
+fedramp_20x,KSI-SVC-EIS,svc,Evaluating and Improving Security,outside_repo,,Records of periodic security evaluations of the service and of the improvements that followed.
+fedramp_20x,KSI-SVC-PRR,svc,Preventing Residual Risk,outside_repo,,"Post-change review records showing that leftover resources, accounts and data were found and removed."
+fedramp_20x,KSI-SVC-RUD,svc,Removing Unwanted Data,inconclusive,DAT-001,
+fedramp_20x,KSI-SVC-SIN,svc,Securing Information,failed,CRY-001 CRY-002 CRY-003 CRY-004 INF-002,
+fedramp_20x,KSI-SVC-VCM,svc,Validating Communications,failed,CRY-003,
+fedramp_20x,KSI-SVC-VRI,svc,Validating Resource Integrity,failed,VUL-002,

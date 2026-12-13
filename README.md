@@ -10,7 +10,7 @@ A coding-agent skill that audits a repository against SOC 2 and ISO/IEC 27001:20
 
 > **The report is a readiness signal. It is not an audit opinion, an attestation, or a certification.** Only an independent auditor can conclude that a control is met.
 
-**Status: early.** The pipeline runs end to end with 40 checks and is measured on three benchmark fixtures. The CI mode is not done yet. See [Roadmap](#roadmap).
+**Status: early.** The pipeline runs end to end with 40 checks, is measured on three benchmark fixtures, and has been run once on a real open source repository. The CI mode is not done yet. See [Roadmap](#roadmap).
 
 ## What you get
 
@@ -24,6 +24,7 @@ The agent runs the skill's scripts, starts a reviewer per check domain and a ver
 
 | File | Content |
 |---|---|
+| `SUMMARY.md` | The result on a page or two: counts, each failed check with its fix, and why each inconclusive check is open. No source code |
 | `REPORT.md` | Scope statement, summary per framework, one section per check with evidence, control matrix |
 | `findings.json` | The same results, machine-readable, valid against `report-schema.json` |
 | `coverage.csv` | Every control of each framework with its status, for a tracker |
@@ -32,7 +33,7 @@ The agent runs the skill's scripts, starts a reviewer per check domain and a ver
 | `assessment-results.oscal.json` | Only with `--oscal`: the control statuses as an OSCAL 1.1.3 assessment-results document, for a GRC tool that reads OSCAL. See [docs/oscal.md](docs/oscal.md) |
 | `security-decision-record.draft.json` | Only with `--sdr` on a FedRAMP 20x run: a draft of the Key Security Indicator part of a FedRAMP Security Decision Record, for the provider to complete. See [docs/security-decision-record.md](docs/security-decision-record.md) |
 
-A sample report from the benchmark fixture is in [`docs/sample-run/REPORT.md`](docs/sample-run/REPORT.md).
+Two runs are in the repository: one on a real open source project, [`docs/real-run/healthchecks/`](docs/real-run/healthchecks/README.md) (start with its [`SUMMARY.md`](docs/real-run/healthchecks/SUMMARY.md)), and one on a benchmark fixture, [`docs/sample-run/`](docs/sample-run/README.md).
 
 Nothing is written into the audited repository. The skill needs no account, sends no telemetry, and calls the network only if you ask it to read repository settings with `gh`.
 

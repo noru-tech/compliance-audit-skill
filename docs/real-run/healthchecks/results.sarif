@@ -1,0 +1,687 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "compliance-audit",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "ACC-004",
+              "name": "ACC-004",
+              "shortDescription": {
+                "text": "Sessions and tokens are verified and expire"
+              },
+              "help": {
+                "text": "Set SESSION_COOKIE_SECURE = True (and CSRF_COOKIE_SECURE = True) in hc/settings.py, for example whenever SITE_ROOT starts with https://, or read it from an environment variable that defaults to True, so the shipped configuration issues Secure cookies without relying on local_settings.py."
+              },
+              "properties": {
+                "tags": [
+                  "CC6.1",
+                  "A.8.5"
+                ]
+              }
+            },
+            {
+              "id": "CRY-003",
+              "name": "CRY-003",
+              "shortDescription": {
+                "text": "Connections to data stores and services verify TLS"
+              },
+              "help": {
+                "text": "In hc/settings.py change the PostgreSQL default to os.getenv(\"DB_SSLMODE\", \"verify-full\") (with an sslrootcert option, e.g. from DB_SSLROOTCERT), set DB_SSLMODE=verify-full in docker/.env.example, and add equivalent \"ssl_mode\": \"VERIFY_IDENTITY\" / ssl ca OPTIONS to the MySQL branch."
+              },
+              "properties": {
+                "tags": [
+                  "CC6.7",
+                  "A.8.24",
+                  "KSI-SVC-SIN",
+                  "KSI-SVC-VCM"
+                ]
+              }
+            },
+            {
+              "id": "CRY-004",
+              "name": "CRY-004",
+              "shortDescription": {
+                "text": "No weak cryptographic algorithms are used for security purposes"
+              },
+              "help": {
+                "text": "Switch hc/lib/badges.py to algorithm=\"sha256\" (accepting old SHA-1 signatures during a transition, since badge URLs are embedded externally), and compute Check.unique_key and the TokenBucket keys with hashlib.sha256 (or HMAC-SHA256 with SECRET_KEY), keeping a compatibility lookup for existing unique_key values."
+              },
+              "properties": {
+                "tags": [
+                  "CC6.1",
+                  "A.8.24",
+                  "KSI-SVC-SIN"
+                ]
+              }
+            },
+            {
+              "id": "LOG-001",
+              "name": "LOG-001",
+              "shortDescription": {
+                "text": "Security-relevant actions are recorded in an audit log"
+              },
+              "help": {
+                "text": "Add a receiver for django.contrib.auth.signals.user_login_failed (and log in PasswordLoginForm.clean / the token and 2FA failure paths) that logs the attempted email and time, and add a logger call or self.log_change/LogEntry record naming request.user, the action and the target user to each custom admin action in hc/accounts/admin.py (login, remove_totp, activate, deactivate, schedule/unschedule_for_deletion) and to the invite, role and transfer branches of hc/accounts/views.py project()."
+              },
+              "properties": {
+                "tags": [
+                  "CC7.2",
+                  "A.8.15",
+                  "KSI-MLA-LET"
+                ]
+              }
+            },
+            {
+              "id": "LOG-002",
+              "name": "LOG-002",
+              "shortDescription": {
+                "text": "Logs do not contain secrets or request credentials"
+              },
+              "help": {
+                "text": "In manage.py log only the command name (sys.argv[1]) instead of the joined argv, or strip the value following --password/--pass before logging; in add_webauthn log the exception without form.cleaned_data."
+              },
+              "properties": {
+                "tags": [
+                  "C1.1",
+                  "A.8.15",
+                  "A.8.11"
+                ]
+              }
+            },
+            {
+              "id": "SDL-002",
+              "name": "SDL-002",
+              "shortDescription": {
+                "text": "Static security analysis runs in CI"
+              },
+              "help": {
+                "text": "Add a workflow triggered on `pull_request` to `master` that runs a security static analyzer over the Python code, for example `github/codeql-action` (init + analyze for `python`, which uploads to code scanning) or `bandit -r hc` as a failing step."
+              },
+              "properties": {
+                "tags": [
+                  "CC8.1",
+                  "A.8.29",
+                  "A.8.28",
+                  "KSI-CMT-VTD"
+                ]
+              }
+            },
+            {
+              "id": "SDL-004",
+              "name": "SDL-004",
+              "shortDescription": {
+                "text": "Request input is validated at the API boundary"
+              },
+              "help": {
+                "text": "In `hc/integrations/pd/views.py::add_complete`, parse `config` with a pydantic model (account.name: str, integration_keys: list of {name: str with max length, integration_key: str}) and return 400 on `ValidationError`/`ValueError`. In `hc/api/views.py::ping`, reject or null out `remote_addr` when `valid_ip` fails after the port strip, and accept `scheme` only if it is `http` or `https`."
+              },
+              "properties": {
+                "tags": [
+                  "PI1.2",
+                  "A.8.28",
+                  "A.8.26"
+                ]
+              }
+            },
+            {
+              "id": "SEC-003",
+              "name": "SEC-003",
+              "shortDescription": {
+                "text": "Secret scanning guards the repository"
+              },
+              "help": {
+                "text": "Add a secret scanning job that runs on every pull request and push, for example a gitleaks step in a workflow under .github/workflows triggered on pull_request and push to master, without continue-on-error so a finding fails the job. If GitHub secret scanning with push protection is already enabled for the repository, record that in the repository (for example in SECURITY.md) and supply the setting as evidence."
+              },
+              "properties": {
+                "tags": [
+                  "CC6.1",
+                  "A.8.12",
+                  "A.5.17"
+                ]
+              }
+            },
+            {
+              "id": "VUL-001",
+              "name": "VUL-001",
+              "shortDescription": {
+                "text": "Dependency updates are automated and versions are locked"
+              },
+              "help": {
+                "text": "Add .github/dependabot.yml with entries for the pip, docker (directory /docker) and github-actions ecosystems, and commit a lockfile for the Python dependencies (for example pip-compile --generate-hashes output or uv.lock covering requirements.txt, requirements-dev.txt and the extra packages installed in docker/Dockerfile)."
+              },
+              "properties": {
+                "tags": [
+                  "CC7.1",
+                  "A.8.8",
+                  "KSI-SCR-MON"
+                ]
+              }
+            },
+            {
+              "id": "VUL-002",
+              "name": "VUL-002",
+              "shortDescription": {
+                "text": "Container images are pinned and scanned"
+              },
+              "help": {
+                "text": "Add a scan step to .github/workflows/publish_docker_image.yml (for example aquasecurity/trivy-action or docker/scout-action against the built image, with a failing exit code on high/critical findings or SARIF upload) before the image is pushed."
+              },
+              "properties": {
+                "tags": [
+                  "CC7.1",
+                  "A.8.8",
+                  "KSI-SCR-MON",
+                  "KSI-SVC-VRI"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "ACC-004",
+          "level": "warning",
+          "message": {
+            "text": "Sessions and tokens are verified and expire: The application authenticates browsers with Django session cookies (SessionMiddleware and AuthenticationMiddleware in hc/settings.py). Nothing in hc/settings.py, hc/local_settings.py.example, the docker directory or the configuration docs sets SESSION_COOKIE_SECURE, and it cannot be supplied through an environment variable, so the session cookie is issued with Django's default of no Secure flag; the Docker image also deletes hc/local_settings.py at build time. The code itself reads settings.SESSION_COOKIE_SECURE when setting its own auto-login cookie, so that cookie is not Secure either. The other parts hold: signed login links expire (max_age=3600), sudo mode expires after 1800 seconds, signatures use Django's TimestampSigner, and HttpOnly/SameSite are left at Django's safe defaults."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/settings.py"
+                },
+                "region": {
+                  "startLine": 139,
+                  "endLine": 151
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/accounts/views.py"
+                },
+                "region": {
+                  "startLine": 151,
+                  "endLine": 158
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker/Dockerfile"
+                },
+                "region": {
+                  "startLine": 45,
+                  "endLine": 46
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/settings.py"
+                },
+                "region": {
+                  "startLine": 451,
+                  "endLine": 453
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/accounts/models.py"
+                },
+                "region": {
+                  "startLine": 137,
+                  "endLine": 143
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CRY-003",
+          "level": "warning",
+          "message": {
+            "text": "Connections to data stores and services verify TLS: hc/settings.py configures the PostgreSQL connection with sslmode taken from DB_SSLMODE and an explicit code default of \"prefer\", and docker/.env.example ships DB_SSLMODE=prefer. In libpq, \"prefer\" does not require TLS (it falls back to plain text) and never verifies the server certificate, so the tree's configured database connection does not use TLS with certificate verification. The MySQL/MariaDB branch sets no TLS options at all. The other clients are sound by default (S3_SECURE and EMAIL_USE_TLS default to True; hc/lib/curl.py never turns off peer or host verification), but the pass criteria require every configured connection to verify TLS, and the database default selects a mode without verification."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/settings.py"
+                },
+                "region": {
+                  "startLine": 221,
+                  "endLine": 239
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/settings.py"
+                },
+                "region": {
+                  "startLine": 242,
+                  "endLine": 253
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker/.env.example"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CRY-004",
+          "level": "warning",
+          "message": {
+            "text": "No weak cryptographic algorithms are used for security purposes: hc/lib/badges.py signs badge URLs with HMAC-SHA1 (base64_hmac(..., algorithm=\"sha1\")), truncated to 8 characters, and hc/api/views.py badge() uses check_signature() as the only gate before returning a project's check status to an unauthenticated caller; that is SHA-1 used for signing. hc/api/models.py Check.unique_key is a plain SHA-1 of half the secret check code and serves as the identifier that hides the ping code in read-only API responses and cloaked URLs, and TokenBucket hashes e-mail addresses, phone numbers and keys with SHA-1 plus SECRET_KEY. The fail criteria name SHA-1 for a security purpose. The rest is current: secrets.token_urlsafe / secrets.randbelow / uuid4 for tokens, HMAC-SHA256 for API keys and webhook signatures, RS256 JWTs, Argon2 as the first password hasher."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/lib/badges.py"
+                },
+                "region": {
+                  "startLine": 103,
+                  "endLine": 105
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/lib/badges.py"
+                },
+                "region": {
+                  "startLine": 111,
+                  "endLine": 111
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/api/views.py"
+                },
+                "region": {
+                  "startLine": 761,
+                  "endLine": 762
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/api/models.py"
+                },
+                "region": {
+                  "startLine": 431,
+                  "endLine": 434
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/api/models.py"
+                },
+                "region": {
+                  "startLine": 1492,
+                  "endLine": 1493
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "LOG-001",
+          "level": "warning",
+          "message": {
+            "text": "Security-relevant actions are recorded in an audit log: Password login fails in PasswordLoginForm.clean (hc/accounts/forms.py) by raising a ValidationError with no log call, and the backends in hc/accounts/backends.py return None silently; nothing in the tree subscribes to Django's user_login_failed signal. Administrative operations in hc/accounts/admin.py (the 'login' action that signs a staff user in as another user, remove_totp, activate/deactivate, schedule_for_deletion) write no record either: custom admin actions call no logger and no LogEntry API, only message_user. The only logger call in hc/accounts is an exception log in add_webauthn (views.py:738), so team invites, role changes and project transfers in the project view are also unlogged. This meets the fail criteria: failed logins and administrative routes have no log call on their path."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/accounts/forms.py"
+                },
+                "region": {
+                  "startLine": 108,
+                  "endLine": 110
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/accounts/backends.py"
+                },
+                "region": {
+                  "startLine": 59,
+                  "endLine": 60
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/accounts/admin.py"
+                },
+                "region": {
+                  "startLine": 210,
+                  "endLine": 213
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/accounts/admin.py"
+                },
+                "region": {
+                  "startLine": 227,
+                  "endLine": 234
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/accounts/admin.py"
+                },
+                "region": {
+                  "startLine": 340,
+                  "endLine": 346
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "LOG-002",
+          "level": "warning",
+          "message": {
+            "text": "Logs do not contain secrets or request credentials: manage.py wraps every management command and, on any exception, logs the full command line (' '.join(sys.argv)) to the 'django' logger. The createsuperuser command in hc/accounts/management/commands/createsuperuser.py accepts the account password as a --password/--pass argument, so a failure in that command (for example a database error in _make_user) writes the plaintext password into the log record. In addition, add_webauthn in hc/accounts/views.py logs the whole validated form (form.cleaned_data) when verification fails. settings.LOGGING defines only the hc.logs.Handler database handler with no filters, and no redaction is configured anywhere, so nothing sits between these calls and the stored record."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "manage.py"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 16
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/accounts/management/commands/createsuperuser.py"
+                },
+                "region": {
+                  "startLine": 45,
+                  "endLine": 50
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/accounts/management/commands/createsuperuser.py"
+                },
+                "region": {
+                  "startLine": 85,
+                  "endLine": 86
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/accounts/views.py"
+                },
+                "region": {
+                  "startLine": 736,
+                  "endLine": 739
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/settings.py"
+                },
+                "region": {
+                  "startLine": 187,
+                  "endLine": 200
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SDL-002",
+          "level": "warning",
+          "message": {
+            "text": "Static security analysis runs in CI: The repository has four workflows: `tests.yml` and `coverage.yml` run the Django test suite, `mypy.yml` runs `mypy --strict`, and `publish_docker_image.yml` builds and pushes an image on release. Mypy is a type checker and has no security rules, and no workflow runs CodeQL, Semgrep, Bandit, a security lint plugin, SonarQube or any similar tool, nor uploads SARIF results. No static-analysis configuration file exists in the tree either, and nothing in the tree refers to an externally configured scanner, so this is a fail rather than inconclusive."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/mypy.yml"
+                },
+                "region": {
+                  "startLine": 27,
+                  "endLine": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SDL-004",
+          "level": "warning",
+          "message": {
+            "text": "Request input is validated at the API boundary: Most state-changing handlers validate input: the JSON API validates bodies with the strict pydantic `Spec` model in `hc/api/views.py`, and the views in `hc/accounts/views.py`, `hc/front/views.py` and the integrations use Django forms, typed URL converters or allow-lists and reject invalid input. At least two handlers do not. `add_complete` in `hc/integrations/pd/views.py` runs `json.loads(request.GET[\"config\"])` and writes `item[\"name\"]`, `item[\"integration_key\"]` and `doc[\"account\"][\"name\"]` straight into new `Channel` rows with no schema, type or length check. `ping` in `hc/api/views.py` takes `X-Forwarded-For` and `X-Forwarded-Proto` from the request, never rejects an address that fails `valid_ip`, does not check the scheme at all, and passes both to `Check.ping`, which stores them in `Ping.remote_addr` and `Ping.scheme`. One unvalidated state-changing route is enough to meet the fail criteria."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/integrations/pd/views.py"
+                },
+                "region": {
+                  "startLine": 74,
+                  "endLine": 82
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/api/views.py"
+                },
+                "region": {
+                  "startLine": 214,
+                  "endLine": 226
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/api/views.py"
+                },
+                "region": {
+                  "startLine": 255,
+                  "endLine": 255
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hc/api/models.py"
+                },
+                "region": {
+                  "startLine": 553,
+                  "endLine": 554
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SEC-003",
+          "level": "warning",
+          "message": {
+            "text": "Secret scanning guards the repository: No secret scanning tool is configured in the tree. The four workflows under .github/workflows (tests.yml, coverage.yml, mypy.yml, publish_docker_image.yml) run tests, coverage, mypy and an image publish; none invokes gitleaks, trufflehog, detect-secrets, ggshield or a similar scanner. There is no .pre-commit-config.yaml and no scanner configuration or baseline file, and nothing in the repository refers to a scanner configured elsewhere, such as GitHub secret scanning or push protection. .gitignore does exclude .env and hc/local_settings.py, but that is not a scan."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/tests.yml"
+                },
+                "region": {
+                  "startLine": 53,
+                  "endLine": 59
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/mypy.yml"
+                },
+                "region": {
+                  "startLine": 27,
+                  "endLine": 28
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".gitignore"
+                },
+                "region": {
+                  "startLine": 4,
+                  "endLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VUL-001",
+          "level": "warning",
+          "message": {
+            "text": "Dependency updates are automated and versions are locked: The repository uses three ecosystems: Python (requirements.txt, requirements-dev.txt), Docker (docker/Dockerfile, docker/docker-compose.yml) and GitHub Actions (.github/workflows). No Dependabot or Renovate configuration exists in the tree, and none of the four workflows has a schedule trigger or runs a dependency audit tool, so no ecosystem is covered by an automated update or advisory mechanism. No lockfile is committed either: requirements.txt pins direct dependencies with == but carries no transitive pins or hashes, requirements-dev.txt leaves types-Markdown, types-pycurl and types-pygments unpinned, and docker/Dockerfile installs apprise, gunicorn, mysqlclient and psycopg[c] with no version. Nothing in the tree refers to a mechanism configured elsewhere, so this meets the fail criteria rather than the inconclusive condition."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements-dev.txt"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 10
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker/Dockerfile"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 15
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/tests.yml"
+                },
+                "region": {
+                  "startLine": 3,
+                  "endLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VUL-002",
+          "level": "warning",
+          "message": {
+            "text": "Container images are pinned and scanned: The only Dockerfile, docker/Dockerfile, pins both stages to python:3.14.11-slim-trixie, and docker/docker-compose.yml uses postgres:16, so the pinning half of the criteria is met (the only latest reference is a commented-out line in the compose file). However, .github/workflows/publish_docker_image.yml builds the image with docker/build-push-action and pushes it to Docker Hub with no vulnerability scan step before or after; the job generates an SBOM (sbom: true) but nothing scans it. No workflow references Trivy, Grype, Snyk, Docker Scout, Anchore or Clair, and there is no infrastructure code enabling registry scanning. The tree builds images and configures no vulnerability scan for them, which meets the fail criteria."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish_docker_image.yml"
+                },
+                "region": {
+                  "startLine": 36,
+                  "endLine": 46
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker/Dockerfile"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker/Dockerfile"
+                },
+                "region": {
+                  "startLine": 24,
+                  "endLine": 24
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
