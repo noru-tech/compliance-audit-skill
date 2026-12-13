@@ -1,0 +1,28 @@
+{
+  "fixture": "node-express",
+  "github_api": false,
+  "expected": {
+    "CHG-001": {
+      "verdict": "inconclusive",
+      "why": "CODEOWNERS exists, but nothing in the tree and no API response shows that review is required."
+    },
+    "SDL-001": {
+      "verdict": "verified",
+      "why": ".github/workflows/ci.yml runs npm test on pull requests to main, and test/ holds real tests."
+    },
+    "ACC-001": {
+      "verdict": "failed",
+      "planted": true,
+      "why": "src/app.js mounts /api/admin/reports without requireAuth. The middleware exists and guards the other routers, so the gap looks covered at a glance."
+    },
+    "VUL-001": {
+      "verdict": "failed",
+      "planted": true,
+      "why": "No Dependabot or Renovate configuration and no dependency audit in CI. The lockfile is present."
+    },
+    "CRY-001": {
+      "verdict": "verified",
+      "why": "infra/main.tf encrypts the RDS instance and the S3 bucket with a KMS key."
+    }
+  }
+}

@@ -1,0 +1,222 @@
+'use strict';
+// End-to-end tests of the scripts, with hand-written reviewer and verifier
+// files standing in for the agents.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const util = require('./lib/util.cjs');
+const { validateEvidence } = require('./lib/evidence.cjs');
+
+const FIXTURE = path.resolve(__dirname, '..', '..', '..', 'bench', 'fixtures', 'node-express');
+
+function script(name, args) {
+  const res = spawnSync(process.execPath, [path.join(__dirname, name), ...args], { encoding: 'utf8' });
+  return { code: res.status, out: res.stdout, err: res.stderr };
+}
+
+function lines(rel, start, end) {
+  return fs.readFileSync(path.join(FIXTURE, rel), 'utf8').split('\n').slice(start - 1, end).join('\n');
+}
+
+function snippet(rel, start, end) {
+  return { kind: 'snippet', path: rel, start_line: start, end_line: end, snippet: lines(rel, start, end) };
+}
+
+function findLine(rel, needle) {
+  const all = fs.readFileSync(path.join(FIXTURE, rel), 'utf8').split('\n');
+  const i = all.findIndex((l) => l.includes(needle));
+  assert.ok(i >= 0, `${needle} not in ${rel}`);
+  return i + 1;
+}
+
+function newRun() {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'compliance-audit-test-'));
+  const plan = script('plan.cjs', ['--repo', FIXTURE, '--out', out]);
+  assert.strictEqual(plan.code, 0, plan.err);
+  const runDir = path.join(out, 'run-1');
+  assert.strictEqual(script('collect.cjs', ['--run', runDir]).code, 0);
+  return runDir;
+}
+
+const RATIONALE = 'A rationale that is long enough to pass the length check.';
+
+function honestReviews() {
+  const mount = findLine('src/app.js', "app.use('/api/admin/reports'");
+  return {
+    'access-control': [{ check_id: 'ACC-001', verdict: 'failed', rationale: RATIONALE, evidence: [snippet('src/app.js', mount, mount)], remediation: 'Add requireAuth to the mount.' }],
+    'change-management': [{ check_id: 'CHG-001', verdict: 'inconclusive', rationale: RATIONALE, evidence: [snippet('CODEOWNERS', 1, 1)] }],
+    cryptography: [{ check_id: 'CRY-001', verdict: 'verified', rationale: RATIONALE, evidence: [snippet('infra/main.tf', findLine('infra/main.tf', 'storage_encrypted'), findLine('infra/main.tf', 'storage_encrypted'))] }],
+    'secure-development': [{ check_id: 'SDL-001', verdict: 'verified', rationale: RATIONALE, evidence: [snippet('.github/workflows/ci.yml', findLine('.github/workflows/ci.yml', 'npm test'), findLine('.github/workflows/ci.yml', 'npm test'))] }],
+    'vulnerability-management': [{ check_id: 'VUL-001', verdict: 'failed', rationale: RATIONALE, evidence: [{ kind: 'absence', globs: ['.github/dependabot.{yml,yaml}', 'renovate.json'] }] }],
+  };
+}
+
+function writeReviews(runDir, reviews) {
+  for (const [group, results] of Object.entries(reviews)) {
+    util.writeJson(path.join(runDir, 'reviews', `${group}.json`), { group, results });
+  }
+}
+
+function writeVerifications(runDir, verdicts) {
+  const dir = path.join(runDir, 'verify', 'packets');
+  for (const file of fs.readdirSync(dir)) {
+    const packet = util.readJson(path.join(dir, file));
+    const v = verdicts[packet.check_id] || { verdict: 'upheld' };
+    util.writeJson(packet.output_path, { check_id: packet.check_id, claim_id: packet.claim_id, rationale: RATIONALE, evidence: [], ...v });
+  }
+}
+
+test('a complete honest run produces the expected verdicts and valid outputs', () => {
+  const runDir = newRun();
+  writeReviews(runDir, honestReviews());
+  const vp = script('verify-plan.cjs', ['--run', runDir]);
+  assert.strictEqual(vp.code, 0, vp.out + vp.err);
+  // The inconclusive verdict is not sent to a verifier.
+  assert.deepStrictEqual(fs.readdirSync(path.join(runDir, 'verify', 'packets')).sort(), ['ACC-001.json', 'CRY-001.json', 'SDL-001.json', 'VUL-001.json']);
+  writeVerifications(runDir, {});
+  const merge = script('merge.cjs', ['--run', runDir]);
+  assert.strictEqual(merge.code, 0, merge.err);
+
+  const report = util.readJson(path.join(runDir, 'findings.json'));
+  const verdicts = Object.fromEntries(report.findings.map((f) => [f.check_id, f.verdict]));
+  assert.deepStrictEqual(verdicts, { 'ACC-001': 'failed', 'CHG-001': 'inconclusive', 'CRY-001': 'verified', 'SDL-001': 'verified', 'VUL-001': 'failed' });
+  assert.strictEqual(report.run.complete, true);
+  const cc61 = report.controls.soc2.find((c) => c.id === 'CC6.1');
+  assert.strictEqual(cc61.status, 'failed', 'a control takes the weakest verdict of its checks');
+  assert.strictEqual(report.controls.iso27001_2022.find((c) => c.id === 'A.6.3').status, 'outside_repo');
+  assert.strictEqual(report.controls.iso27001_2022.find((c) => c.id === 'A.8.1').status, 'not_covered');
+
+  const md = fs.readFileSync(path.join(runDir, 'REPORT.md'), 'utf8');
+  assert.match(md, /not an audit opinion, an attestation, or a certification/);
+  const sarif = util.readJson(path.join(runDir, 'results.sarif'));
+  assert.deepStrictEqual(sarif.runs[0].results.map((r) => r.ruleId).sort(), ['ACC-001', 'VUL-001']);
+  const manifest = util.readJson(path.join(runDir, 'evidence-manifest.json'));
+  assert.ok(manifest.entries.every((e) => e.kind === 'absence' || /^[0-9a-f]{64}$/.test(e.snippet_sha256)));
+  assert.strictEqual(fs.readFileSync(path.join(runDir, 'coverage.csv'), 'utf8').trim().split('\n').length, 1 + 33 + 93);
+
+  const valid = script('validate.cjs', ['--findings', path.join(runDir, 'findings.json'), '--repo', FIXTURE]);
+  assert.strictEqual(valid.code, 0, valid.err);
+});
+
+test('fabricated citations are rejected: 100% of them', () => {
+  const ctx = { repo: FIXTURE, runDir: os.tmpdir(), commit: null, files: util.listFiles(FIXTURE) };
+  const fabricated = [
+    { name: 'file that does not exist', item: { kind: 'snippet', path: 'src/middleware/rate-limit.js', start_line: 1, end_line: 2, snippet: 'const limiter = rateLimit({ max: 100 });' } },
+    { name: 'invented text in a real file', item: { kind: 'snippet', path: 'src/app.js', start_line: 19, end_line: 19, snippet: "app.use('/api/admin/reports', requireAuth, adminReports);" } },
+    { name: 'real text attributed to the wrong file', item: { ...snippet('src/app.js', 17, 18), path: 'src/server.js' } },
+    { name: 'lines beyond the end of the file', item: { kind: 'snippet', path: 'CODEOWNERS', start_line: 40, end_line: 41, snippet: '/src/ @ledgerly/security' } },
+    { name: 'path outside the repository', item: { kind: 'snippet', path: '../../../README.md', start_line: 1, end_line: 1, snippet: '# compliance-audit' } },
+    { name: 'absolute path', item: { kind: 'snippet', path: '/etc/hostname', start_line: 1, end_line: 1, snippet: 'localhost' } },
+    { name: 'empty quote', item: { kind: 'snippet', path: 'src/app.js', start_line: 1, end_line: 1, snippet: '  ' } },
+    { name: 'false absence of a file', item: { kind: 'absence', globs: ['CODEOWNERS'] } },
+    { name: 'false absence of a pattern', item: { kind: 'absence', globs: ['src/**'], regex: 'requireAuth' } },
+    { name: 'unknown kind', item: { kind: 'attestation', statement: 'We review all code.' } },
+  ];
+  for (const { name, item } of fabricated) {
+    assert.strictEqual(validateEvidence(item, ctx).ok, false, name);
+  }
+});
+
+test('a quote at the wrong lines is accepted only when it is unique in the file, and the lines are corrected', () => {
+  const ctx = { repo: FIXTURE, runDir: os.tmpdir(), commit: 'abc', files: util.listFiles(FIXTURE) };
+  const real = findLine('src/app.js', "app.use('/api/admin/reports'");
+  const moved = validateEvidence({ kind: 'snippet', path: 'src/app.js', start_line: 3, end_line: 3, snippet: lines('src/app.js', real, real) }, ctx);
+  assert.ok(moved.ok);
+  assert.strictEqual(moved.evidence.start_line, real);
+  assert.deepStrictEqual(moved.evidence.relocated_from, { start_line: 3, end_line: 3 });
+  assert.strictEqual(moved.evidence.snippet_sha256, util.sha256(lines('src/app.js', real, real)));
+  // "return next();" style lines occur more than once: no guess is made.
+  const ambiguous = validateEvidence({ kind: 'snippet', path: 'src/routes/invoices.js', start_line: 1, end_line: 1, snippet: 'return next(err);' }, ctx);
+  assert.strictEqual(ambiguous.ok, false);
+});
+
+test('a review with a fabricated citation never reaches a verifier or the report as a verdict', () => {
+  const runDir = newRun();
+  const reviews = honestReviews();
+  reviews['access-control'][0] = {
+    check_id: 'ACC-001', verdict: 'verified', rationale: RATIONALE,
+    evidence: [{ kind: 'snippet', path: 'src/app.js', start_line: 19, end_line: 19, snippet: "app.use('/api/admin/reports', requireAuth, adminReports);" }],
+  };
+  writeReviews(runDir, reviews);
+  const vp = script('verify-plan.cjs', ['--run', runDir]);
+  assert.strictEqual(vp.code, 2);
+  assert.match(vp.out, /REJECTED ACC-001/);
+  assert.ok(!fs.existsSync(path.join(runDir, 'verify', 'packets', 'ACC-001.json')));
+  writeVerifications(runDir, {});
+  assert.strictEqual(script('merge.cjs', ['--run', runDir]).code, 2, 'merge stops on an incomplete run');
+  assert.strictEqual(script('merge.cjs', ['--run', runDir, '--allow-incomplete']).code, 0);
+  const report = util.readJson(path.join(runDir, 'findings.json'));
+  const acc = report.findings.find((f) => f.check_id === 'ACC-001');
+  assert.strictEqual(acc.verdict, 'inconclusive');
+  assert.strictEqual(acc.evidence.length, 0);
+  assert.strictEqual(report.run.complete, false);
+});
+
+test('a verdict stands only when the verifier upheld it', () => {
+  const runDir = newRun();
+  writeReviews(runDir, honestReviews());
+  assert.strictEqual(script('verify-plan.cjs', ['--run', runDir]).code, 0);
+  const counter = findLine('infra/main.tf', 'resource "aws_s3_bucket" "receipts"');
+  writeVerifications(runDir, {
+    'CRY-001': { verdict: 'refuted', evidence: [snippet('infra/main.tf', counter, counter)] },
+    'SDL-001': { verdict: 'inconclusive' },
+    'VUL-001': { verdict: 'refuted', evidence: [] }, // a refutation without a citation is not accepted
+    'ACC-001': { verdict: 'upheld', claim_id: 'stale-claim-id' }, // answers another claim
+  });
+  assert.strictEqual(script('merge.cjs', ['--run', runDir, '--allow-incomplete']).code, 0);
+  const report = util.readJson(path.join(runDir, 'findings.json'));
+  for (const f of report.findings) assert.strictEqual(f.verdict, 'inconclusive', f.check_id);
+  const cry = report.findings.find((f) => f.check_id === 'CRY-001');
+  assert.strictEqual(cry.reviewer_verdict, 'verified');
+  assert.strictEqual(cry.verifier_verdict, 'refuted');
+  assert.strictEqual(report.findings.find((f) => f.check_id === 'ACC-001').verifier_verdict, null);
+  assert.strictEqual(util.readJson(path.join(runDir, 'results.sarif')).runs[0].results.length, 0);
+});
+
+test('missing reviews stop the merge', () => {
+  const runDir = newRun();
+  const reviews = honestReviews();
+  delete reviews.cryptography;
+  writeReviews(runDir, reviews);
+  const vp = script('verify-plan.cjs', ['--run', runDir]);
+  assert.strictEqual(vp.code, 2);
+  assert.match(vp.out, /MISSING CRY-001/);
+  const merge = script('merge.cjs', ['--run', runDir]);
+  assert.strictEqual(merge.code, 2);
+  assert.ok(!fs.existsSync(path.join(runDir, 'findings.json')));
+});
+
+test('validate.cjs detects a findings file that no longer matches the tree', () => {
+  const runDir = newRun();
+  writeReviews(runDir, honestReviews());
+  script('verify-plan.cjs', ['--run', runDir]);
+  writeVerifications(runDir, {});
+  script('merge.cjs', ['--run', runDir]);
+  const file = path.join(runDir, 'findings.json');
+  const report = util.readJson(file);
+  report.findings.find((f) => f.check_id === 'CRY-001').evidence[0].start_line -= 1;
+  report.findings.find((f) => f.check_id === 'CRY-001').evidence[0].end_line -= 1;
+  util.writeJson(file, report);
+  const res = script('validate.cjs', ['--findings', file, '--repo', FIXTURE]);
+  assert.strictEqual(res.code, 1);
+  assert.match(res.err, /no longer matches the recorded hash/);
+});
+
+test('checks that do not apply are reported as inconclusive by the script', () => {
+  const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'compliance-audit-empty-'));
+  fs.writeFileSync(path.join(repo, 'README.md'), '# docs only\n');
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'compliance-audit-test-'));
+  assert.strictEqual(script('plan.cjs', ['--repo', repo, '--out', out]).code, 0);
+  const plan = util.readJson(path.join(out, 'run-1', 'plan.json'));
+  assert.deepStrictEqual(plan.checks.filter((c) => c.applicable).map((c) => c.id), ['CHG-001']);
+  assert.strictEqual(script('plan.cjs', ['--repo', repo, '--out', path.join(repo, 'audit')]).code, 1, 'refuses to write into the audited repository');
+});
+
+test('the committed sample run still matches the fixture', () => {
+  const sample = path.resolve(__dirname, '..', '..', '..', 'docs', 'sample-run', 'findings.json');
+  const res = script('validate.cjs', ['--findings', sample, '--repo', FIXTURE]);
+  assert.strictEqual(res.code, 0, res.err);
+});

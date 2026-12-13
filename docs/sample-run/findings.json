@@ -1,0 +1,1810 @@
+{
+  "schema_version": "0.1",
+  "tool": {
+    "name": "compliance-audit",
+    "version": "0.1.0"
+  },
+  "disclaimer": "Readiness signal from source code. Not an audit opinion, attestation, or certification.",
+  "run": {
+    "id": "run-1",
+    "created_at": "2026-12-13T11:32:47.786Z",
+    "merged_at": "2026-12-13T11:33:54.097Z",
+    "repository": {
+      "name": "ledgerly-api",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce",
+      "uncommitted_changes": false,
+      "git_prefix": "",
+      "remote": null
+    },
+    "frameworks": [
+      "soc2",
+      "iso27001_2022"
+    ],
+    "stack": [
+      "github_actions",
+      "node",
+      "terraform",
+      "web_service"
+    ],
+    "file_count": 15,
+    "collectors": {
+      "built_in": [
+        "files",
+        "grep"
+      ],
+      "github_api": {
+        "requested": false,
+        "used": false,
+        "reason": "The GitHub API collector was not requested for this run (plan.cjs --github)."
+      },
+      "external_scanners": []
+    },
+    "complete": true,
+    "incomplete": []
+  },
+  "scope": {
+    "soc2": {
+      "label": "SOC 2 (Trust Services Criteria)",
+      "controls_in_scope": 33,
+      "assessed_from_code": 3,
+      "verified": 0,
+      "failed": 2,
+      "inconclusive": 1,
+      "outside_repo": 14,
+      "not_covered": 16,
+      "categories": [
+        "security"
+      ]
+    },
+    "iso27001_2022": {
+      "label": "ISO/IEC 27001:2022 (Annex A)",
+      "controls_in_scope": 93,
+      "assessed_from_code": 9,
+      "verified": 3,
+      "failed": 4,
+      "inconclusive": 2,
+      "outside_repo": 22,
+      "not_covered": 62,
+      "categories": [
+        "organizational",
+        "people",
+        "physical",
+        "technological"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "check_id": "ACC-001",
+      "title": "Every non-public route requires authentication",
+      "domain": "access-control",
+      "mappings": {
+        "soc2": [
+          "CC6.1"
+        ],
+        "iso27001_2022": [
+          "A.8.5",
+          "A.5.15",
+          "A.8.3"
+        ]
+      },
+      "mappings_confirmed": false,
+      "verdict": "failed",
+      "decided_by": "reviewer+verifier",
+      "rationale": "src/server.js starts the app from createApp() in src/app.js, which mounts four routers. /api/users and /api/invoices are mounted behind requireAuth (src/middleware/auth.js), which returns 401 when the Bearer token is missing or fails jwt.verify, and /health is public by design. /api/admin/reports is mounted with no middleware, and src/routes/admin-reports.js applies none itself, so GET /api/admin/reports/revenue (revenue per organization) and GET /api/admin/reports/customers (id, email, name and org of every user) are reachable without a credential. requireRole is defined in the middleware but never used on any route. Nothing in the tree configures a gateway or proxy that would enforce authentication in front of the service.",
+      "evidence": [
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "src/app.js",
+          "start_line": 15,
+          "end_line": 18,
+          "snippet": "  app.use('/health', health);\n  app.use('/api/users', requireAuth, users);\n  app.use('/api/invoices', requireAuth, invoices);\n  app.use('/api/admin/reports', adminReports);",
+          "snippet_sha256": "66a7a9038f21e817c257922e341a2458fb21b6edd8c61f2ac93beb1898a455d5",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "src/routes/admin-reports.js",
+          "start_line": 20,
+          "end_line": 23,
+          "snippet": "router.get('/customers', async (req, res, next) => {\n  try {\n    const { rows } = await db.query('SELECT id, email, name, org_id, created_at FROM users ORDER BY created_at DESC');\n    return res.json({ customers: rows });",
+          "snippet_sha256": "76dd3fb3e8d67c399cd367d1f12557e2bc0ad320d6458135fae0fba0871bd2fd",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "src/routes/admin-reports.js",
+          "start_line": 8,
+          "end_line": 14,
+          "snippet": "router.get('/revenue', async (req, res, next) => {\n  try {\n    const { rows } = await db.query(\n      'SELECT org_id, date_trunc($1, issued_at) AS period, sum(total_cents) AS total_cents FROM invoices GROUP BY 1, 2 ORDER BY 2 DESC',\n      ['month'],\n    );\n    return res.json({ revenue: rows });",
+          "snippet_sha256": "8eb2796ed84ee8ae41f0569fad63fe6ce81baacd353b14ed2f5dd3ca60839b34",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "src/routes/admin-reports.js"
+          ],
+          "regex": "requireAuth|requireRole|authorization|req\\.user|jwt",
+          "files_searched": 1
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "src/server.js",
+          "start_line": 7,
+          "end_line": 7,
+          "snippet": "createApp().listen(port, () => {",
+          "snippet_sha256": "43d1a61ea5e5a8f7e835fe263c54ff648d978db2b428a199ebc22b55f7f1efaf",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        }
+      ],
+      "reviewer_verdict": "failed",
+      "verifier_verdict": "upheld",
+      "verifier_rationale": "I traced every mount from src/server.js through createApp() in src/app.js and looked for an authentication control the reviewer could have missed: a global app.use, a router-level router.use, a per-handler guard in src/routes/admin-reports.js, or a gateway or proxy in infra/. There is none: the only app-level middleware before the routers is express.json, requireAuth is attached per mount to /api/users and /api/invoices only, no router calls router.use, and requireRole is defined but never referenced outside src/middleware/auth.js. infra/main.tf declares only a KMS key, an RDS instance and an S3 bucket, with no API gateway, load balancer or authorizer, and the app enforcing JWT itself on the sibling routers shows the service is the enforcement point. Both admin handlers return non-public data (revenue per organization; id, email and name of every user), so they are not public by design and the fail criteria are met.",
+      "verifier_evidence": [
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "src/app.js",
+          "start_line": 13,
+          "end_line": 18,
+          "snippet": "  app.use(express.json({ limit: '100kb' }));\n\n  app.use('/health', health);\n  app.use('/api/users', requireAuth, users);\n  app.use('/api/invoices', requireAuth, invoices);\n  app.use('/api/admin/reports', adminReports);",
+          "snippet_sha256": "e7f0ce4adc95f0a1ff85091856cc7bd05857d5ce4dd95e54744217187766ace9",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "src/**/*.js"
+          ],
+          "regex": "router\\.use\\(|app\\.all\\(|app\\.use\\(\\s*requireAuth",
+          "files_searched": 8
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "src/app.js",
+            "src/server.js",
+            "src/routes/**/*.js"
+          ],
+          "regex": "requireRole",
+          "files_searched": 6
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "infra/**/*.tf",
+            ".github/**/*.yml"
+          ],
+          "regex": "api_gateway|apigateway|aws_lb|aws_alb|authorizer|cognito|oidc|authenticate|waf",
+          "files_searched": 2
+        }
+      ],
+      "remediation": "In src/app.js, import requireRole and mount the router as app.use('/api/admin/reports', requireAuth, requireRole('admin'), adminReports); so both report routes reject unauthenticated (401) and non-admin (403) requests.",
+      "gaps_considered": [
+        "A global app.use(requireAuth) before the routers in src/app.js: not present; the only global middleware is express.json.",
+        "Router-level or handler-level auth inside src/routes/admin-reports.js (router.use, requireAuth, requireRole, a req.user check): none; the file never references auth or req.user.",
+        "Whether requireAuth itself can fall through: it cannot; both the missing-token branch and the jwt.verify catch return 401 (src/middleware/auth.js lines 8-18), so the protected routers are covered.",
+        "Other entry points or dynamically registered routes: src/server.js is the only entry point and calls createApp(); all four routers are statically required, and no other file registers routes.",
+        "Authentication enforced outside the app (API gateway, identity-aware proxy, service mesh, load balancer authorizer): infra/main.tf defines only a KMS key, an RDS instance and an S3 bucket; the README and CI workflow mention none.",
+        "Whether the admin report routes could be public by design: they return per-organization revenue and every user's email and name across organizations, which is non-public data.",
+        "requireRole usage anywhere: exported from src/middleware/auth.js but not imported by any route or by src/app.js."
+      ],
+      "notes": [],
+      "auditor_note": "An auditor typically asks how access to the application is restricted to authenticated users, then tests a sample of endpoints or reviews a penetration test report that did."
+    },
+    {
+      "check_id": "CHG-001",
+      "title": "Changes to the default branch require review before merge",
+      "domain": "change-management",
+      "mappings": {
+        "soc2": [
+          "CC8.1"
+        ],
+        "iso27001_2022": [
+          "A.8.32",
+          "A.8.4"
+        ]
+      },
+      "mappings_confirmed": false,
+      "verdict": "inconclusive",
+      "decided_by": "reviewer",
+      "rationale": "The repository holds only supporting signals. CODEOWNERS names @ledgerly/backend for all paths and @ledgerly/platform for /infra/ and /.github/, which covers the application and infrastructure paths, but it only names reviewers and does not make review mandatory. infra/main.tf uses only the hashicorp/aws provider and defines no github_branch_protection or github_repository_ruleset resource, and the GitHub API collector was not requested for this run, so the branch settings of main are not available from either source. Nothing meets the fail criteria either: .github/workflows/ci.yml runs with contents: read and only runs npm ci and npm test, with no push to the default branch.",
+      "evidence": [
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "CODEOWNERS",
+          "start_line": 1,
+          "end_line": 3,
+          "snippet": "*           @ledgerly/backend\n/infra/     @ledgerly/platform\n/.github/   @ledgerly/platform",
+          "snippet_sha256": "f26f7fa3187e7bab364791e736af6dbae355f9f6ec2d8594538fa7de60b2c1b7",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "infra/main.tf",
+          "start_line": 3,
+          "end_line": 8,
+          "snippet": "  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 5.80\"\n    }\n  }",
+          "snippet_sha256": "a7f92026211eb7da655c68582f92ff3cb95a52c69a4728fd35f4039e3e229b4a",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "**/*.tf",
+            "**/*.tf.json"
+          ],
+          "regex": "github_branch_protection|github_repository_ruleset|required_approving_review_count|required_pull_request_reviews",
+          "files_searched": 1
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": ".github/workflows/ci.yml",
+          "start_line": 9,
+          "end_line": 10,
+          "snippet": "permissions:\n  contents: read",
+          "snippet_sha256": "893e619df25e8e991d1fccf5091944563f0dc5b2b977e71116e5b9fc02acbdc8",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            ".github/workflows/*.yml",
+            ".github/workflows/*.yaml"
+          ],
+          "regex": "git push|contents:\\s*write",
+          "files_searched": 1
+        }
+      ],
+      "reviewer_verdict": "inconclusive",
+      "verifier_verdict": null,
+      "verifier_rationale": null,
+      "verifier_evidence": [],
+      "remediation": null,
+      "gaps_considered": [
+        "A GitHub API branch protection or ruleset response for main: not available, the packet says the github_api collector was not requested for this run.",
+        "An IaC resource managing repository settings (github_branch_protection, github_repository_ruleset, required_approving_review_count, required_pull_request_reviews) in any .tf file: none; infra/main.tf is the only Terraform file and declares only the AWS provider.",
+        "Repository-settings-as-code in other forms (.github/settings.yml, ruleset JSON under .github/rulesets, Pulumi or other IaC): none; .github contains only workflows/ci.yml.",
+        "CI that pushes directly to the default branch (git push, contents: write, a release or auto-commit workflow): none; ci.yml is the only workflow and has read-only permissions.",
+        "A second CODEOWNERS file in .github/ or docs/ that would take precedence over the root one: none.",
+        "Statements about required review in README.md or a pull request template: none found, and they would not be evidence of enforcement in any case."
+      ],
+      "notes": [],
+      "auditor_note": "An auditor typically takes a sample of merged changes from the audit period and asks for the pull request, the approval by someone other than the author, and the passing checks for each. A screenshot or export of the branch protection settings supports the sample."
+    },
+    {
+      "check_id": "CRY-001",
+      "title": "Data stores defined in infrastructure code are encrypted at rest",
+      "domain": "cryptography",
+      "mappings": {
+        "soc2": [
+          "CC6.1"
+        ],
+        "iso27001_2022": [
+          "A.8.24"
+        ]
+      },
+      "mappings_confirmed": false,
+      "verdict": "verified",
+      "decided_by": "reviewer+verifier",
+      "rationale": "infra/main.tf is the only infrastructure file in the repository and declares two data stores. aws_db_instance.main sets storage_encrypted = true with kms_key_id = aws_kms_key.data.arn (lines 38-39). aws_s3_bucket.receipts is covered by aws_s3_bucket_server_side_encryption_configuration.receipts, which is bound to that bucket's id and applies sse_algorithm \"aws:kms\" with kms_master_key_id = aws_kms_key.data.arn (lines 50-59). The key is an aws_kms_key resource with rotation enabled, referenced by ARN; no key material is written into the configuration, and the database master password is managed by the provider (manage_master_user_password = true) rather than set inline. No module blocks exist, so no data store settings are hidden outside the repository.",
+      "evidence": [
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "infra/main.tf",
+          "start_line": 24,
+          "end_line": 27,
+          "snippet": "resource \"aws_kms_key\" \"data\" {\n  description         = \"Ledgerly data at rest\"\n  enable_key_rotation = true\n}",
+          "snippet_sha256": "45a867c2f7ec85b6e0158cafe60e35c46b8f57c4bd8b1576036fb6c7aead3277",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "infra/main.tf",
+          "start_line": 29,
+          "end_line": 29,
+          "snippet": "resource \"aws_db_instance\" \"main\" {",
+          "snippet_sha256": "0e843f930d0f7e64af568fe6db79e44cc6b7db2375dc6c0239e31bd40569dd49",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "infra/main.tf",
+          "start_line": 37,
+          "end_line": 39,
+          "snippet": "  manage_master_user_password = true\n  storage_encrypted           = true\n  kms_key_id                  = aws_kms_key.data.arn",
+          "snippet_sha256": "e6658f7adb1dbdc8a3146bcb621b06eea4c24b2830d2df08dcd07c1b3809782b",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "infra/main.tf",
+          "start_line": 46,
+          "end_line": 48,
+          "snippet": "resource \"aws_s3_bucket\" \"receipts\" {\n  bucket = \"ledgerly-prod-receipts\"\n}",
+          "snippet_sha256": "01f9c2f65ddff93cd9ff040d2cdc8a61e7ec504b30f239c9ce3dddae5b5907c2",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "infra/main.tf",
+          "start_line": 50,
+          "end_line": 59,
+          "snippet": "resource \"aws_s3_bucket_server_side_encryption_configuration\" \"receipts\" {\n  bucket = aws_s3_bucket.receipts.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      sse_algorithm     = \"aws:kms\"\n      kms_master_key_id = aws_kms_key.data.arn\n    }\n  }\n}",
+          "snippet_sha256": "6ca62b989c6afada3f2fd9b9af397c9ab9fe282980d02f0b942f78493f6c28a6",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "**/*.tf"
+          ],
+          "regex": "^\\s*module\\s+\"",
+          "files_searched": 1
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "**/*.tf"
+          ],
+          "regex": "storage_encrypted\\s*=\\s*false|sse_algorithm\\s*=\\s*\"none\"",
+          "files_searched": 1
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "**/*.tf"
+          ],
+          "regex": "resource\\s+\"(aws_rds_cluster|aws_ebs_volume|aws_dynamodb_table|aws_efs_file_system|aws_elasticache|aws_sqs_queue|aws_sns_topic|aws_redshift_cluster|aws_instance|aws_launch_template|aws_opensearch_domain|aws_kinesis|aws_docdb|aws_neptune|aws_msk|aws_cloudwatch_log_group)",
+          "files_searched": 1
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "**/*.tf.json",
+            "**/*.tfvars",
+            "**/*.hcl",
+            "**/*.bicep",
+            "**/docker-compose*.{yml,yaml}",
+            "**/Pulumi.{yml,yaml}",
+            "**/cdk.json",
+            "**/serverless.{yml,yaml}",
+            "**/template.{yml,yaml,json}",
+            "**/*.template.{yml,yaml,json}"
+          ],
+          "regex": null,
+          "files_searched": 15
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "**/*.{yml,yaml,json}"
+          ],
+          "regex": "AWSTemplateFormatVersion|AWS::(S3|RDS|DynamoDB|SQS|EFS)::|kind:\\s*(PersistentVolume|StatefulSet)",
+          "files_searched": 3
+        }
+      ],
+      "reviewer_verdict": "verified",
+      "verifier_verdict": "upheld",
+      "verifier_rationale": "I listed every file in the repository (15, tracked and untracked) and read infra/main.tf in full; it is the only infrastructure file, and neither the CI workflow nor the application code declares a data store. The file declares exactly five resources: a KMS key, one RDS instance, one S3 bucket and that bucket's encryption and public-access-block resources, with no module or data blocks and no second database, disk, queue or bucket. The RDS instance sets storage_encrypted = true with a KMS key ARN, and the only bucket is bound by id to an aws:kms server-side encryption configuration; nothing later in the file overrides either setting, and no key material or password is written inline. I found no counterexample to the verified verdict.",
+      "verifier_evidence": [
+        {
+          "kind": "absence",
+          "globs": [
+            "**/*.tf"
+          ],
+          "regex": "^\\s*resource\\s+\"(?!aws_kms_key\"|aws_db_instance\"|aws_s3_bucket\"|aws_s3_bucket_server_side_encryption_configuration\"|aws_s3_bucket_public_access_block\")",
+          "files_searched": 1
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "**/*.tf"
+          ],
+          "regex": "^\\s*(module|data)\\s+\"",
+          "files_searched": 1
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "infra/main.tf",
+          "start_line": 38,
+          "end_line": 39,
+          "snippet": "  storage_encrypted           = true\n  kms_key_id                  = aws_kms_key.data.arn",
+          "snippet_sha256": "0f688a2fbf78d49927ae384ceb68e9e8f820488fbc054e65a206a218bdeff8eb",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "infra/main.tf",
+          "start_line": 51,
+          "end_line": 51,
+          "snippet": "  bucket = aws_s3_bucket.receipts.id",
+          "snippet_sha256": "d926d86daa3a9694fc58787d3290f7ad2464e0c2c4a0cc095cbb4d86e3850d6f",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "**/*.tf"
+          ],
+          "regex": "^\\s*(password|secret_key|access_key)\\s*=",
+          "files_searched": 1
+        }
+      ],
+      "remediation": null,
+      "gaps_considered": [
+        "Every resource block in infra/main.tf was enumerated (aws_kms_key.data, aws_db_instance.main, aws_s3_bucket.receipts, its SSE configuration and its public access block); only the DB instance and the bucket are data stores.",
+        "Looked for other data store resource types in Terraform (RDS clusters, EBS volumes, EC2 instances/launch templates with disks, DynamoDB, EFS, ElastiCache, SQS, SNS, Redshift, OpenSearch, Kinesis, DocumentDB, Neptune, MSK, CloudWatch log groups): none declared.",
+        "Looked for module blocks whose source is outside the repository: none; the only `source =` line is the hashicorp/aws provider requirement.",
+        "Looked for other infrastructure code (Terraform JSON, tfvars, Terragrunt/HCL, Bicep, CloudFormation, CDK, Pulumi, Serverless, docker-compose, Kubernetes volumes): none; the only YAML is .github/workflows/ci.yml, which declares no data store or service container.",
+        "Looked for anything that switches encryption off or overrides the bucket's encryption (storage_encrypted = false, a second SSE configuration, a count/for_each that could skip the SSE resource): none.",
+        "Looked for keys or secrets written into configuration: none; the KMS key is referenced by ARN and the DB password is provider-managed.",
+        "Not assessed because outside the criteria and the repository: whether the deployed resources match this configuration, RDS automated backups/snapshots (they inherit the instance's encryption), and Terraform state storage (no backend block is declared, so no state bucket is defined in this repository).",
+        "The only variable feeding a data store is var.db_subnet_group (network placement); no variable can change an encryption setting."
+      ],
+      "notes": [],
+      "auditor_note": "An auditor typically asks for the encryption settings of each production data store, as configuration or as a console export, and for how keys are managed."
+    },
+    {
+      "check_id": "SDL-001",
+      "title": "Automated tests run in CI on every proposed change",
+      "domain": "secure-development",
+      "mappings": {
+        "soc2": [
+          "CC8.1"
+        ],
+        "iso27001_2022": [
+          "A.8.29",
+          "A.8.25"
+        ]
+      },
+      "mappings_confirmed": false,
+      "verdict": "verified",
+      "decided_by": "reviewer+verifier",
+      "rationale": "The only CI configuration, .github/workflows/ci.yml, is triggered by pull_request to main (the repository's only branch) and its single job `test` runs `npm ci` then `npm test` with no job- or step-level condition, path filter, continue-on-error or '|| true'. package.json defines `test` as `node --test`, the Node.js built-in runner, which discovers files under test/ and exits non-zero on a failing test, so it is not a placeholder. test/auth.test.js contains three node:test cases with real assertions against createApp() from src/app.js. The workflow delegates to no external script or reusable workflow; the only actions used are checkout and setup-node.",
+      "evidence": [
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": ".github/workflows/ci.yml",
+          "start_line": 3,
+          "end_line": 7,
+          "snippet": "on:\n  pull_request:\n    branches: [main]\n  push:\n    branches: [main]",
+          "snippet_sha256": "ea6da06f7bc6fdaac8adb22e1b9b7b754b299d5bc1f10a2580bcb727aabdcda4",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": ".github/workflows/ci.yml",
+          "start_line": 12,
+          "end_line": 22,
+          "snippet": "jobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: npm\n      - run: npm ci\n      - run: npm test",
+          "snippet_sha256": "7d21ac5730d31435dfb68439409bbfc013d9fb7c6ce15750b15cff8751dcb6d8",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "package.json",
+          "start_line": 7,
+          "end_line": 10,
+          "snippet": "  \"scripts\": {\n    \"start\": \"node src/server.js\",\n    \"test\": \"node --test\"\n  },",
+          "snippet_sha256": "a47e68959876c59ba34ca856f2a67ebed5b01808d1543eabd0c9bfd7438a95e4",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "test/auth.test.js",
+          "start_line": 13,
+          "end_line": 16,
+          "snippet": "test('users require a bearer token', async () => {\n  const res = await request(createApp()).get('/api/users/me');\n  assert.strictEqual(res.status, 401);\n});",
+          "snippet_sha256": "c4977e1dce5bc8bcfac823294e7131cc75bd89fb8fac8f93f278ac63c2b41fa5",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            ".github/workflows/*.{yml,yaml}",
+            "package.json"
+          ],
+          "regex": "continue-on-error|\\|\\| true|\\|\\| exit 0",
+          "files_searched": 2
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            ".github/workflows/*.{yml,yaml}"
+          ],
+          "regex": "^\\s*if:|paths(-ignore)?:|workflow_call|uses:\\s*\\./",
+          "files_searched": 1
+        }
+      ],
+      "reviewer_verdict": "verified",
+      "verifier_verdict": "upheld",
+      "verifier_rationale": "I read every tracked file independently: .github/workflows/ci.yml is the only CI configuration (no other workflow, reusable workflow, composite action or CI system config exists), it triggers on pull_request to main (the only branch), and its single job runs `npm ci` then `npm test` with no `if:`, path filter, continue-on-error, shell override or `|| true`. package.json maps `test` to `node --test` with no pre/post test hooks that could mask the exit code, and test/auth.test.js sits in the default discovery directory, holds three node:test cases with real assertions against createApp() from src/app.js, and uses no skip/todo/only markers. The one caveat I found is that package-lock.json lists only the four direct dependencies with no transitive entries or integrity hashes, so `npm ci` may not install cleanly; that would fail the job loudly before the test step rather than let it pass silently, so it does not meet any fail criterion, and I did not run the code to confirm it.",
+      "verifier_evidence": [
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": ".github/workflows/ci.yml",
+          "start_line": 21,
+          "end_line": 22,
+          "snippet": "      - run: npm ci\n      - run: npm test",
+          "snippet_sha256": "298c9fdbfb5b9a562321a466d1493174aad6f7f3b15cfdd3e858121bbc299c55",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "test/auth.test.js",
+          "start_line": 18,
+          "end_line": 21,
+          "snippet": "test('invoices reject a malformed token', async () => {\n  const res = await request(createApp()).get('/api/invoices').set('authorization', 'Bearer not-a-token');\n  assert.strictEqual(res.status, 401);\n});",
+          "snippet_sha256": "2b0a4e0d67adf1493da254b508737fb6ec058977ca7f3b6b90fd80a8bbcb921a",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "src/app.js",
+          "start_line": 28,
+          "end_line": 28,
+          "snippet": "module.exports = { createApp };",
+          "snippet_sha256": "f816ea9066185298b7aa78ac5b5cd0a6d335aef3e2524224bb91f58dad612bbe",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "test/**/*.js"
+          ],
+          "regex": "\\.skip\\(|\\.todo\\(|\\.only\\(|skip:\\s*true|todo:\\s*true",
+          "files_searched": 1
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "package.json"
+          ],
+          "regex": "\"(pretest|posttest)\"\\s*:",
+          "files_searched": 1
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            ".github/workflows/*.{yml,yaml}"
+          ],
+          "regex": "shell:|working-directory:|branches-ignore|pull_request_target|set \\+e",
+          "files_searched": 1
+        }
+      ],
+      "remediation": null,
+      "gaps_considered": [
+        "Silent-failure escapes on the test step or job (continue-on-error, '|| true', '|| exit 0'): none in the workflow or package.json.",
+        "Conditions that would skip the test job for some pull requests (job/step `if:`, `paths`/`paths-ignore` filters): none; the job runs for every pull request targeting main.",
+        "Delegation to a reusable workflow or a script outside the repository: none; steps are actions/checkout, actions/setup-node, `npm ci`, `npm test`.",
+        "Other CI systems (.gitlab-ci.yml, .circleci/config.yml, Jenkinsfile, azure-pipelines.yml, bitbucket-pipelines.yml) or further workflow files: none exist; ci.yml is the only CI configuration.",
+        "Placeholder test command (echo, exit 0, 'no test specified'): ruled out; the script is `node --test` and no pretest/posttest script or runner config overrides it.",
+        "Whether `node --test` finds the test file: test/auth.test.js sits in the test/ directory and matches the *.test.js name pattern that the Node 22 runner discovers by default; the tests were not executed, per the reviewer rules.",
+        "Default branch name: `main` is the only branch in the local checkout; the hosting platform's default-branch setting is not readable from the repository.",
+        "Test breadth is thin (one file, three cases; no test covers /api/admin/reports), but the criteria require only that real tests exist and are run.",
+        "Whether the result blocks merging is out of scope here (CHG-001)."
+      ],
+      "notes": [],
+      "auditor_note": "An auditor typically asks for the CI configuration and for the test results attached to a sample of merged changes."
+    },
+    {
+      "check_id": "VUL-001",
+      "title": "Dependency updates are automated and versions are locked",
+      "domain": "vulnerability-management",
+      "mappings": {
+        "soc2": [
+          "CC7.1"
+        ],
+        "iso27001_2022": [
+          "A.8.8"
+        ]
+      },
+      "mappings_confirmed": false,
+      "verdict": "failed",
+      "decided_by": "reviewer+verifier",
+      "rationale": "The repository uses two package ecosystems: npm (package.json, locked by package-lock.json) and Terraform (infra/main.tf pins the hashicorp/aws provider with the range \"~> 5.80\"). No Dependabot or Renovate configuration exists anywhere in the tree, and the only CI workflow, .github/workflows/ci.yml, runs on pull_request and push only, with the steps `npm ci` and `npm test`: it has no schedule trigger and no dependency audit step. So neither ecosystem is covered by an automated update or advisory mechanism configured in the tree. In addition, the Terraform manifest has no committed .terraform.lock.hcl. The README, CODEOWNERS and workflow do not refer to a mechanism configured elsewhere, so the fail criteria apply rather than the inconclusive condition.",
+      "evidence": [
+        {
+          "kind": "absence",
+          "globs": [
+            ".github/dependabot.yml",
+            ".github/dependabot.yaml",
+            "renovate.json",
+            "renovate.json5",
+            ".renovaterc",
+            ".renovaterc.json",
+            ".github/renovate.json",
+            ".github/renovate.json5",
+            ".gitlab/renovate.json"
+          ],
+          "regex": null,
+          "files_searched": 15
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            ".github/workflows/*.yml",
+            ".github/workflows/*.yaml",
+            ".gitlab-ci.yml"
+          ],
+          "regex": "npm audit|pnpm audit|yarn audit|osv-scanner|trivy|snyk|grype|schedule:|cron",
+          "files_searched": 1
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            ".terraform.lock.hcl",
+            "**/.terraform.lock.hcl"
+          ],
+          "regex": null,
+          "files_searched": 15
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "README.md",
+            "CODEOWNERS",
+            "package.json",
+            ".github/**/*",
+            "infra/**/*"
+          ],
+          "regex": "renovate|dependabot",
+          "files_searched": 5
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": ".github/workflows/ci.yml",
+          "start_line": 3,
+          "end_line": 7,
+          "snippet": "on:\n  pull_request:\n    branches: [main]\n  push:\n    branches: [main]",
+          "snippet_sha256": "ea6da06f7bc6fdaac8adb22e1b9b7b754b299d5bc1f10a2580bcb727aabdcda4",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": ".github/workflows/ci.yml",
+          "start_line": 21,
+          "end_line": 22,
+          "snippet": "      - run: npm ci\n      - run: npm test",
+          "snippet_sha256": "298c9fdbfb5b9a562321a466d1493174aad6f7f3b15cfdd3e858121bbc299c55",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "infra/main.tf",
+          "start_line": 3,
+          "end_line": 8,
+          "snippet": "  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 5.80\"\n    }\n  }",
+          "snippet_sha256": "a7f92026211eb7da655c68582f92ff3cb95a52c69a4728fd35f4039e3e229b4a",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        }
+      ],
+      "reviewer_verdict": "failed",
+      "verifier_verdict": "upheld",
+      "verifier_rationale": "I listed all 15 tracked files and searched the whole tree (not only the reviewer's globs) for any update or advisory mechanism under another name: Dependabot, Renovate, audit scanners, or a scheduled workflow. None exists; the single workflow, ci.yml, triggers only on pull_request and push and runs only npm ci and npm test. npm has a lockfile, but infra/main.tf declares a ranged hashicorp/aws provider with no committed .terraform.lock.hcl, and there is no .gitignore or other file hiding one. README.md, CODEOWNERS and package.json make no reference to a mechanism configured outside the tree, so the inconclusive condition does not apply and the fail criteria are met on both grounds.",
+      "verifier_evidence": [
+        {
+          "kind": "absence",
+          "globs": [
+            "**/*",
+            ".github/**/*"
+          ],
+          "regex": "renovate|dependabot|npm audit|osv-scanner|snyk|trivy|grype|schedule:|cron",
+          "files_searched": 15
+        },
+        {
+          "kind": "absence",
+          "globs": [
+            "**/.terraform.lock.hcl",
+            ".terraform.lock.hcl",
+            "**/renovate.json*",
+            ".github/dependabot.y*ml",
+            ".github/workflows/*audit*",
+            ".github/workflows/*schedul*"
+          ],
+          "regex": null,
+          "files_searched": 15
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": ".github/workflows/ci.yml",
+          "start_line": 21,
+          "end_line": 22,
+          "snippet": "      - run: npm ci\n      - run: npm test",
+          "snippet_sha256": "298c9fdbfb5b9a562321a466d1493174aad6f7f3b15cfdd3e858121bbc299c55",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        },
+        {
+          "kind": "snippet",
+          "source": "repo",
+          "path": "infra/main.tf",
+          "start_line": 6,
+          "end_line": 6,
+          "snippet": "      version = \"~> 5.80\"",
+          "snippet_sha256": "49387943e2f7433a51de876c538b23a28ba02b034fa6d1c362c610c33175b5d0",
+          "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+        }
+      ],
+      "remediation": "Add .github/dependabot.yml with update entries for the `npm` ecosystem at `/` and the `terraform` ecosystem at `/infra` (optionally `github-actions` at `/`), and commit infra/.terraform.lock.hcl produced by `terraform init`.",
+      "gaps_considered": [
+        "Dependabot configuration (.github/dependabot.yml or .yaml): not found; .github contains only workflows/ci.yml.",
+        "Renovate configuration under any of its usual names (renovate.json, renovate.json5, .renovaterc, .renovaterc.json, .github/ and .gitlab/ variants) or a \"renovate\" key in package.json: not found.",
+        "A scheduled CI job running a dependency audit (npm audit, osv-scanner, trivy, snyk, grype): ci.yml is the only workflow, it has no schedule trigger and no audit step.",
+        "Other CI systems (.gitlab-ci.yml, other workflow files): none in the tree.",
+        "A committed .terraform.lock.hcl for infra/main.tf: not found anywhere in the tree.",
+        "A reference to a mechanism configured outside the tree (organization-wide Renovate preset, Dependabot security updates in repository settings): no mention of Renovate, Dependabot, audits or vulnerability scanning in README.md, CODEOWNERS, package.json, the workflow or infra/. README.md says only that infrastructure is applied by the platform team.",
+        "npm lockfile: package-lock.json is committed and matches package.json (lockfileVersion 3), so the npm lockfile part of the criteria is met.",
+        "Other ecosystems (Dockerfile, Python, Go): no such manifests in the tree. GitHub Actions versions in ci.yml (actions/checkout@v4, actions/setup-node@v4) are likewise not covered by any update mechanism."
+      ],
+      "notes": [],
+      "auditor_note": "An auditor typically asks how vulnerabilities in third-party components are identified and within what time they are fixed, then samples dependency alerts and the changes that closed them."
+    }
+  ],
+  "controls": {
+    "soc2": [
+      {
+        "id": "CC1.1",
+        "category": "security",
+        "topic": "Integrity and ethical values",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Code of conduct, signed acknowledgements from staff, and records of how breaches were handled."
+      },
+      {
+        "id": "CC1.2",
+        "category": "security",
+        "topic": "Board oversight",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Board or oversight body charter, and minutes showing that security and internal control were reviewed."
+      },
+      {
+        "id": "CC1.3",
+        "category": "security",
+        "topic": "Structure and reporting lines",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Organization chart and documented security roles and responsibilities."
+      },
+      {
+        "id": "CC1.4",
+        "category": "security",
+        "topic": "Competent people",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Job descriptions, hiring and background check records, and training records for a sample of staff."
+      },
+      {
+        "id": "CC1.5",
+        "category": "security",
+        "topic": "Accountability for control duties",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Performance review records and policy acknowledgements showing that people are held to their control responsibilities."
+      },
+      {
+        "id": "CC2.1",
+        "category": "security",
+        "topic": "Quality of information used for control",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Descriptions of the data sources that controls rely on, and how their completeness and accuracy are checked."
+      },
+      {
+        "id": "CC2.2",
+        "category": "security",
+        "topic": "Internal communication",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Published policies, security awareness communication, and the channel staff use to report concerns."
+      },
+      {
+        "id": "CC2.3",
+        "category": "security",
+        "topic": "Communication with outside parties",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Customer-facing commitments (terms, security page, status page) and the process for notifying customers of incidents and changes."
+      },
+      {
+        "id": "CC3.1",
+        "category": "security",
+        "topic": "Objectives for risk assessment",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Documented security objectives and service commitments against which risk is assessed."
+      },
+      {
+        "id": "CC3.2",
+        "category": "security",
+        "topic": "Risk identification and analysis",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Risk assessment method and the current risk register with owners and ratings."
+      },
+      {
+        "id": "CC3.3",
+        "category": "security",
+        "topic": "Fraud risk",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Risk assessment entries that consider fraud, including misuse of privileged access."
+      },
+      {
+        "id": "CC3.4",
+        "category": "security",
+        "topic": "Changes that affect internal control",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Records showing that the risk assessment was revisited after significant business, technology or vendor changes."
+      },
+      {
+        "id": "CC4.1",
+        "category": "security",
+        "topic": "Ongoing and separate evaluations",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Internal audit reports, control testing results, penetration test reports and continuous monitoring output."
+      },
+      {
+        "id": "CC4.2",
+        "category": "security",
+        "topic": "Reporting control deficiencies",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Tracked deficiencies with owners and remediation dates, and evidence that management reviewed them."
+      },
+      {
+        "id": "CC5.1",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC5.2",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC5.3",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC6.1",
+        "category": "security",
+        "topic": "Logical access to systems and data",
+        "status": "failed",
+        "checks": [
+          "ACC-001",
+          "CRY-001"
+        ],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC6.2",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC6.3",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC6.4",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC6.5",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC6.6",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC6.7",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC6.8",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC7.1",
+        "category": "security",
+        "topic": "Detecting vulnerabilities and configuration changes",
+        "status": "failed",
+        "checks": [
+          "VUL-001"
+        ],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC7.2",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC7.3",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC7.4",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC7.5",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC8.1",
+        "category": "security",
+        "topic": "Authorizing, testing and approving changes",
+        "status": "inconclusive",
+        "checks": [
+          "CHG-001",
+          "SDL-001"
+        ],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC9.1",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "CC9.2",
+        "category": "security",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      }
+    ],
+    "iso27001_2022": [
+      {
+        "id": "A.5.1",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.2",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.3",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.4",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.5",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.6",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.7",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.8",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.9",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.10",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.11",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.12",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.13",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.14",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.15",
+        "category": "organizational",
+        "topic": "Access control rules",
+        "status": "failed",
+        "checks": [
+          "ACC-001"
+        ],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.16",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.17",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.18",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.19",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.20",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.21",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.22",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.23",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.24",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.25",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.26",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.27",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.28",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.29",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.30",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.31",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.32",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.33",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.34",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.35",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.36",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.5.37",
+        "category": "organizational",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.6.1",
+        "category": "people",
+        "topic": "Screening",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Background verification records for a sample of new hires, and the screening policy."
+      },
+      {
+        "id": "A.6.2",
+        "category": "people",
+        "topic": "Terms of employment",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Employment contracts or contractor agreements that state information security responsibilities."
+      },
+      {
+        "id": "A.6.3",
+        "category": "people",
+        "topic": "Security awareness and training",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Training content, completion records per person, and the schedule for refreshers."
+      },
+      {
+        "id": "A.6.4",
+        "category": "people",
+        "topic": "Disciplinary process",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "The documented process for handling security policy violations."
+      },
+      {
+        "id": "A.6.5",
+        "category": "people",
+        "topic": "Responsibilities after employment ends or changes",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Offboarding checklists and contract clauses that continue after termination."
+      },
+      {
+        "id": "A.6.6",
+        "category": "people",
+        "topic": "Confidentiality agreements",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Signed non-disclosure agreements for a sample of staff and contractors."
+      },
+      {
+        "id": "A.6.7",
+        "category": "people",
+        "topic": "Remote working",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Remote working policy and device management records showing the required safeguards."
+      },
+      {
+        "id": "A.6.8",
+        "category": "people",
+        "topic": "Reporting security events",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "The reporting channel, and a sample of events that staff reported through it."
+      },
+      {
+        "id": "A.7.1",
+        "category": "physical",
+        "topic": "Physical security perimeters",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Site plans, or the data centre or cloud provider's assurance report where facilities are outsourced."
+      },
+      {
+        "id": "A.7.2",
+        "category": "physical",
+        "topic": "Physical entry",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Entry control records and visitor logs, or the provider's assurance report."
+      },
+      {
+        "id": "A.7.3",
+        "category": "physical",
+        "topic": "Securing offices, rooms and facilities",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Description of office security measures and inspection records."
+      },
+      {
+        "id": "A.7.4",
+        "category": "physical",
+        "topic": "Physical security monitoring",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Alarm or camera coverage records, or the provider's assurance report."
+      },
+      {
+        "id": "A.7.5",
+        "category": "physical",
+        "topic": "Physical and environmental threats",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Site risk assessment covering fire, flood and similar events, and the protections in place."
+      },
+      {
+        "id": "A.7.6",
+        "category": "physical",
+        "topic": "Working in secure areas",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Rules for secure areas and records that they are applied."
+      },
+      {
+        "id": "A.7.7",
+        "category": "physical",
+        "topic": "Clear desk and clear screen",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "The policy, screen lock settings from device management, and spot check records."
+      },
+      {
+        "id": "A.7.8",
+        "category": "physical",
+        "topic": "Equipment siting and protection",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Description of where equipment is placed and how it is protected."
+      },
+      {
+        "id": "A.7.9",
+        "category": "physical",
+        "topic": "Assets off premises",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Policy for devices used off site, and device encryption status from device management."
+      },
+      {
+        "id": "A.7.10",
+        "category": "physical",
+        "topic": "Storage media",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Media handling procedure, and records of media transport and disposal."
+      },
+      {
+        "id": "A.7.11",
+        "category": "physical",
+        "topic": "Supporting utilities",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Power and connectivity resilience records, or the provider's assurance report."
+      },
+      {
+        "id": "A.7.12",
+        "category": "physical",
+        "topic": "Cabling security",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Description of cabling protection, or the provider's assurance report."
+      },
+      {
+        "id": "A.7.13",
+        "category": "physical",
+        "topic": "Equipment maintenance",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Maintenance records for equipment the organization operates."
+      },
+      {
+        "id": "A.7.14",
+        "category": "physical",
+        "topic": "Secure disposal or re-use of equipment",
+        "status": "outside_repo",
+        "checks": [],
+        "evidence_requested": "Disposal and wipe records or certificates for retired devices."
+      },
+      {
+        "id": "A.8.1",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.2",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.3",
+        "category": "technological",
+        "topic": "Restricting access to information",
+        "status": "failed",
+        "checks": [
+          "ACC-001"
+        ],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.4",
+        "category": "technological",
+        "topic": "Access to source code",
+        "status": "inconclusive",
+        "checks": [
+          "CHG-001"
+        ],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.5",
+        "category": "technological",
+        "topic": "Secure authentication",
+        "status": "failed",
+        "checks": [
+          "ACC-001"
+        ],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.6",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.7",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.8",
+        "category": "technological",
+        "topic": "Managing technical vulnerabilities",
+        "status": "failed",
+        "checks": [
+          "VUL-001"
+        ],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.9",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.10",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.11",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.12",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.13",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.14",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.15",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.16",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.17",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.18",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.19",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.20",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.21",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.22",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.23",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.24",
+        "category": "technological",
+        "topic": "Use of cryptography",
+        "status": "verified",
+        "checks": [
+          "CRY-001"
+        ],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.25",
+        "category": "technological",
+        "topic": "Secure development life cycle",
+        "status": "verified",
+        "checks": [
+          "SDL-001"
+        ],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.26",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.27",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.28",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.29",
+        "category": "technological",
+        "topic": "Security testing in development and acceptance",
+        "status": "verified",
+        "checks": [
+          "SDL-001"
+        ],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.30",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.31",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.32",
+        "category": "technological",
+        "topic": "Change management",
+        "status": "inconclusive",
+        "checks": [
+          "CHG-001"
+        ],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.33",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      },
+      {
+        "id": "A.8.34",
+        "category": "technological",
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
+        "evidence_requested": null
+      }
+    ]
+  }
+}

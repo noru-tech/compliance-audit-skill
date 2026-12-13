@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "compliance-audit",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "ACC-001",
+              "name": "ACC-001",
+              "shortDescription": {
+                "text": "Every non-public route requires authentication"
+              },
+              "help": {
+                "text": "In src/app.js, import requireRole and mount the router as app.use('/api/admin/reports', requireAuth, requireRole('admin'), adminReports); so both report routes reject unauthenticated (401) and non-admin (403) requests."
+              },
+              "properties": {
+                "tags": [
+                  "CC6.1",
+                  "A.8.5",
+                  "A.5.15",
+                  "A.8.3"
+                ]
+              }
+            },
+            {
+              "id": "VUL-001",
+              "name": "VUL-001",
+              "shortDescription": {
+                "text": "Dependency updates are automated and versions are locked"
+              },
+              "help": {
+                "text": "Add .github/dependabot.yml with update entries for the `npm` ecosystem at `/` and the `terraform` ecosystem at `/infra` (optionally `github-actions` at `/`), and commit infra/.terraform.lock.hcl produced by `terraform init`."
+              },
+              "properties": {
+                "tags": [
+                  "CC7.1",
+                  "A.8.8"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "ACC-001",
+          "level": "warning",
+          "message": {
+            "text": "Every non-public route requires authentication: src/server.js starts the app from createApp() in src/app.js, which mounts four routers. /api/users and /api/invoices are mounted behind requireAuth (src/middleware/auth.js), which returns 401 when the Bearer token is missing or fails jwt.verify, and /health is public by design. /api/admin/reports is mounted with no middleware, and src/routes/admin-reports.js applies none itself, so GET /api/admin/reports/revenue (revenue per organization) and GET /api/admin/reports/customers (id, email, name and org of every user) are reachable without a credential. requireRole is defined in the middleware but never used on any route. Nothing in the tree configures a gateway or proxy that would enforce authentication in front of the service."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/app.js"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 18
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/routes/admin-reports.js"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 23
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/routes/admin-reports.js"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 14
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/server.js"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VUL-001",
+          "level": "warning",
+          "message": {
+            "text": "Dependency updates are automated and versions are locked: The repository uses two package ecosystems: npm (package.json, locked by package-lock.json) and Terraform (infra/main.tf pins the hashicorp/aws provider with the range \"~> 5.80\"). No Dependabot or Renovate configuration exists anywhere in the tree, and the only CI workflow, .github/workflows/ci.yml, runs on pull_request and push only, with the steps `npm ci` and `npm test`: it has no schedule trigger and no dependency audit step. So neither ecosystem is covered by an automated update or advisory mechanism configured in the tree. In addition, the Terraform manifest has no committed .terraform.lock.hcl. The README, CODEOWNERS and workflow do not refer to a mechanism configured elsewhere, so the fail criteria apply rather than the inconclusive condition."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml"
+                },
+                "region": {
+                  "startLine": 3,
+                  "endLine": 7
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 22
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 3,
+                  "endLine": 8
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
