@@ -32,11 +32,21 @@ From [docs/framework-sources.md](./docs/framework-sources.md):
 
 From [docs/oscal.md](./docs/oscal.md):
 
-- **Not a FedRAMP 20x deliverable.** FedRAMP 20x asks providers for its own JSON documents (the
-  Security Decision Record), which the skill does not write.
+- **Not a FedRAMP 20x deliverable.** FedRAMP 20x asks providers for its own JSON documents, such
+  as the Security Decision Record.
 - **Inconclusive controls have no finding** in the OSCAL file, because OSCAL has no state for
   them, and control identifiers are not linked to an OSCAL catalog.
 - **Import into a GRC product is untested.** The file is validated against the NIST schema only.
+
+## Security Decision Record draft
+
+From [docs/security-decision-record.md](./docs/security-decision-record.md):
+
+- **A draft, not a record to submit.** It holds what the code review found for the Key Security
+  Indicators. The provider's validation, the independent assessment, the implementation status,
+  the FedRAMP process rules and the human-readable form are not written.
+- **Acceptance by FedRAMP or a trust center product is untested.** The file is validated against
+  the FedRAMP JSON schema only, which FedRAMP's schema repository calls a draft.
 
 ## Benchmark
 

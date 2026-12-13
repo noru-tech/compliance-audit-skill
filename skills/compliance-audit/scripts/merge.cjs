@@ -4,9 +4,10 @@
 // and verifier files, roll the verdicts up to framework controls, and write
 // findings.json, evidence-manifest.json and the reports.
 //
-//   node merge.cjs --run <run-dir> [--allow-incomplete] [--oscal]
+//   node merge.cjs --run <run-dir> [--allow-incomplete] [--oscal] [--sdr [--sdr-overview-uri <uri>]]
 //
 // --oscal also writes the results as an OSCAL assessment-results document.
+// --sdr also writes a draft FedRAMP 20x Security Decision Record (the run must include fedramp_20x).
 //
 // Rules (the script applies them; no agent can override them):
 //   - A verdict stands only when its citations match the working tree.
@@ -20,7 +21,7 @@ const path = require('node:path');
 const util = require('./lib/util.cjs');
 const { validate } = require('./lib/schema.cjs');
 const { loadRun, evaluateReviews, evaluateVerification, frameworkControls } = require('./lib/run.cjs');
-const { writeReports } = require('./report.cjs');
+const { writeReports, reportOptions, REPORT_OPTIONS } = require('./report.cjs');
 
 /** @typedef {import('./lib/types').Check} Check */
 /** @typedef {import('./lib/types').CollectorsUsed} CollectorsUsed */
@@ -188,12 +189,16 @@ function buildManifest(plan, findings) {
 }
 
 function main() {
-  const args = util.parseArgs(process.argv.slice(2), { run: 'string', 'allow-incomplete': 'boolean', oscal: 'boolean' });
+  const args = util.parseArgs(process.argv.slice(2), { run: 'string', 'allow-incomplete': 'boolean', ...REPORT_OPTIONS });
+  const options = reportOptions(args);
   if (!args.run) util.fail('--run <run-dir> is required');
   // util.fail exits, but TypeScript does not narrow after a call made through `util.`.
   const runDir = path.resolve(/** @type {string} */ (args.run));
   const run = loadRun(runDir);
   const { plan } = run;
+  if (options.sdr && !plan.frameworks.includes('fedramp_20x')) {
+    util.fail('--sdr needs a run that includes FedRAMP 20x (plan.cjs --frameworks fedramp_20x)');
+  }
   const reviews = evaluateReviews(run);
 
   /** @type {Finding[]} */
@@ -273,7 +278,7 @@ function main() {
 
   util.writeJson(path.join(runDir, 'findings.json'), report);
   util.writeJson(path.join(runDir, 'evidence-manifest.json'), buildManifest(plan, findings));
-  const written = writeReports(report, runDir, { oscal: args.oscal === true });
+  const written = writeReports(report, runDir, options);
 
   const tally = (/** @type {Verdict} */ v) => findings.filter((f) => f.verdict === v).length;
   process.stdout.write(

@@ -34,6 +34,8 @@ FedRAMP is reported only when asked for: `plan.cjs --frameworks soc2,iso27001_20
 
 The optional OSCAL file is not a FedRAMP 20x deliverable; what the rules ask for instead is in [oscal.md](./oscal.md).
 
+The optional Security Decision Record draft follows the schema in `github.com/FedRAMP/schemas`, commit `5ab5b8a9ba00` (schema version 1.1.2); see [security-decision-record.md](./security-decision-record.md).
+
 ## Sources
 
 1. `intuitem/ciso-assistant-community`, `backend/library/libraries/soc2-2017.yaml` (version 1) and `iso27001-2022.yaml` (version 21). The SOC 2 file carries the criteria and points of focus. The ISO file carries the outline: identifiers and titles, with the packager's own descriptions.

@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 'use strict';
-// report: render findings.json as REPORT.md, coverage.csv and results.sarif, and with --oscal also
-// as an OSCAL assessment-results document.
+// report: render findings.json as REPORT.md, coverage.csv and results.sarif, with --oscal also
+// as an OSCAL assessment-results document, and with --sdr also as a draft FedRAMP 20x Security
+// Decision Record.
 // Pure rendering: it makes no decision about any verdict.
 //
-//   node report.cjs --run <run-dir> [--oscal]
+//   node report.cjs --run <run-dir> [--oscal] [--sdr [--sdr-overview-uri <uri>]]
 
 const fs = require('node:fs');
 const path = require('node:path');
 const util = require('./lib/util.cjs');
 const { renderOscal, OSCAL_FILE } = require('./lib/oscal.cjs');
+const { renderSdr, SDR_FILE } = require('./lib/sdr.cjs');
 
 /** @typedef {import('./lib/types').ControlRow} ControlRow */
 /** @typedef {import('./lib/types').Evidence} Evidence */
@@ -340,10 +342,12 @@ function renderSarif(report) {
 /**
  * @param {Report} report
  * @param {string} runDir
- * @param {{ oscal?: boolean }} [options]
+ * @param {{ oscal?: boolean, sdr?: boolean, sdrOverviewUri?: string }} [options]
  * @returns {string[]} the names of the files written
  */
 function writeReports(report, runDir, options = {}) {
+  // Rendered first: it throws when the run has no FedRAMP 20x results, before any file is written.
+  const sdr = options.sdr ? renderSdr(report, { overviewUri: options.sdrOverviewUri }) : null;
   fs.writeFileSync(path.join(runDir, 'REPORT.md'), renderMarkdown(report));
   fs.writeFileSync(path.join(runDir, 'coverage.csv'), renderCsv(report));
   util.writeJson(path.join(runDir, 'results.sarif'), renderSarif(report));
@@ -352,21 +356,39 @@ function writeReports(report, runDir, options = {}) {
     util.writeJson(path.join(runDir, OSCAL_FILE), renderOscal(report));
     written.push(OSCAL_FILE);
   }
+  if (sdr) {
+    util.writeJson(path.join(runDir, SDR_FILE), sdr);
+    written.push(SDR_FILE);
+  }
   return written;
+}
+
+/** The options report.cjs and merge.cjs share. */
+const REPORT_OPTIONS = /** @type {const} */ ({ oscal: 'boolean', sdr: 'boolean', 'sdr-overview-uri': 'string' });
+
+/**
+ * @param {Record<string, string | true | undefined>} args
+ * @returns {{ oscal: boolean, sdr: boolean, sdrOverviewUri?: string }}
+ */
+function reportOptions(args) {
+  const uri = args['sdr-overview-uri'];
+  if (uri !== undefined && args.sdr !== true) throw new Error('--sdr-overview-uri is used only with --sdr');
+  if (typeof uri === 'string' && !/^https?:\/\/\S+$/.test(uri)) throw new Error('--sdr-overview-uri must be an http or https URI');
+  return { oscal: args.oscal === true, sdr: args.sdr === true, sdrOverviewUri: typeof uri === 'string' ? uri : undefined };
 }
 
 if (require.main === module) {
   try {
-    const args = util.parseArgs(process.argv.slice(2), { run: 'string', oscal: 'boolean' });
+    const args = util.parseArgs(process.argv.slice(2), { run: 'string', ...REPORT_OPTIONS });
     if (!args.run) util.fail('--run <run-dir> is required');
     // util.fail exits, but TypeScript does not narrow after a call made through `util.`.
     const runDir = path.resolve(/** @type {string} */ (args.run));
     // Not validated here: report.cjs renders a findings.json that merge.cjs wrote.
-    const written = writeReports(/** @type {Report} */ (util.readJson(path.join(runDir, 'findings.json'))), runDir, { oscal: args.oscal === true });
+    const written = writeReports(/** @type {Report} */ (util.readJson(path.join(runDir, 'findings.json'))), runDir, reportOptions(args));
     process.stdout.write(`${written.map((f) => path.join(runDir, f)).join('\n')}\n`);
   } catch (err) {
     util.fail(/** @type {Error} */ (err).message);
   }
 }
 
-module.exports = { writeReports, renderMarkdown, renderCsv, renderSarif };
+module.exports = { writeReports, reportOptions, REPORT_OPTIONS, renderMarkdown, renderCsv, renderSarif };

@@ -75,6 +75,8 @@ The run directory then holds:
 
 If the user asked for OSCAL, add `--oscal` to the `merge.cjs` command. It also writes `assessment-results.oscal.json`, an OSCAL 1.1.3 assessment-results document. Do not add it unasked, and do not describe the file as a FedRAMP deliverable. `report.cjs --run <run-dir> --oscal` adds the file to a finished run.
 
+If the user asked for a FedRAMP Security Decision Record and the run includes `fedramp_20x`, add `--sdr`, and `--sdr-overview-uri <uri>` if the user gave the URI of their Certification Package Overview. Do not ask for the URI and do not make one up. It writes `security-decision-record.draft.json`. Tell the user it is a draft that the provider has to review and complete: the validation and assessment fields are empty on purpose, and you must not fill them in.
+
 ## Reporting to the user
 
 Give the path of `REPORT.md`, the count of each verdict, and the failed checks by id and title. State that the result is a readiness signal, not an audit opinion or a certification. Do not add verdicts, scores, or grades of your own, and do not restate an `inconclusive` verdict as a pass or a failure.

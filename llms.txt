@@ -17,7 +17,7 @@ Or as a Claude Code plugin:
 /plugin install compliance-audit@compliance-audit
 ```
 
-Then ask the agent: `run a compliance audit of this repository`. Output goes to `~/compliance-audit/<repo>/run-<N>/`: `REPORT.md`, `findings.json`, `coverage.csv`, `evidence-manifest.json`, `results.sarif`, and with `--oscal` an OSCAL 1.1.3 assessment-results file.
+Then ask the agent: `run a compliance audit of this repository`. Output goes to `~/compliance-audit/<repo>/run-<N>/`: `REPORT.md`, `findings.json`, `coverage.csv`, `evidence-manifest.json`, `results.sarif`, with `--oscal` an OSCAL 1.1.3 assessment-results file, and with `--sdr` a draft FedRAMP 20x Security Decision Record.
 
 ## Docs
 

@@ -9,6 +9,11 @@ All notable changes to this project are documented here. This project adheres to
 - `merge.cjs --oscal` and `report.cjs --oscal` also write `assessment-results.oscal.json`, an
   OSCAL 1.1.3 assessment-results document with one result per framework. Off by default. CI
   validates the output against the NIST schema (`npm run test:oscal`).
+- `merge.cjs --sdr` and `report.cjs --sdr` also write `security-decision-record.draft.json` for a
+  run that includes FedRAMP 20x: the Key Security Indicator part of a FedRAMP Security Decision
+  Record, with what the code review found. The provider's validation, the independent assessment
+  and the implementation status are left for the provider. CI validates the output against the
+  FedRAMP schema (`npm run test:sdr`).
 
 ## 0.1.0 — 2026-12-13
 

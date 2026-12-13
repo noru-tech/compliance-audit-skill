@@ -354,3 +354,84 @@ test('--oscal adds an OSCAL assessment-results file, and only then', () => {
   assert.strictEqual(again.code, 0, again.err);
   assert.strictEqual(fs.readFileSync(file, 'utf8'), first);
 });
+
+test('--sdr writes a draft Security Decision Record that claims no more than the code review found', () => {
+  const runDir = newRun(['--frameworks', 'soc2,fedramp_20x']);
+  writeReviews(runDir, honestReviews());
+  assert.strictEqual(script('verify-plan.cjs', ['--run', runDir]).code, 0);
+  writeVerifications(runDir, {});
+  const file = path.join(runDir, 'security-decision-record.draft.json');
+
+  assert.strictEqual(script('merge.cjs', ['--run', runDir]).code, 0);
+  assert.ok(!fs.existsSync(file), 'no Security Decision Record unless asked for');
+  const badUri = script('merge.cjs', ['--run', runDir, '--sdr', '--sdr-overview-uri', 'not a uri']);
+  assert.notStrictEqual(badUri.code, 0);
+  assert.notStrictEqual(script('merge.cjs', ['--run', runDir, '--sdr-overview-uri', 'https://example.com/o.json']).code, 0);
+
+  const merge = script('merge.cjs', ['--run', runDir, '--sdr', '--sdr-overview-uri', 'https://example.com/overview.json']);
+  assert.strictEqual(merge.code, 0, merge.err);
+  const first = fs.readFileSync(file, 'utf8');
+  const sdr = /** @type {any} */ (JSON.parse(first));
+  const report = /** @type {LooseReport} */ (util.readJson(path.join(runDir, 'findings.json')));
+
+  assert.strictEqual(sdr.certificationPackageOverviewUri, 'https://example.com/overview.json');
+  assert.match(sdr.metadata.updateSource, /Not reviewed by the provider and not an independent assessment/);
+  assert.deepStrictEqual(sdr.fedRampRequirements, []);
+  assert.deepStrictEqual(sdr.keySecurityIndicators.map((/** @type {any} */ k) => k.ksiId), report.controls.fedramp_20x.map((c) => c.id));
+
+  const verdictOf = Object.fromEntries(report.findings.map((f) => [f.check_id, f.verdict]));
+  for (const ksi of sdr.keySecurityIndicators) {
+    const control = report.controls.fedramp_20x.find((c) => c.id === ksi.ksiId);
+    const decided = control.checks.filter((/** @type {string} */ id) => verdictOf[id] === 'verified' || verdictOf[id] === 'failed');
+    // The skill is not the provider and not an independent assessor: it never fills these in,
+    // and it never states the status of an indicator.
+    assert.deepStrictEqual(ksi.ksiValidation, [], ksi.ksiId);
+    assert.deepStrictEqual(ksi.ksiAssessment, [], ksi.ksiId);
+    assert.ok(!('ksiImplementationStatus' in ksi), ksi.ksiId);
+    // One statement per decided check; an inconclusive check is named as a test and says nothing.
+    assert.strictEqual(ksi.ksiImplementation.length, decided.length, ksi.ksiId);
+    assert.strictEqual(ksi.ksiTests.length, control.checks.length, ksi.ksiId);
+    if (decided.length === 0) assert.deepStrictEqual(ksi.ksiEvidence, [], ksi.ksiId);
+  }
+  const mon = sdr.keySecurityIndicators.find((/** @type {any} */ k) => k.ksiId === 'KSI-SCR-MON');
+  assert.match(mon.ksiImplementation.join('\n'), /^Gap found by source code review \(check VUL-001/m);
+  assert.ok(mon.ksiTests.includes(`VUL-001 ${report.findings.find((f) => f.check_id === 'VUL-001').title}: failed`));
+  assert.ok(mon.ksiEvidence.some((/** @type {any} */ e) => e.evidenceType === 'Report'), 'an absence claim is evidence too');
+  const outside = sdr.keySecurityIndicators.find((/** @type {any} */ k) => k.ksiId === 'KSI-INR-AAR');
+  assert.deepStrictEqual([outside.ksiImplementation, outside.ksiTests, outside.ksiEvidence], [[], [], []]);
+
+  // No cited source code in the file, and the same bytes on a second render.
+  const snippets = report.findings.flatMap((f) => f.evidence).map((e) => e.snippet).filter((t) => typeof t === 'string' && t.trim().length > 20);
+  assert.ok(snippets.length > 0);
+  for (const text of snippets) assert.ok(!first.includes(JSON.stringify(text).slice(1, -1)), 'snippet text in the record');
+  assert.strictEqual(script('report.cjs', ['--run', runDir, '--sdr', '--sdr-overview-uri', 'https://example.com/overview.json']).code, 0);
+  assert.strictEqual(fs.readFileSync(file, 'utf8'), first);
+
+  // Without the URI the field is left out, not invented.
+  assert.strictEqual(script('report.cjs', ['--run', runDir, '--sdr']).code, 0);
+  assert.ok(!('certificationPackageOverviewUri' in /** @type {any} */ (util.readJson(file))));
+
+  // Evidence links to the commit only when the run knows the remote and the tree was clean.
+  const { renderSdr } = require('./lib/sdr.cjs');
+  const linked = JSON.parse(JSON.stringify(report));
+  linked.run.repository.remote = { owner: 'acme', name: 'api' };
+  linked.run.repository.uncommitted_changes = false;
+  const located = /** @type {any} */ (renderSdr(linked)).keySecurityIndicators.flatMap((/** @type {any} */ k) => k.ksiEvidence).filter((/** @type {any} */ e) => e.evidenceLocation);
+  assert.ok(located.length > 0);
+  for (const e of located) assert.match(e.evidenceLocation, new RegExp(`^https://github\\.com/acme/api/blob/${linked.run.repository.commit}/.+#L\\d+`));
+});
+
+test('--sdr is refused for a run without FedRAMP 20x, before anything is written', () => {
+  const runDir = newRun();
+  writeReviews(runDir, honestReviews());
+  assert.strictEqual(script('verify-plan.cjs', ['--run', runDir]).code, 0);
+  writeVerifications(runDir, {});
+  const merge = script('merge.cjs', ['--run', runDir, '--sdr']);
+  assert.notStrictEqual(merge.code, 0);
+  assert.match(merge.err, /--sdr needs a run that includes FedRAMP 20x/);
+  assert.ok(!fs.existsSync(path.join(runDir, 'findings.json')));
+  assert.strictEqual(script('merge.cjs', ['--run', runDir]).code, 0);
+  const report = script('report.cjs', ['--run', runDir, '--sdr']);
+  assert.notStrictEqual(report.code, 0);
+  assert.match(report.err, /--sdr needs a run that includes FedRAMP 20x/);
+});

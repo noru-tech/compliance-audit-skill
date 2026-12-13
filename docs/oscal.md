@@ -36,7 +36,7 @@ Checked against the FedRAMP Consolidated Rules (`fedramp-consolidated-rules.json
 - Providers are bound by `FRC-CSO-JSN`: machine-readable information is supplied as JSON that is valid against the FedRAMP JSON schema, where a rule has one.
 - The Key Security Indicators are reported in the Security Decision Record (`SDR-CSX-KSI`), which has its own FedRAMP JSON schema. No rule asks a provider for an OSCAL assessment-results document.
 
-So `--oscal` is useful where a customer's or an agency's tool imports OSCAL. It does not meet a FedRAMP 20x submission requirement, and the skill does not write a Security Decision Record.
+So `--oscal` is useful where a customer's or an agency's tool imports OSCAL. It does not meet a FedRAMP 20x submission requirement. For a draft of the Key Security Indicator part of a Security Decision Record, see [security-decision-record.md](./security-decision-record.md).
 
 ## How it is checked
 

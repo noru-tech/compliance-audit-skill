@@ -9,8 +9,9 @@
   },
   "scripts": {
     "test": "node --test skills/compliance-audit/scripts/*.test.cjs",
-    "typecheck": "tsc -p .",
-    "test:oscal": "node tools/oscal/validate.cjs"
+    "test:oscal": "node tools/oscal/validate.cjs",
+    "test:sdr": "node tools/fedramp/validate.cjs",
+    "typecheck": "tsc -p ."
   },
   "devDependencies": {
     "@types/node": "18.19.130",
