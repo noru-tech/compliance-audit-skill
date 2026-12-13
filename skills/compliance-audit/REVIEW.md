@@ -45,7 +45,7 @@ Read the file before you quote it. Never quote from memory or from the candidate
 { "kind": "absence", "globs": [".github/workflows/*.yml"], "regex": "npm audit|osv-scanner" }
 ```
 
-Without `regex`, the claim is that no file matches the globs. With `regex`, the claim is that no line in the matching files matches it (case-insensitive). Globs support `**`, `*`, `?` and `{a,b}`. A regex is a JavaScript regular expression of at most 300 characters; use several short absence items instead of one long pattern. If the search finds something, the verdict is thrown away, so run the search yourself first.
+Without `regex`, the claim is that no file matches the globs. With `regex`, the claim is that no line in the matching files matches it (case-insensitive). Globs support `**`, `*`, `?` and `{a,b}`. A regex is a JavaScript regular expression of at most 300 characters; use several short absence items instead of one long pattern. If the search finds something, the verdict is thrown away, so run the search yourself first. Keep patterns plain: a negative lookahead after `\s*` (as in `uses:\s*(?!actions/)`) backtracks and matches the lines it was meant to skip.
 
 Rules:
 
