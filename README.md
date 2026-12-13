@@ -84,58 +84,48 @@ The skill follows the [Agent Skills](https://agentskills.io/specification) forma
 A check is one JSON file in [`skills/compliance-audit/checks/`](skills/compliance-audit/checks). It states the signals to look for, what counts as a pass and as a failure, which collectors gather candidates, and which controls it maps to. Adding a check does not touch the scripts.
 
 <!-- checks:start -->
-| Check | What it checks | SOC 2 | ISO/IEC 27001:2022 |
-|---|---|---|---|
-| **Change management** | | | |
-| CHG-001 | Changes to the default branch require review before merge | CC8.1 | A.8.32, A.8.4 |
-| CHG-002 | Merges to the default branch require passing CI checks | CC8.1 | A.8.32 |
-| CHG-003 | Production deployments run from the CI/CD pipeline | CC8.1 | A.8.32 |
-| **Secure development** | | | |
-| SDL-001 | Automated tests run in CI on every proposed change | CC8.1 | A.8.25, A.8.32 |
-| SDL-002 | Static security analysis runs in CI | CC8.1 | A.8.29, A.8.28 |
-| SDL-003 | Production and non-production environments are separate | CC8.1 | A.8.31 |
-| SDL-004 | Request input is validated at the API boundary | PI1.2 | A.8.28, A.8.26 |
-| SDL-005 | Database queries are parameterized | - | A.8.28 |
-| **Access control in the application** | | | |
-| ACC-001 | Every non-public route requires authentication | CC6.1 | A.8.5, A.8.3 |
-| ACC-002 | Privileged routes enforce authorization | CC6.3, CC6.1 | A.8.3, A.8.2 |
-| ACC-003 | Passwords are stored with an adaptive hash | CC6.1 | A.8.5, A.5.17 |
-| ACC-004 | Sessions and tokens are verified and expire | CC6.1 | A.8.5 |
-| ACC-005 | Authentication endpoints are protected against brute force | CC6.1, CC6.6 | A.8.5 |
-| **Secrets** | | | |
-| SEC-001 | No credentials are hardcoded in the tree | CC6.1 | A.5.17, A.8.4 |
-| SEC-002 | Secrets are supplied from a secret store at run time | CC6.1 | A.5.17, A.8.24 |
-| SEC-003 | Secret scanning guards the repository | CC6.1 | A.8.12, A.5.17 |
-| SEC-004 | CI and infrastructure code take secrets from protected variables | CC6.1 | A.5.17 |
-| **Cryptography** | | | |
-| CRY-001 | Data stores defined in infrastructure code are encrypted at rest | CC6.1 | A.8.24 |
-| CRY-002 | Inbound traffic is served over TLS | CC6.7, CC6.6 | A.8.24, A.8.20 |
-| CRY-003 | Connections to data stores and services verify TLS | CC6.7 | A.8.24 |
-| CRY-004 | No weak cryptographic algorithms are used for security purposes | CC6.1 | A.8.24 |
-| CRY-005 | Encryption keys are managed and rotated | CC6.1 | A.8.24 |
-| **Logging and monitoring** | | | |
-| LOG-001 | Security-relevant actions are recorded in an audit log | CC7.2 | A.8.15 |
-| LOG-002 | Logs do not contain secrets or request credentials | C1.1 | A.8.15, A.8.11 |
-| LOG-003 | Cloud audit logging is enabled in infrastructure code | CC7.2 | A.8.15 |
-| LOG-004 | Alerts are defined for security and availability signals | CC7.2 | A.8.16 |
-| LOG-005 | Log retention is defined | CC7.2 | A.8.15 |
-| **Vulnerability management** | | | |
-| VUL-001 | Dependency updates are automated and versions are locked | CC7.1 | A.8.8 |
-| VUL-002 | Container images are pinned and scanned | CC7.1 | A.8.8 |
-| VUL-003 | Infrastructure code is scanned for misconfiguration | CC7.1 | A.8.9, A.8.8 |
-| **Infrastructure configuration** | | | |
-| INF-001 | IAM policies in infrastructure code follow least privilege | CC6.3, CC6.1 | A.8.2, A.8.3 |
-| INF-002 | Object storage is not publicly accessible | CC6.1, CC6.6 | A.8.3 |
-| INF-003 | Network access to data stores and administration ports is restricted | CC6.6, CC6.1 | A.8.20, A.8.22 |
-| INF-004 | Infrastructure state is stored remotely, encrypted and locked | CC6.1 | A.8.9 |
-| **Backup and recovery** | | | |
-| BCK-001 | Databases have automated backups with a retention period | A1.2 | A.8.13 |
-| BCK-002 | Stored objects are protected against accidental deletion | A1.2 | A.8.13 |
-| BCK-003 | Production data stores are redundant across zones | A1.2 | A.8.14 |
-| **Data lifecycle** | | | |
-| DAT-001 | A deletion path exists for user data | C1.2, P4.3 | A.8.10 |
-| DAT-002 | Retention limits are enforced on stored data | C1.2, P4.2 | A.8.10 |
-| DAT-003 | Non-production environments do not use production data | CC8.1 | A.8.33, A.8.11 |
+| Check | What it checks | SOC 2 | ISO/IEC 27001:2022 | FedRAMP 20x |
+|---|---|---|---|---|
+| ACC-001 | Every non-public route requires authentication | CC6.1 | A.8.5, A.8.3 | KSI-IAM-ELP |
+| ACC-002 | Privileged routes enforce authorization | CC6.3, CC6.1 | A.8.3, A.8.2 | KSI-IAM-ELP |
+| ACC-003 | Passwords are stored with an adaptive hash | CC6.1 | A.8.5, A.5.17 | - |
+| ACC-004 | Sessions and tokens are verified and expire | CC6.1 | A.8.5 | - |
+| ACC-005 | Authentication endpoints are protected against brute force | CC6.1, CC6.6 | A.8.5 | KSI-CNA-RVP |
+| BCK-001 | Databases have automated backups with a retention period | A1.2 | A.8.13 | KSI-RPL-ABO |
+| BCK-002 | Stored objects are protected against accidental deletion | A1.2 | A.8.13 | KSI-RPL-ABO |
+| BCK-003 | Production data stores are redundant across zones | A1.2 | A.8.14 | KSI-CNA-OFA |
+| CHG-001 | Changes to the default branch require review before merge | CC8.1 | A.8.32, A.8.4 | - |
+| CHG-002 | Merges to the default branch require passing CI checks | CC8.1 | A.8.32 | KSI-CMT-VTD |
+| CHG-003 | Production deployments run from the CI/CD pipeline | CC8.1 | A.8.32 | KSI-CMT-RMV |
+| CRY-001 | Data stores defined in infrastructure code are encrypted at rest | CC6.1 | A.8.24 | KSI-SVC-SIN |
+| CRY-002 | Inbound traffic is served over TLS | CC6.7, CC6.6 | A.8.24, A.8.20 | KSI-SVC-SIN |
+| CRY-003 | Connections to data stores and services verify TLS | CC6.7 | A.8.24 | KSI-SVC-SIN, KSI-SVC-VCM |
+| CRY-004 | No weak cryptographic algorithms are used for security purposes | CC6.1 | A.8.24 | KSI-SVC-SIN |
+| CRY-005 | Encryption keys are managed and rotated | CC6.1 | A.8.24 | KSI-SVC-ASM |
+| DAT-001 | A deletion path exists for user data | C1.2, P4.3 | A.8.10 | KSI-SVC-RUD |
+| DAT-002 | Retention limits are enforced on stored data | C1.2, P4.2 | A.8.10 | - |
+| DAT-003 | Non-production environments do not use production data | CC8.1 | A.8.33, A.8.11 | - |
+| INF-001 | IAM policies in infrastructure code follow least privilege | CC6.3, CC6.1 | A.8.2, A.8.3 | KSI-IAM-ELP |
+| INF-002 | Object storage is not publicly accessible | CC6.1, CC6.6 | A.8.3 | KSI-SVC-SIN |
+| INF-003 | Network access to data stores and administration ports is restricted | CC6.6, CC6.1 | A.8.20, A.8.22 | KSI-CNA-RNT |
+| INF-004 | Infrastructure state is stored remotely, encrypted and locked | CC6.1 | A.8.9 | - |
+| LOG-001 | Security-relevant actions are recorded in an audit log | CC7.2 | A.8.15 | KSI-MLA-LET |
+| LOG-002 | Logs do not contain secrets or request credentials | C1.1 | A.8.15, A.8.11 | - |
+| LOG-003 | Cloud audit logging is enabled in infrastructure code | CC7.2 | A.8.15 | KSI-CMT-LMC, KSI-MLA-OSM |
+| LOG-004 | Alerts are defined for security and availability signals | CC7.2 | A.8.16 | KSI-MLA-RVL |
+| LOG-005 | Log retention is defined | CC7.2 | A.8.15 | - |
+| SDL-001 | Automated tests run in CI on every proposed change | CC8.1 | A.8.25, A.8.32 | KSI-CMT-VTD |
+| SDL-002 | Static security analysis runs in CI | CC8.1 | A.8.29, A.8.28 | KSI-CMT-VTD |
+| SDL-003 | Production and non-production environments are separate | CC8.1 | A.8.31 | - |
+| SDL-004 | Request input is validated at the API boundary | PI1.2 | A.8.28, A.8.26 | - |
+| SDL-005 | Database queries are parameterized | - | A.8.28 | - |
+| SEC-001 | No credentials are hardcoded in the tree | CC6.1 | A.5.17, A.8.4 | KSI-SVC-ASM |
+| SEC-002 | Secrets are supplied from a secret store at run time | CC6.1 | A.5.17, A.8.24 | KSI-SVC-ASM |
+| SEC-003 | Secret scanning guards the repository | CC6.1 | A.8.12, A.5.17 | - |
+| SEC-004 | CI and infrastructure code take secrets from protected variables | CC6.1 | A.5.17 | KSI-SVC-ASM |
+| VUL-001 | Dependency updates are automated and versions are locked | CC7.1 | A.8.8 | KSI-SCR-MON |
+| VUL-002 | Container images are pinned and scanned | CC7.1 | A.8.8 | KSI-SCR-MON, KSI-SVC-VRI |
+| VUL-003 | Infrastructure code is scanned for misconfiguration | CC7.1 | A.8.9, A.8.8 | KSI-MLA-EVC |
 <!-- checks:end -->
 
 Criteria outside the Security category (A1, C1, PI1, P) appear in a report only when that SOC 2 category is selected.

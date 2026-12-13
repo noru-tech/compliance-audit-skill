@@ -49,6 +49,9 @@
     ],
     "iso27001_2022": [
       "A.8.15"
+    ],
+    "fedramp_20x": [
+      "KSI-MLA-LET"
     ]
   },
   "mapping_basis": {
@@ -57,11 +60,15 @@
     },
     "iso27001_2022": {
       "A.8.15": "Logging: activities, exceptions and security events are recorded."
+    },
+    "fedramp_20x": {
+      "KSI-MLA-LET": "The indicator asks that the event types to be logged are defined and that the logging happens; audit log calls on security-relevant actions show which events the application records."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks which events are logged, then asks for log entries for a sample of administrative actions and failed logins.",
   "remediation_hint": "Write a structured audit record with actor, action, object and time for authentication failures and every administrative operation."

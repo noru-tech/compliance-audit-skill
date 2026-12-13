@@ -43,6 +43,9 @@
     ],
     "iso27001_2022": [
       "A.8.24"
+    ],
+    "fedramp_20x": [
+      "KSI-SVC-ASM"
     ]
   },
   "mapping_basis": {
@@ -51,11 +54,15 @@
     },
     "iso27001_2022": {
       "A.8.24": "Use of cryptography: key management, including rotation, is defined and applied."
+    },
+    "fedramp_20x": {
+      "KSI-SVC-ASM": "The indicator asks for automated management, protection and rotation of keys; managed keys with rotation enabled in infrastructure code show it."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for the key inventory, the rotation settings, and who can administer and use each key.",
   "remediation_hint": "Enable automatic rotation on every customer-managed key."

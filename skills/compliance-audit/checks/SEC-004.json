@@ -52,6 +52,9 @@
     ],
     "iso27001_2022": [
       "A.5.17"
+    ],
+    "fedramp_20x": [
+      "KSI-SVC-ASM"
     ]
   },
   "mapping_basis": {
@@ -60,11 +63,15 @@
     },
     "iso27001_2022": {
       "A.5.17": "Authentication information: secrets used by automation are stored and passed through a protected mechanism."
+    },
+    "fedramp_20x": {
+      "KSI-SVC-ASM": "The indicator asks that secrets are managed and protected through automation; pipelines and infrastructure code that take secrets from protected variables follow it."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks who can read pipeline secrets and how the pipeline authenticates to the cloud provider.",
   "remediation_hint": "Reference CI secrets from the CI secret store or use OIDC, and mark secret variables in infrastructure code as sensitive without defaults."

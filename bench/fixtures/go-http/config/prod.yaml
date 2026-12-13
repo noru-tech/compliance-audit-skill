@@ -1,0 +1,7 @@
+database:
+  host: 10.10.0.3
+  name: tallybridge
+  user: tallybridge
+reporting:
+  url: https://reporting.fiscalhub.example/v1/events
+  api_key: tbk_prod_4e8a91c07d2b4f6aa3c5e1907b6d2f48

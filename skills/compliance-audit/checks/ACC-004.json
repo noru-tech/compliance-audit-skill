@@ -49,7 +49,8 @@
     ],
     "iso27001_2022": [
       "A.8.5"
-    ]
+    ],
+    "fedramp_20x": []
   },
   "mapping_basis": {
     "soc2": {
@@ -57,11 +58,13 @@
     },
     "iso27001_2022": {
       "A.8.5": "Secure authentication: authentication mechanisms resist forged and replayed credentials, and sessions end."
-    }
+    },
+    "fedramp_20x": {}
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for session timeout settings and how tokens are validated, and may test with an expired token.",
   "remediation_hint": "Verify tokens with a pinned algorithm, enforce expiry, and set Secure, HttpOnly and SameSite on session cookies."

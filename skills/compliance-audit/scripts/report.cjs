@@ -24,7 +24,7 @@ const VERDICT_LABEL = {
   not_covered: 'No check yet',
 };
 /** @type {Record<string, string>} */
-const SHORT_NAME = { soc2: 'SOC 2', iso27001_2022: 'ISO 27001' };
+const SHORT_NAME = { soc2: 'SOC 2', iso27001_2022: 'ISO 27001', fedramp_20x: 'FedRAMP 20x' };
 const VERDICT_ORDER = ['failed', 'inconclusive', 'verified'];
 /** @type {Record<string, string>} */
 const LANG = { js: 'js', cjs: 'js', mjs: 'js', ts: 'ts', tsx: 'tsx', py: 'python', go: 'go', tf: 'hcl', yml: 'yaml', yaml: 'yaml', json: 'json', sh: 'bash' };

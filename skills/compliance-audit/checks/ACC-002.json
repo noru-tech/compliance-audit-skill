@@ -62,6 +62,9 @@
     "iso27001_2022": [
       "A.8.3",
       "A.8.2"
+    ],
+    "fedramp_20x": [
+      "KSI-IAM-ELP"
     ]
   },
   "mapping_basis": {
@@ -72,11 +75,15 @@
     "iso27001_2022": {
       "A.8.3": "Information access restriction: access to information and functions is restricted to those authorized.",
       "A.8.2": "Privileged access rights: privileged functions are restricted."
+    },
+    "fedramp_20x": {
+      "KSI-IAM-ELP": "The indicator asks that each user can reach only the resources they need; role checks on privileged routes are how the application enforces that."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for the role model, who holds privileged roles, and tests that a user without a role cannot reach a privileged function.",
   "remediation_hint": "Apply a role or ownership check to every privileged route and scope every data query by the identifier in the verified credential."

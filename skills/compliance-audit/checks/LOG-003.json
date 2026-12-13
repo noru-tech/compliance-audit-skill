@@ -51,6 +51,10 @@
     ],
     "iso27001_2022": [
       "A.8.15"
+    ],
+    "fedramp_20x": [
+      "KSI-CMT-LMC",
+      "KSI-MLA-OSM"
     ]
   },
   "mapping_basis": {
@@ -59,11 +63,16 @@
     },
     "iso27001_2022": {
       "A.8.15": "Logging: activity on infrastructure is recorded and the records are protected."
+    },
+    "fedramp_20x": {
+      "KSI-CMT-LMC": "The indicator asks that modifications to the service are logged and monitored; cloud audit logging records changes to cloud resources.",
+      "KSI-MLA-OSM": "The indicator asks for centralized, tamper-resistant logging of events and changes; a cloud audit trail with integrity protection is part of that capability."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for the audit trail configuration of each cloud account and for evidence that the logs cannot be altered.",
   "remediation_hint": "Define the account audit trail in infrastructure code with a protected log destination."

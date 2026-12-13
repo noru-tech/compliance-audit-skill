@@ -1,0 +1,7 @@
+database:
+  host: 10.20.0.3
+  name: tallybridge
+  user: tallybridge
+reporting:
+  url: https://reporting.sandbox.example/v1/events
+  api_key: dev-key-not-real

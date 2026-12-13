@@ -55,6 +55,9 @@
     ],
     "iso27001_2022": [
       "A.8.5"
+    ],
+    "fedramp_20x": [
+      "KSI-CNA-RVP"
     ]
   },
   "mapping_basis": {
@@ -64,11 +67,15 @@
     },
     "iso27001_2022": {
       "A.8.5": "Secure authentication: the log-on procedure protects against repeated guessing."
+    },
+    "fedramp_20x": {
+      "KSI-CNA-RVP": "The indicator covers protection against denial of service and other unwanted activity; rate limits and lockouts on sign-in endpoints are such a protection."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for lockout or throttling settings and may test repeated failed logins.",
   "remediation_hint": "Rate limit or lock out repeated attempts on every endpoint where a credential is guessed."

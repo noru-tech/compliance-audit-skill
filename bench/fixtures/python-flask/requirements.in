@@ -1,0 +1,8 @@
+flask
+gunicorn
+psycopg[binary]
+pydantic
+bcrypt
+pyjwt
+requests
+boto3

@@ -43,6 +43,9 @@
     ],
     "iso27001_2022": [
       "A.8.13"
+    ],
+    "fedramp_20x": [
+      "KSI-RPL-ABO"
     ]
   },
   "mapping_basis": {
@@ -51,11 +54,15 @@
     },
     "iso27001_2022": {
       "A.8.13": "Information backup: backup copies are taken and kept according to a defined rule."
+    },
+    "fedramp_20x": {
+      "KSI-RPL-ABO": "The indicator is about backups that match the recovery objectives; automated backups with a retention period are the mechanism it relies on. The objectives themselves are outside the repository."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks for the backup configuration of each production data store and for evidence of a successful restore test.",
   "remediation_hint": "Enable automated backups with a retention period of at least 7 days on every database."

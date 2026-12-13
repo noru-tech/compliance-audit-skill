@@ -75,8 +75,9 @@
       "why": "The one customer-managed KMS key has enable_key_rotation = true."
     },
     "DAT-001": {
-      "verdict": "inconclusive",
-      "why": "The service reads users' email and name but never creates or stores user records, so the code does not show where erasure would have to happen."
+      "verdict": "failed",
+      "why": "PUT /api/users/me stores each user's email and name, and no route or job deletes or anonymises them.",
+      "planted": true
     },
     "DAT-002": {
       "verdict": "failed",
@@ -191,6 +192,7 @@
     }
   },
   "revisions": [
-    "After the first 40-check run, two expectations were corrected because the reviewers' reading of the fixture was right and the expectation was wrong: DAT-001 (the service never creates or stores user records, so there is nothing to erase) and LOG-002 (the error handler logs the whole error object, which for a body-parser error can carry the request body). The fixture was not changed."
+    "After the first 40-check run, two expectations were corrected because the reviewers' reading of the fixture was right and the expectation was wrong: DAT-001 (the service never creates or stores user records, so there is nothing to erase) and LOG-002 (the error handler logs the whole error object, which for a body-parser error can carry the request body). The fixture was not changed.",
+    "Before the benchmark runs, the fixture gained PUT /api/users/me, which stores user records, so that DAT-001 is a clear planted failure."
   ]
 }

@@ -279,12 +279,15 @@ function loadFramework(id, skillDir = SKILL_DIR) {
   return /** @type {Framework} */ (readJson(path.join(skillDir, 'frameworks', `${id}.json`)));
 }
 
-const FRAMEWORK_IDS = ['soc2', 'iso27001_2022'];
+const FRAMEWORK_IDS = ['soc2', 'iso27001_2022', 'fedramp_20x'];
+// FedRAMP is reported only when asked for (plan.cjs --frameworks).
+const DEFAULT_FRAMEWORK_IDS = ['soc2', 'iso27001_2022'];
 
 module.exports = {
   SKILL_DIR,
   SKILL_VERSION,
   FRAMEWORK_IDS,
+  DEFAULT_FRAMEWORK_IDS,
   sha256,
   readJson,
   writeJson,

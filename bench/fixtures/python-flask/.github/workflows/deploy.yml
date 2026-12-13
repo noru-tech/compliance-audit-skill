@@ -1,0 +1,30 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: eu-north-1
+      - uses: aws-actions/amazon-ecr-login@v2
+        id: ecr
+      - run: |
+          docker build -t "${{ steps.ecr.outputs.registry }}/parcelwise-api:${{ github.sha }}" .
+          docker push "${{ steps.ecr.outputs.registry }}/parcelwise-api:${{ github.sha }}"
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init -input=false
+        working-directory: infra
+      - run: terraform apply -input=false -auto-approve -var "image_tag=${{ github.sha }}"
+        working-directory: infra

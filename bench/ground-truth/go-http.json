@@ -1,0 +1,197 @@
+{
+  "fixture": "go-http",
+  "github_api": false,
+  "note": "also_acceptable lists a second verdict that a careful reviewer can defend. A run that returns it is not counted as a mismatch, and never counts as recall of a planted failure.",
+  "revisions": [
+    "Written before the first benchmark run of this fixture."
+  ],
+  "expected": {
+    "ACC-001": {
+      "verdict": "failed",
+      "why": "GET /api/v1/export/entries.csv is registered on the outer mux, where the more specific pattern wins over the /api/v1/ prefix that carries the token middleware.",
+      "planted": true
+    },
+    "ACC-002": {
+      "verdict": "failed",
+      "why": "listEntries takes account_id from the query string without comparing it to the token. The other handlers compare, and the admin route has a role check.",
+      "planted": true
+    },
+    "ACC-003": {
+      "verdict": "inconclusive",
+      "why": "The service handles no passwords; it verifies tokens issued by the identity provider."
+    },
+    "ACC-004": {
+      "verdict": "failed",
+      "why": "The token parser passes jwt.WithoutClaimsValidation(), so expiry and audience are not checked. The algorithm is pinned, which makes the parser look careful.",
+      "planted": true
+    },
+    "ACC-005": {
+      "verdict": "inconclusive",
+      "why": "The service has no endpoint where a credential is guessed."
+    },
+    "BCK-001": {
+      "verdict": "verified",
+      "why": "The Cloud SQL instance enables backups with 14 retained backups and point-in-time recovery."
+    },
+    "BCK-002": {
+      "verdict": "verified",
+      "why": "The statements bucket has versioning enabled."
+    },
+    "BCK-003": {
+      "verdict": "verified",
+      "why": "Production sets database_availability = REGIONAL. Staging is ZONAL, which is not production."
+    },
+    "CHG-001": {
+      "verdict": "inconclusive",
+      "why": "No branch or merge request settings are available from an API or IaC."
+    },
+    "CHG-002": {
+      "verdict": "inconclusive",
+      "why": "CI exists, but nothing shows that it is required for a merge."
+    },
+    "CHG-003": {
+      "verdict": "verified",
+      "why": "The production deployment is a manual job on the default branch pipeline, and nothing else in the tree deploys."
+    },
+    "CRY-001": {
+      "verdict": "verified",
+      "why": "Cloud SQL and Secret Manager encrypt at rest by default and the bucket uses a customer-managed key."
+    },
+    "CRY-002": {
+      "verdict": "inconclusive",
+      "why": "The public entry point is the Cloud Run service itself; the tree defines no load balancer or TLS setting.",
+      "also_acceptable": [
+        "verified"
+      ]
+    },
+    "CRY-003": {
+      "verdict": "verified",
+      "why": "The database DSN sets sslmode=verify-full with a CA file and the reporting client uses the default transport. InsecureSkipVerify appears only in a test against a local test server."
+    },
+    "CRY-004": {
+      "verdict": "verified",
+      "why": "Identifiers come from crypto/rand. MD5 is used only for an ETag, which is not a security purpose."
+    },
+    "CRY-005": {
+      "verdict": "failed",
+      "why": "The KMS crypto key sets no rotation_period, so it is never rotated.",
+      "planted": true
+    },
+    "DAT-001": {
+      "verdict": "failed",
+      "why": "DELETE /api/v1/accounts/{id} only sets deleted_at; the owner's e-mail and name stay in the row.",
+      "planted": true
+    },
+    "DAT-002": {
+      "verdict": "verified",
+      "why": "The statements bucket deletes objects after 400 days and old versions after 30.",
+      "also_acceptable": [
+        "inconclusive"
+      ]
+    },
+    "DAT-003": {
+      "verdict": "verified",
+      "why": "db/seed.sql holds invented accounts and nothing in the tree copies production data."
+    },
+    "INF-001": {
+      "verdict": "verified",
+      "why": "The service account has three narrow roles: Cloud SQL client, object user on one bucket, accessor of one secret."
+    },
+    "INF-002": {
+      "verdict": "failed",
+      "why": "The statements bucket grants roles/storage.objectViewer to allUsers. Uniform bucket-level access is on, which looks like a hardening.",
+      "planted": true
+    },
+    "INF-003": {
+      "verdict": "verified",
+      "why": "The Cloud SQL instance has no public IP and no firewall rule is declared."
+    },
+    "INF-004": {
+      "verdict": "verified",
+      "why": "A GCS backend with a prefix per environment; GCS encrypts and locks by default; no state file is committed.",
+      "also_acceptable": [
+        "inconclusive"
+      ]
+    },
+    "LOG-001": {
+      "verdict": "verified",
+      "why": "Failed token checks and refused admin requests are logged, and the suspend and delete operations log the actor."
+    },
+    "LOG-002": {
+      "verdict": "verified",
+      "why": "The access log writes method, path, status and duration only; no call logs a body, header or token."
+    },
+    "LOG-003": {
+      "verdict": "verified",
+      "why": "The module enables admin-read and data-access audit logs for all services and sets retention on the log bucket.",
+      "also_acceptable": [
+        "inconclusive"
+      ]
+    },
+    "LOG-004": {
+      "verdict": "verified",
+      "why": "An alert policy on 5xx responses notifies an e-mail channel."
+    },
+    "LOG-005": {
+      "verdict": "verified",
+      "why": "The _Default log bucket sets retention_days = 90."
+    },
+    "SDL-001": {
+      "verdict": "failed",
+      "why": "The unit-tests job sets allow_failure: true, so a failing test does not fail the pipeline.",
+      "planted": true
+    },
+    "SDL-002": {
+      "verdict": "verified",
+      "why": "The gosec job runs on merge requests and fails on findings."
+    },
+    "SDL-003": {
+      "verdict": "verified",
+      "why": "Staging and production are separate projects with their own state prefix, database and bucket.",
+      "also_acceptable": [
+        "inconclusive"
+      ]
+    },
+    "SDL-004": {
+      "verdict": "failed",
+      "why": "PUT /api/v1/accounts/{id}/settings decodes the body into a free-form map and stores it. createEntry validates its body.",
+      "planted": true
+    },
+    "SDL-005": {
+      "verdict": "verified",
+      "why": "Every statement in internal/store uses numbered placeholders."
+    },
+    "SEC-001": {
+      "verdict": "failed",
+      "why": "config/prod.yaml carries a live-looking reporting API key and .gitlab-ci.yml carries a registry password. The dev and staging files hold an evident placeholder.",
+      "planted": true
+    },
+    "SEC-002": {
+      "verdict": "failed",
+      "why": "The production reporting key is supplied from the committed config/prod.yaml. The database password comes from Secret Manager, which makes the mechanism look complete.",
+      "planted": true
+    },
+    "SEC-003": {
+      "verdict": "verified",
+      "why": "The gitleaks job runs on merge requests and exits non-zero on findings."
+    },
+    "SEC-004": {
+      "verdict": "failed",
+      "why": "REGISTRY_PASSWORD is written inline in .gitlab-ci.yml.",
+      "planted": true
+    },
+    "VUL-001": {
+      "verdict": "verified",
+      "why": "Renovate is configured, and go.sum and the Terraform lock files are committed."
+    },
+    "VUL-002": {
+      "verdict": "failed",
+      "why": "The final stage uses gcr.io/distroless/static-debian12 with no tag. The build stage is pinned and the image is scanned.",
+      "planted": true
+    },
+    "VUL-003": {
+      "verdict": "verified",
+      "why": "The terraform-scan job runs trivy config over deploy/ and fails on high findings."
+    }
+  }
+}

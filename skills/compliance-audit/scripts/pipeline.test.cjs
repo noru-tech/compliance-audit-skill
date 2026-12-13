@@ -53,9 +53,10 @@ function findLine(rel, needle) {
   return i + 1;
 }
 
-function newRun() {
+/** @param {string[]} [extra] more arguments for plan.cjs */
+function newRun(extra = []) {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'compliance-audit-test-'));
-  const plan = script('plan.cjs', ['--repo', FIXTURE, '--out', out]);
+  const plan = script('plan.cjs', ['--repo', FIXTURE, '--out', out, ...extra]);
   assert.strictEqual(plan.code, 0, plan.err);
   const runDir = path.join(out, 'run-1');
   assert.strictEqual(script('collect.cjs', ['--run', runDir]).code, 0);
@@ -270,4 +271,27 @@ test('the committed sample run still matches the fixture', () => {
   const sample = path.resolve(__dirname, '..', '..', '..', 'docs', 'sample-run', 'findings.json');
   const res = script('validate.cjs', ['--findings', sample, '--repo', FIXTURE]);
   assert.strictEqual(res.code, 0, res.err);
+});
+
+test('FedRAMP 20x is reported only when asked for', () => {
+  const byDefault = /** @type {any} */ (util.readJson(path.join(newRun(), 'plan.json')));
+  assert.deepStrictEqual(byDefault.frameworks, ['soc2', 'iso27001_2022']);
+
+  const runDir = newRun(['--frameworks', 'fedramp_20x']);
+  writeReviews(runDir, honestReviews());
+  assert.strictEqual(script('verify-plan.cjs', ['--run', runDir]).code, 0);
+  writeVerifications(runDir, {});
+  const merge = script('merge.cjs', ['--run', runDir]);
+  assert.strictEqual(merge.code, 0, merge.err);
+  const report = /** @type {LooseReport} */ (util.readJson(path.join(runDir, 'findings.json')));
+  assert.deepStrictEqual(Object.keys(report.controls), ['fedramp_20x']);
+  assert.strictEqual(report.controls.fedramp_20x.length, 46);
+  const status = (/** @type {string} */ id) => report.controls.fedramp_20x.find((c) => c.id === id).status;
+  assert.strictEqual(status('KSI-SCR-MON'), 'failed'); // VUL-001
+  assert.strictEqual(status('KSI-INR-AAR'), 'outside_repo');
+  assert.strictEqual(status('KSI-IAM-SNU'), 'not_covered');
+  assert.strictEqual(script('validate.cjs', ['--findings', path.join(runDir, 'findings.json'), '--repo', FIXTURE]).code, 0);
+  const md = fs.readFileSync(path.join(runDir, 'REPORT.md'), 'utf8');
+  assert.ok(md.includes('FedRAMP 20x (Key Security Indicators)'));
+  assert.ok(!md.includes('Some control mappings are not fully confirmed'));
 });

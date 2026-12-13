@@ -57,6 +57,9 @@
     "iso27001_2022": [
       "A.5.17",
       "A.8.24"
+    ],
+    "fedramp_20x": [
+      "KSI-SVC-ASM"
     ]
   },
   "mapping_basis": {
@@ -66,11 +69,15 @@
     "iso27001_2022": {
       "A.5.17": "Authentication information: secrets are distributed and stored through a controlled mechanism.",
       "A.8.24": "Use of cryptography: keys and secrets are managed through their life cycle."
+    },
+    "fedramp_20x": {
+      "KSI-SVC-ASM": "The indicator asks that secrets are managed and protected through automation; loading them from a secret store at run time is that management."
     }
   },
   "mappings_confirmed": {
     "soc2": true,
-    "iso27001_2022": false
+    "iso27001_2022": false,
+    "fedramp_20x": true
   },
   "auditor_note": "An auditor typically asks where secrets are stored, who can read them, and how they are rotated.",
   "remediation_hint": "Store production secrets in a secret manager and inject them into the workload at run time."
