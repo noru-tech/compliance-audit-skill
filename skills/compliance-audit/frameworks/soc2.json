@@ -3,13 +3,103 @@
   "name": "SOC 2",
   "label": "SOC 2 (Trust Services Criteria)",
   "source_note": "Criterion identifiers follow the AICPA 2017 Trust Services Criteria (with the 2022 revised points of focus). Topics and evidence notes are original wording and are not the text of the criteria.",
-  "review_status": "Identifiers, classifications and notes are a first draft and are not yet confirmed against the published criteria.",
   "categories": [
-    { "id": "security", "name": "Security (common criteria)", "default": true, "controls": ["CC1.1", "CC1.2", "CC1.3", "CC1.4", "CC1.5", "CC2.1", "CC2.2", "CC2.3", "CC3.1", "CC3.2", "CC3.3", "CC3.4", "CC4.1", "CC4.2", "CC5.1", "CC5.2", "CC5.3", "CC6.1", "CC6.2", "CC6.3", "CC6.4", "CC6.5", "CC6.6", "CC6.7", "CC6.8", "CC7.1", "CC7.2", "CC7.3", "CC7.4", "CC7.5", "CC8.1", "CC9.1", "CC9.2"] },
-    { "id": "availability", "name": "Availability", "default": false, "controls": ["A1.1", "A1.2", "A1.3"] },
-    { "id": "confidentiality", "name": "Confidentiality", "default": false, "controls": ["C1.1", "C1.2"] },
-    { "id": "processing_integrity", "name": "Processing integrity", "default": false, "controls": ["PI1.1", "PI1.2", "PI1.3", "PI1.4", "PI1.5"] },
-    { "id": "privacy", "name": "Privacy", "default": false, "controls": ["P1.1", "P2.1", "P3.1", "P3.2", "P4.1", "P4.2", "P4.3", "P5.1", "P5.2", "P6.1", "P6.2", "P6.3", "P6.4", "P6.5", "P6.6", "P6.7", "P7.1", "P8.1"] }
+    {
+      "id": "security",
+      "name": "Security (common criteria)",
+      "default": true,
+      "controls": [
+        "CC1.1",
+        "CC1.2",
+        "CC1.3",
+        "CC1.4",
+        "CC1.5",
+        "CC2.1",
+        "CC2.2",
+        "CC2.3",
+        "CC3.1",
+        "CC3.2",
+        "CC3.3",
+        "CC3.4",
+        "CC4.1",
+        "CC4.2",
+        "CC5.1",
+        "CC5.2",
+        "CC5.3",
+        "CC6.1",
+        "CC6.2",
+        "CC6.3",
+        "CC6.4",
+        "CC6.5",
+        "CC6.6",
+        "CC6.7",
+        "CC6.8",
+        "CC7.1",
+        "CC7.2",
+        "CC7.3",
+        "CC7.4",
+        "CC7.5",
+        "CC8.1",
+        "CC9.1",
+        "CC9.2"
+      ]
+    },
+    {
+      "id": "availability",
+      "name": "Availability",
+      "default": false,
+      "controls": [
+        "A1.1",
+        "A1.2",
+        "A1.3"
+      ]
+    },
+    {
+      "id": "confidentiality",
+      "name": "Confidentiality",
+      "default": false,
+      "controls": [
+        "C1.1",
+        "C1.2"
+      ]
+    },
+    {
+      "id": "processing_integrity",
+      "name": "Processing integrity",
+      "default": false,
+      "controls": [
+        "PI1.1",
+        "PI1.2",
+        "PI1.3",
+        "PI1.4",
+        "PI1.5"
+      ]
+    },
+    {
+      "id": "privacy",
+      "name": "Privacy",
+      "default": false,
+      "controls": [
+        "P1.1",
+        "P2.1",
+        "P3.1",
+        "P3.2",
+        "P4.1",
+        "P4.2",
+        "P4.3",
+        "P5.1",
+        "P5.2",
+        "P6.1",
+        "P6.2",
+        "P6.3",
+        "P6.4",
+        "P6.5",
+        "P6.6",
+        "P6.7",
+        "P7.1",
+        "P8.1"
+      ]
+    }
   ],
   "topics": {
     "CC6.1": "Logical access to systems and data",
@@ -17,19 +107,67 @@
     "CC8.1": "Authorizing, testing and approving changes"
   },
   "outside_repo": {
-    "CC1.1": { "topic": "Integrity and ethical values", "evidence": "Code of conduct, signed acknowledgements from staff, and records of how breaches were handled." },
-    "CC1.2": { "topic": "Board oversight", "evidence": "Board or oversight body charter, and minutes showing that security and internal control were reviewed." },
-    "CC1.3": { "topic": "Structure and reporting lines", "evidence": "Organization chart and documented security roles and responsibilities." },
-    "CC1.4": { "topic": "Competent people", "evidence": "Job descriptions, hiring and background check records, and training records for a sample of staff." },
-    "CC1.5": { "topic": "Accountability for control duties", "evidence": "Performance review records and policy acknowledgements showing that people are held to their control responsibilities." },
-    "CC2.1": { "topic": "Quality of information used for control", "evidence": "Descriptions of the data sources that controls rely on, and how their completeness and accuracy are checked." },
-    "CC2.2": { "topic": "Internal communication", "evidence": "Published policies, security awareness communication, and the channel staff use to report concerns." },
-    "CC2.3": { "topic": "Communication with outside parties", "evidence": "Customer-facing commitments (terms, security page, status page) and the process for notifying customers of incidents and changes." },
-    "CC3.1": { "topic": "Objectives for risk assessment", "evidence": "Documented security objectives and service commitments against which risk is assessed." },
-    "CC3.2": { "topic": "Risk identification and analysis", "evidence": "Risk assessment method and the current risk register with owners and ratings." },
-    "CC3.3": { "topic": "Fraud risk", "evidence": "Risk assessment entries that consider fraud, including misuse of privileged access." },
-    "CC3.4": { "topic": "Changes that affect internal control", "evidence": "Records showing that the risk assessment was revisited after significant business, technology or vendor changes." },
-    "CC4.1": { "topic": "Ongoing and separate evaluations", "evidence": "Internal audit reports, control testing results, penetration test reports and continuous monitoring output." },
-    "CC4.2": { "topic": "Reporting control deficiencies", "evidence": "Tracked deficiencies with owners and remediation dates, and evidence that management reviewed them." }
+    "CC1.1": {
+      "topic": "Integrity and ethical values",
+      "evidence": "Code of conduct, signed acknowledgements from staff, and records of how breaches were handled."
+    },
+    "CC1.2": {
+      "topic": "Board oversight",
+      "evidence": "Board or oversight body charter, and minutes showing that security and internal control were reviewed."
+    },
+    "CC1.3": {
+      "topic": "Structure and reporting lines",
+      "evidence": "Organization chart and documented security roles and responsibilities."
+    },
+    "CC1.4": {
+      "topic": "Competent people",
+      "evidence": "Job descriptions, hiring and background check records, and training records for a sample of staff."
+    },
+    "CC1.5": {
+      "topic": "Accountability for control duties",
+      "evidence": "Performance review records and policy acknowledgements showing that people are held to their control responsibilities."
+    },
+    "CC2.1": {
+      "topic": "Quality of information used for control",
+      "evidence": "Descriptions of the data sources that controls rely on, and how their completeness and accuracy are checked."
+    },
+    "CC2.2": {
+      "topic": "Internal communication",
+      "evidence": "Published policies, security awareness communication, and the channel staff use to report concerns."
+    },
+    "CC2.3": {
+      "topic": "Communication with outside parties",
+      "evidence": "Customer-facing commitments (terms, security page, status page) and the process for notifying customers of incidents and changes."
+    },
+    "CC3.1": {
+      "topic": "Objectives for risk assessment",
+      "evidence": "Documented security objectives and service commitments against which risk is assessed."
+    },
+    "CC3.2": {
+      "topic": "Risk identification and analysis",
+      "evidence": "Risk assessment method and the current risk register with owners and ratings."
+    },
+    "CC3.3": {
+      "topic": "Fraud risk",
+      "evidence": "Risk assessment entries that consider fraud, including misuse of privileged access."
+    },
+    "CC3.4": {
+      "topic": "Changes that affect internal control",
+      "evidence": "Records showing that the risk assessment was revisited after significant business, technology or vendor changes."
+    },
+    "CC4.1": {
+      "topic": "Ongoing and separate evaluations",
+      "evidence": "Internal audit reports, control testing results, penetration test reports and continuous monitoring output."
+    },
+    "CC4.2": {
+      "topic": "Reporting control deficiencies",
+      "evidence": "Tracked deficiencies with owners and remediation dates, and evidence that management reviewed them."
+    }
+  },
+  "verification": {
+    "date": "2026-12-13",
+    "identifiers": "Confirmed. All 61 criterion identifiers match two independently maintained public outlines of the 2017 Trust Services Criteria: the intuitem/ciso-assistant-community library soc2-2017.yaml (version 1) and the GRCEngClub/claude-grc-engineering framework files.",
+    "topics_and_notes": "Confirmed against the criteria wording carried in the ciso-assistant library, including the points of focus. Not yet compared with the document as published by the AICPA.",
+    "mappings_basis": "criteria_text"
   }
 }

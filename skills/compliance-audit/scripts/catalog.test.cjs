@@ -29,7 +29,12 @@ test('every check file is well formed', () => {
     }
     assert.ok(Array.isArray(check.signals) && check.signals.length > 0);
     assert.ok(check.provable_from.every((p) => ['repo', 'github_api'].includes(p)));
-    assert.strictEqual(typeof check.mappings_confirmed, 'boolean');
+    for (const [fwId, controls] of Object.entries(check.mappings)) {
+      assert.strictEqual(typeof check.mappings_confirmed[fwId], 'boolean', `${check.id}: mappings_confirmed.${fwId}`);
+      // Every mapping states why the check is evidence for that control.
+      assert.deepStrictEqual(Object.keys(check.mapping_basis[fwId]).sort(), [...controls].sort(), `${check.id}: mapping_basis.${fwId}`);
+      for (const why of Object.values(check.mapping_basis[fwId])) assert.ok(why.length > 30);
+    }
     if (check.applies_when) {
       assert.ok(check.applies_when.any.every((t) => TAGS.includes(t)), `${check.id}: unknown stack tag`);
       assert.ok(check.when_not_applicable, `${check.id}: needs when_not_applicable`);
@@ -59,12 +64,29 @@ test('every mapping names a control that the framework file lists', () => {
   }
 });
 
+// Number of controls per series, as verified against the published outlines
+// (see docs/framework-sources.md). A typo in a framework file fails here.
+const SERIES = {
+  soc2: {
+    CC1: 5, CC2: 3, CC3: 4, CC4: 2, CC5: 3, CC6: 8, CC7: 5, CC8: 1, CC9: 2, A1: 3, C1: 2, PI1: 5,
+    P1: 1, P2: 1, P3: 2, P4: 3, P5: 2, P6: 7, P7: 1, P8: 1,
+  },
+  iso27001_2022: { 'A.5': 37, 'A.6': 8, 'A.7': 14, 'A.8': 34 },
+};
+
 test('framework files are consistent', () => {
   const expected = { soc2: 61, iso27001_2022: 93 };
   for (const fwId of util.FRAMEWORK_IDS) {
     const fw = util.loadFramework(fwId);
     const all = frameworkControls(fw, fw.categories.map((c) => c.id)).map((c) => c.id);
     assert.strictEqual(all.length, expected[fwId]);
+    const series = {};
+    for (const id of all) {
+      const key = id.replace(/\.\d+$/, '');
+      series[key] = (series[key] || 0) + 1;
+    }
+    assert.deepStrictEqual(series, SERIES[fwId], `${fwId}: controls per series`);
+    assert.ok(fw.verification && fw.verification.identifiers.startsWith('Confirmed'), `${fwId}: identifiers must be verified`);
     assert.strictEqual(new Set(all).size, all.length, 'control ids are unique');
     for (const id of [...Object.keys(fw.outside_repo), ...Object.keys(fw.topics)]) assert.ok(all.includes(id), `${fwId}: ${id}`);
     for (const entry of Object.values(fw.outside_repo)) assert.ok(entry.topic && entry.evidence);

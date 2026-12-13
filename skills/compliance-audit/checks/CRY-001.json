@@ -2,7 +2,9 @@
   "id": "CRY-001",
   "title": "Data stores defined in infrastructure code are encrypted at rest",
   "domain": "cryptography",
-  "provable_from": ["repo"],
+  "provable_from": [
+    "repo"
+  ],
   "signals": [
     "Each database, disk, queue, and object store resource in IaC sets encryption at rest",
     "Where the provider encrypts by default, no resource turns it off",
@@ -11,15 +13,58 @@
   "pass_criteria": "Every data store resource declared in the repository's infrastructure code is encrypted at rest: by an explicit setting, or by a provider default that the configuration does not override. List each data store resource you found and the line that settles it.",
   "fail_criteria": "At least one declared data store has encryption at rest switched off or, for a resource type that is unencrypted unless configured, left unset.",
   "inconclusive_when": "Data stores are created by modules whose source is not in the repository, so their settings cannot be read.",
-  "applies_when": { "any": ["terraform"] },
+  "applies_when": {
+    "any": [
+      "terraform"
+    ]
+  },
   "when_not_applicable": "The repository contains no Terraform, so encryption at rest of its data stores cannot be read from source. CloudFormation, Pulumi, and Kubernetes manifests are not covered by this check yet.",
   "collectors": [
-    { "id": "data_stores", "type": "grep", "globs": ["**/*.tf"], "regex": "resource\\s+\"(aws_db_instance|aws_rds_cluster|aws_s3_bucket|aws_ebs_volume|aws_dynamodb_table|aws_efs_file_system|aws_elasticache_replication_group|aws_sqs_queue|aws_redshift_cluster|google_sql_database_instance|google_storage_bucket|google_compute_disk|azurerm_storage_account|azurerm_managed_disk|azurerm_mssql_database|azurerm_postgresql_flexible_server)\"" },
-    { "id": "encryption_settings", "type": "grep", "globs": ["**/*.tf"], "regex": "encrypt|kms|sse_algorithm|cmek|customer_managed_key" },
-    { "id": "modules", "type": "grep", "globs": ["**/*.tf"], "regex": "^\\s*module\\s+\"|^\\s*source\\s*=" }
+    {
+      "id": "data_stores",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "resource\\s+\"(aws_db_instance|aws_rds_cluster|aws_s3_bucket|aws_ebs_volume|aws_dynamodb_table|aws_efs_file_system|aws_elasticache_replication_group|aws_sqs_queue|aws_redshift_cluster|google_sql_database_instance|google_storage_bucket|google_compute_disk|azurerm_storage_account|azurerm_managed_disk|azurerm_mssql_database|azurerm_postgresql_flexible_server)\""
+    },
+    {
+      "id": "encryption_settings",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "encrypt|kms|sse_algorithm|cmek|customer_managed_key"
+    },
+    {
+      "id": "modules",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "^\\s*module\\s+\"|^\\s*source\\s*="
+    }
   ],
-  "mappings": { "soc2": ["CC6.1"], "iso27001_2022": ["A.8.24"] },
-  "mappings_confirmed": false,
+  "mappings": {
+    "soc2": [
+      "CC6.1"
+    ],
+    "iso27001_2022": [
+      "A.8.24"
+    ]
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.1": "The criterion's points of focus include using encryption to protect data at rest and protecting the keys."
+    },
+    "iso27001_2022": {
+      "A.8.24": "Use of cryptography: cryptography, including key management, is applied to protect stored information."
+    }
+  },
   "auditor_note": "An auditor typically asks for the encryption settings of each production data store, as configuration or as a console export, and for how keys are managed.",
   "remediation_hint": "Set encryption at rest explicitly on every data store resource and reference a managed key."
 }

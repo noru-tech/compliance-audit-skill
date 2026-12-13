@@ -8,7 +8,7 @@
   "run": {
     "id": "run-1",
     "created_at": "2026-12-13T11:32:47.786Z",
-    "merged_at": "2026-12-13T11:33:54.097Z",
+    "merged_at": "2026-12-13T12:05:19.145Z",
     "repository": {
       "name": "ledgerly-api",
       "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce",
@@ -59,12 +59,12 @@
     "iso27001_2022": {
       "label": "ISO/IEC 27001:2022 (Annex A)",
       "controls_in_scope": 93,
-      "assessed_from_code": 9,
-      "verified": 3,
-      "failed": 4,
+      "assessed_from_code": 7,
+      "verified": 2,
+      "failed": 3,
       "inconclusive": 2,
       "outside_repo": 22,
-      "not_covered": 62,
+      "not_covered": 64,
       "categories": [
         "organizational",
         "people",
@@ -84,11 +84,22 @@
         ],
         "iso27001_2022": [
           "A.8.5",
-          "A.5.15",
           "A.8.3"
         ]
       },
-      "mappings_confirmed": false,
+      "mapping_basis": {
+        "soc2": {
+          "CC6.1": "The criterion covers logical access security over protected information assets, including identifying and authenticating users before access."
+        },
+        "iso27001_2022": {
+          "A.8.5": "Secure authentication: users are authenticated before they reach the application's data.",
+          "A.8.3": "Information access restriction: access to information through the application is limited to authorized users."
+        }
+      },
+      "mappings_confirmed": {
+        "soc2": true,
+        "iso27001_2022": false
+      },
       "verdict": "failed",
       "decided_by": "reviewer+verifier",
       "rationale": "src/server.js starts the app from createApp() in src/app.js, which mounts four routers. /api/users and /api/invoices are mounted behind requireAuth (src/middleware/auth.js), which returns 401 when the Bearer token is missing or fails jwt.verify, and /health is public by design. /api/admin/reports is mounted with no middleware, and src/routes/admin-reports.js applies none itself, so GET /api/admin/reports/revenue (revenue per organization) and GET /api/admin/reports/customers (id, email, name and org of every user) are reachable without a credential. requireRole is defined in the middleware but never used on any route. Nothing in the tree configures a gateway or proxy that would enforce authentication in front of the service.",
@@ -210,7 +221,19 @@
           "A.8.4"
         ]
       },
-      "mappings_confirmed": false,
+      "mapping_basis": {
+        "soc2": {
+          "CC8.1": "The criterion covers authorizing and approving changes before they are implemented; a required review on the default branch is an approval step for every change."
+        },
+        "iso27001_2022": {
+          "A.8.32": "Change management: changes follow a controlled procedure that includes approval.",
+          "A.8.4": "Access to source code: write access to the default branch is restricted, so that code changes only by a reviewed merge."
+        }
+      },
+      "mappings_confirmed": {
+        "soc2": true,
+        "iso27001_2022": false
+      },
       "verdict": "inconclusive",
       "decided_by": "reviewer",
       "rationale": "The repository holds only supporting signals. CODEOWNERS names @ledgerly/backend for all paths and @ledgerly/platform for /infra/ and /.github/, which covers the application and infrastructure paths, but it only names reviewers and does not make review mandatory. infra/main.tf uses only the hashicorp/aws provider and defines no github_branch_protection or github_repository_ruleset resource, and the GitHub API collector was not requested for this run, so the branch settings of main are not available from either source. Nothing meets the fail criteria either: .github/workflows/ci.yml runs with contents: read and only runs npm ci and npm test, with no push to the default branch.",
@@ -292,7 +315,18 @@
           "A.8.24"
         ]
       },
-      "mappings_confirmed": false,
+      "mapping_basis": {
+        "soc2": {
+          "CC6.1": "The criterion's points of focus include using encryption to protect data at rest and protecting the keys."
+        },
+        "iso27001_2022": {
+          "A.8.24": "Use of cryptography: cryptography, including key management, is applied to protect stored information."
+        }
+      },
+      "mappings_confirmed": {
+        "soc2": true,
+        "iso27001_2022": false
+      },
       "verdict": "verified",
       "decided_by": "reviewer+verifier",
       "rationale": "infra/main.tf is the only infrastructure file in the repository and declares two data stores. aws_db_instance.main sets storage_encrypted = true with kms_key_id = aws_kms_key.data.arn (lines 38-39). aws_s3_bucket.receipts is covered by aws_s3_bucket_server_side_encryption_configuration.receipts, which is bound to that bucket's id and applies sse_algorithm \"aws:kms\" with kms_master_key_id = aws_kms_key.data.arn (lines 50-59). The key is an aws_kms_key resource with rotation enabled, referenced by ARN; no key material is written into the configuration, and the database master password is managed by the provider (manage_master_user_password = true) rather than set inline. No module blocks exist, so no data store settings are hidden outside the repository.",
@@ -469,11 +503,23 @@
           "CC8.1"
         ],
         "iso27001_2022": [
-          "A.8.29",
-          "A.8.25"
+          "A.8.25",
+          "A.8.32"
         ]
       },
-      "mappings_confirmed": false,
+      "mapping_basis": {
+        "soc2": {
+          "CC8.1": "The criterion covers testing changes before they are implemented."
+        },
+        "iso27001_2022": {
+          "A.8.25": "Secure development life cycle: testing is a defined step of the development process for every change.",
+          "A.8.32": "Change management: changes are tested before they are put into use."
+        }
+      },
+      "mappings_confirmed": {
+        "soc2": true,
+        "iso27001_2022": false
+      },
       "verdict": "verified",
       "decided_by": "reviewer+verifier",
       "rationale": "The only CI configuration, .github/workflows/ci.yml, is triggered by pull_request to main (the repository's only branch) and its single job `test` runs `npm ci` then `npm test` with no job- or step-level condition, path filter, continue-on-error or '|| true'. package.json defines `test` as `node --test`, the Node.js built-in runner, which discovers files under test/ and exits non-zero on a failing test, so it is not a placeholder. test/auth.test.js contains three node:test cases with real assertions against createApp() from src/app.js. The workflow delegates to no external script or reusable workflow; the only actions used are checkout and setup-node.",
@@ -622,7 +668,18 @@
           "A.8.8"
         ]
       },
-      "mappings_confirmed": false,
+      "mapping_basis": {
+        "soc2": {
+          "CC7.1": "The criterion covers procedures that identify susceptibility to newly discovered vulnerabilities."
+        },
+        "iso27001_2022": {
+          "A.8.8": "Management of technical vulnerabilities: information about vulnerabilities in components is obtained and acted on."
+        }
+      },
+      "mappings_confirmed": {
+        "soc2": true,
+        "iso27001_2022": false
+      },
       "verdict": "failed",
       "decided_by": "reviewer+verifier",
       "rationale": "The repository uses two package ecosystems: npm (package.json, locked by package-lock.json) and Terraform (infra/main.tf pins the hashicorp/aws provider with the range \"~> 5.80\"). No Dependabot or Renovate configuration exists anywhere in the tree, and the only CI workflow, .github/workflows/ci.yml, runs on pull_request and push only, with the steps `npm ci` and `npm test`: it has no schedule trigger and no dependency audit step. So neither ecosystem is covered by an automated update or advisory mechanism configured in the tree. In addition, the Terraform manifest has no committed .terraform.lock.hcl. The README, CODEOWNERS and workflow do not refer to a mechanism configured elsewhere, so the fail criteria apply rather than the inconclusive condition.",
@@ -1158,11 +1215,9 @@
       {
         "id": "A.5.15",
         "category": "organizational",
-        "topic": "Access control rules",
-        "status": "failed",
-        "checks": [
-          "ACC-001"
-        ],
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
         "evidence_requested": null
       },
       {
@@ -1756,11 +1811,9 @@
       {
         "id": "A.8.29",
         "category": "technological",
-        "topic": "Security testing in development and acceptance",
-        "status": "verified",
-        "checks": [
-          "SDL-001"
-        ],
+        "topic": null,
+        "status": "not_covered",
+        "checks": [],
         "evidence_requested": null
       },
       {
@@ -1785,7 +1838,8 @@
         "topic": "Change management",
         "status": "inconclusive",
         "checks": [
-          "CHG-001"
+          "CHG-001",
+          "SDL-001"
         ],
         "evidence_requested": null
       },

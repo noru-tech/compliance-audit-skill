@@ -2,7 +2,9 @@
   "id": "ACC-001",
   "title": "Every non-public route requires authentication",
   "domain": "access-control",
-  "provable_from": ["repo"],
+  "provable_from": [
+    "repo"
+  ],
   "signals": [
     "An authentication middleware, decorator, dependency, or guard exists and rejects requests without a valid credential",
     "It is applied globally, or to every router and handler that serves non-public data",
@@ -11,14 +13,58 @@
   "pass_criteria": "Every route that the application registers is either covered by an authentication control that rejects unauthenticated requests, or is public by evident design. Trace each mounted router and handler from the application entry point; do not infer coverage from the existence of the middleware.",
   "fail_criteria": "At least one route that serves or changes non-public data is reachable without the authentication control: a router mounted without it, a handler that skips it, or a control that never rejects (for example it calls next() when the token is missing or invalid).",
   "inconclusive_when": "Authentication is enforced outside the repository (an API gateway, a service mesh, an identity-aware proxy) and nothing in the tree shows its configuration, or routes are registered dynamically in a way that cannot be enumerated from source.",
-  "applies_when": { "any": ["web_service"] },
+  "applies_when": {
+    "any": [
+      "web_service"
+    ]
+  },
   "when_not_applicable": "No web framework was detected in the dependency manifests, so there are no routes to check.",
   "collectors": [
-    { "id": "route_registration", "type": "grep", "globs": ["**/*.{js,cjs,mjs,ts}", "**/*.py", "**/*.go"], "regex": "\\b(app|router|api|server|r|mux|e|g)\\.(use|get|post|put|patch|delete|all|route|Handle|HandleFunc|GET|POST|PUT|PATCH|DELETE|Group|include_router|add_api_route)\\(|@(app|router|api)\\.(get|post|put|patch|delete|route)\\(|\\bpath\\(|\\bre_path\\(", "max": 300 },
-    { "id": "auth_controls", "type": "grep", "globs": ["**/*.{js,cjs,mjs,ts}", "**/*.py", "**/*.go"], "regex": "requireAuth|authenticate|isAuthenticated|ensureAuth|verifyToken|jwt\\.verify|passport\\.|login_required|permission_classes|Depends\\(|get_current_user|AuthMiddleware|RequireAuth|Authorization", "max": 300 }
+    {
+      "id": "route_registration",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "\\b(app|router|api|server|r|mux|e|g)\\.(use|get|post|put|patch|delete|all|route|Handle|HandleFunc|GET|POST|PUT|PATCH|DELETE|Group|include_router|add_api_route)\\(|@(app|router|api)\\.(get|post|put|patch|delete|route)\\(|\\bpath\\(|\\bre_path\\(",
+      "max": 300
+    },
+    {
+      "id": "auth_controls",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "requireAuth|authenticate|isAuthenticated|ensureAuth|verifyToken|jwt\\.verify|passport\\.|login_required|permission_classes|Depends\\(|get_current_user|AuthMiddleware|RequireAuth|Authorization",
+      "max": 300
+    }
   ],
-  "mappings": { "soc2": ["CC6.1"], "iso27001_2022": ["A.8.5", "A.5.15", "A.8.3"] },
-  "mappings_confirmed": false,
+  "mappings": {
+    "soc2": [
+      "CC6.1"
+    ],
+    "iso27001_2022": [
+      "A.8.5",
+      "A.8.3"
+    ]
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.1": "The criterion covers logical access security over protected information assets, including identifying and authenticating users before access."
+    },
+    "iso27001_2022": {
+      "A.8.5": "Secure authentication: users are authenticated before they reach the application's data.",
+      "A.8.3": "Information access restriction: access to information through the application is limited to authorized users."
+    }
+  },
   "auditor_note": "An auditor typically asks how access to the application is restricted to authenticated users, then tests a sample of endpoints or reviews a penetration test report that did.",
   "remediation_hint": "Apply the authentication control at the point where routers are mounted, deny by default, and list public routes explicitly."
 }
