@@ -24,7 +24,7 @@ if (res.status !== 0) {
   console.error(res.stderr);
   process.exit(1);
 }
-const doc = JSON.parse(fs.readFileSync(path.join(runDir, 'assessment-results.oscal.json'), 'utf8'));
+const doc = /** @type {any} */ (JSON.parse(fs.readFileSync(path.join(runDir, 'assessment-results.oscal.json'), 'utf8')));
 
 if (!validate(doc)) {
   console.error(JSON.stringify((validate.errors || []).slice(0, 10), null, 2));
@@ -39,5 +39,6 @@ if (validate(broken)) {
   process.exit(1);
 }
 
-const results = doc['assessment-results'].results;
+// validate() is a type guard, so the document is read through a new cast here.
+const results = /** @type {any} */ (doc)['assessment-results'].results;
 console.log(`valid OSCAL 1.1.3 assessment-results: ${results.length} result(s), ${results.reduce((/** @type {number} */ n, /** @type {any} */ r) => n + r.findings.length, 0)} finding(s)`);
