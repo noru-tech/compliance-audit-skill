@@ -6,6 +6,10 @@ All notable changes to this project are documented here. This project adheres to
 
 ## Unreleased
 
+- `merge.cjs --oscal` and `report.cjs --oscal` also write `assessment-results.oscal.json`, an
+  OSCAL 1.1.3 assessment-results document with one result per framework. Off by default. CI
+  validates the output against the NIST schema (`npm run test:oscal`).
+
 ## 0.1.0 — 2026-12-13
 
 First version.

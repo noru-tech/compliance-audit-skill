@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "resolveJsonModule": true
   },
-  "include": ["skills/compliance-audit/scripts/**/*.cjs", "bench/*.cjs"]
+  "include": ["skills/compliance-audit/scripts/**/*.cjs", "bench/*.cjs", "tools/**/*.cjs"]
 }

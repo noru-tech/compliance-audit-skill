@@ -28,6 +28,16 @@ From [docs/framework-sources.md](./docs/framework-sources.md):
 - **No control text.** The repository refers to controls by identifier and describes them in its
   own words. It cannot be used in place of the standards.
 
+## OSCAL output
+
+From [docs/oscal.md](./docs/oscal.md):
+
+- **Not a FedRAMP 20x deliverable.** FedRAMP 20x asks providers for its own JSON documents (the
+  Security Decision Record), which the skill does not write.
+- **Inconclusive controls have no finding** in the OSCAL file, because OSCAL has no state for
+  them, and control identifiers are not linked to an OSCAL catalog.
+- **Import into a GRC product is untested.** The file is validated against the NIST schema only.
+
 ## Benchmark
 
 From [bench/README.md](./bench/README.md), "Limits of these numbers":

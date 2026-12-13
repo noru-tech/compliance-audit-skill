@@ -32,6 +32,8 @@ Limits that a reader of a FedRAMP report from this skill should know:
 
 FedRAMP is reported only when asked for: `plan.cjs --frameworks soc2,iso27001_2022,fedramp_20x`.
 
+The optional OSCAL file is not a FedRAMP 20x deliverable; what the rules ask for instead is in [oscal.md](./oscal.md).
+
 ## Sources
 
 1. `intuitem/ciso-assistant-community`, `backend/library/libraries/soc2-2017.yaml` (version 1) and `iso27001-2022.yaml` (version 21). The SOC 2 file carries the criteria and points of focus. The ISO file carries the outline: identifiers and titles, with the packager's own descriptions.

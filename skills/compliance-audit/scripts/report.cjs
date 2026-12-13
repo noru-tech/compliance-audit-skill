@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 'use strict';
-// report: render findings.json as REPORT.md, coverage.csv and results.sarif.
+// report: render findings.json as REPORT.md, coverage.csv and results.sarif, and with --oscal also
+// as an OSCAL assessment-results document.
 // Pure rendering: it makes no decision about any verdict.
 //
-//   node report.cjs --run <run-dir>
+//   node report.cjs --run <run-dir> [--oscal]
 
 const fs = require('node:fs');
 const path = require('node:path');
 const util = require('./lib/util.cjs');
+const { renderOscal, OSCAL_FILE } = require('./lib/oscal.cjs');
 
 /** @typedef {import('./lib/types').ControlRow} ControlRow */
 /** @typedef {import('./lib/types').Evidence} Evidence */
@@ -338,23 +340,29 @@ function renderSarif(report) {
 /**
  * @param {Report} report
  * @param {string} runDir
+ * @param {{ oscal?: boolean }} [options]
  * @returns {string[]} the names of the files written
  */
-function writeReports(report, runDir) {
+function writeReports(report, runDir, options = {}) {
   fs.writeFileSync(path.join(runDir, 'REPORT.md'), renderMarkdown(report));
   fs.writeFileSync(path.join(runDir, 'coverage.csv'), renderCsv(report));
   util.writeJson(path.join(runDir, 'results.sarif'), renderSarif(report));
-  return ['REPORT.md', 'coverage.csv', 'results.sarif'];
+  const written = ['REPORT.md', 'coverage.csv', 'results.sarif'];
+  if (options.oscal) {
+    util.writeJson(path.join(runDir, OSCAL_FILE), renderOscal(report));
+    written.push(OSCAL_FILE);
+  }
+  return written;
 }
 
 if (require.main === module) {
   try {
-    const args = util.parseArgs(process.argv.slice(2), { run: 'string' });
+    const args = util.parseArgs(process.argv.slice(2), { run: 'string', oscal: 'boolean' });
     if (!args.run) util.fail('--run <run-dir> is required');
     // util.fail exits, but TypeScript does not narrow after a call made through `util.`.
     const runDir = path.resolve(/** @type {string} */ (args.run));
     // Not validated here: report.cjs renders a findings.json that merge.cjs wrote.
-    const written = writeReports(/** @type {Report} */ (util.readJson(path.join(runDir, 'findings.json'))), runDir);
+    const written = writeReports(/** @type {Report} */ (util.readJson(path.join(runDir, 'findings.json'))), runDir, { oscal: args.oscal === true });
     process.stdout.write(`${written.map((f) => path.join(runDir, f)).join('\n')}\n`);
   } catch (err) {
     util.fail(/** @type {Error} */ (err).message);

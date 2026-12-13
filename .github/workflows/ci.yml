@@ -1,7 +1,8 @@
 name: ci
 
 # The scripts use Node.js built-ins only, so the test job has no install step. TypeScript is a
-# development dependency that checks the JSDoc types and is never needed to run the skill.
+# development dependency that checks the JSDoc types and is never needed to run the skill; so is the
+# validator that checks the --oscal output against the NIST schema.
 
 on:
   push:
@@ -47,3 +48,4 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run test:oscal

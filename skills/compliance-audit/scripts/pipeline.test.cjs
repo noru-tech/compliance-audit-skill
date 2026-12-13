@@ -295,3 +295,62 @@ test('FedRAMP 20x is reported only when asked for', () => {
   assert.ok(md.includes('FedRAMP 20x (Key Security Indicators)'));
   assert.ok(!md.includes('Some control mappings are not fully confirmed'));
 });
+
+test('--oscal adds an OSCAL assessment-results file, and only then', () => {
+  const runDir = newRun(['--frameworks', 'soc2,iso27001_2022,fedramp_20x']);
+  writeReviews(runDir, honestReviews());
+  assert.strictEqual(script('verify-plan.cjs', ['--run', runDir]).code, 0);
+  writeVerifications(runDir, {});
+  const file = path.join(runDir, 'assessment-results.oscal.json');
+
+  assert.strictEqual(script('merge.cjs', ['--run', runDir]).code, 0);
+  assert.ok(!fs.existsSync(file), 'no OSCAL file unless asked for');
+
+  const merge = script('merge.cjs', ['--run', runDir, '--oscal']);
+  assert.strictEqual(merge.code, 0, merge.err);
+  const first = fs.readFileSync(file, 'utf8');
+  const report = /** @type {LooseReport} */ (util.readJson(path.join(runDir, 'findings.json')));
+  const ar = /** @type {any} */ (JSON.parse(first))['assessment-results'];
+
+  assert.strictEqual(ar.metadata['oscal-version'], '1.1.3');
+  assert.match(ar.metadata.remarks, /not an audit opinion, an attestation, or a certification/);
+  assert.deepStrictEqual(ar.results.map((/** @type {any} */ r) => r.title.includes('SOC 2') || r.title.includes('27001') || r.title.includes('FedRAMP')), [true, true, true]);
+  assert.strictEqual(ar.results.length, Object.keys(report.controls).length);
+
+  // Every uuid is an RFC 4122 version 5 uuid and no two objects share one.
+  /** @type {string[]} */
+  const uuids = [];
+  JSON.stringify(ar, (key, value) => {
+    if (key === 'uuid') uuids.push(value);
+    return value;
+  });
+  for (const u of uuids) assert.match(u, /^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  assert.strictEqual(new Set(uuids).size, uuids.length);
+
+  Object.keys(report.controls).forEach((framework, i) => {
+    const result = ar.results[i];
+    const byStatus = (/** @type {string} */ s) => report.controls[framework].filter((c) => c.status === s).map((c) => c.id).sort();
+    const state = (/** @type {string} */ s) => result.findings.filter((/** @type {any} */ f) => f.target.status.state === s).map((/** @type {any} */ f) => f.target['target-id']).sort();
+    // A finding exists for a verified or failed control and for nothing else:
+    // OSCAL has no state for "inconclusive", and the skill does not invent one.
+    assert.deepStrictEqual(state('satisfied'), byStatus('verified'), framework);
+    assert.deepStrictEqual(state('not-satisfied'), byStatus('failed'), framework);
+    assert.strictEqual(result.findings.length, byStatus('verified').length + byStatus('failed').length, framework);
+    const observations = new Set(result.observations.map((/** @type {any} */ o) => o.uuid));
+    for (const f of result.findings) {
+      assert.ok(f['related-observations'].length > 0, f.title);
+      for (const o of f['related-observations']) assert.ok(observations.has(o['observation-uuid']), f.title);
+    }
+  });
+
+  // The file points at the evidence; it does not carry source code.
+  const stored = /** @type {any} */ (util.readJson(path.join(runDir, 'findings.json')));
+  const texts = stored.findings.flatMap((/** @type {any} */ f) => f.evidence).map((/** @type {any} */ e) => e.snippet).filter((/** @type {any} */ t) => typeof t === 'string' && t.trim().length > 20);
+  assert.ok(texts.length > 0);
+  for (const text of texts) assert.ok(!first.includes(JSON.stringify(text).slice(1, -1)), 'snippet text in the OSCAL file');
+
+  // Rendering the same findings again gives the same bytes.
+  const again = script('report.cjs', ['--run', runDir, '--oscal']);
+  assert.strictEqual(again.code, 0, again.err);
+  assert.strictEqual(fs.readFileSync(file, 'utf8'), first);
+});

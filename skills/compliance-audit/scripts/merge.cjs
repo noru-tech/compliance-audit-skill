@@ -4,7 +4,9 @@
 // and verifier files, roll the verdicts up to framework controls, and write
 // findings.json, evidence-manifest.json and the reports.
 //
-//   node merge.cjs --run <run-dir> [--allow-incomplete]
+//   node merge.cjs --run <run-dir> [--allow-incomplete] [--oscal]
+//
+// --oscal also writes the results as an OSCAL assessment-results document.
 //
 // Rules (the script applies them; no agent can override them):
 //   - A verdict stands only when its citations match the working tree.
@@ -186,7 +188,7 @@ function buildManifest(plan, findings) {
 }
 
 function main() {
-  const args = util.parseArgs(process.argv.slice(2), { run: 'string', 'allow-incomplete': 'boolean' });
+  const args = util.parseArgs(process.argv.slice(2), { run: 'string', 'allow-incomplete': 'boolean', oscal: 'boolean' });
   if (!args.run) util.fail('--run <run-dir> is required');
   // util.fail exits, but TypeScript does not narrow after a call made through `util.`.
   const runDir = path.resolve(/** @type {string} */ (args.run));
@@ -271,7 +273,7 @@ function main() {
 
   util.writeJson(path.join(runDir, 'findings.json'), report);
   util.writeJson(path.join(runDir, 'evidence-manifest.json'), buildManifest(plan, findings));
-  const written = writeReports(report, runDir);
+  const written = writeReports(report, runDir, { oscal: args.oscal === true });
 
   const tally = (/** @type {Verdict} */ v) => findings.filter((f) => f.verdict === v).length;
   process.stdout.write(

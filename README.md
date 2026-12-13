@@ -29,6 +29,7 @@ The agent runs the skill's scripts, starts a reviewer per check domain and a ver
 | `coverage.csv` | Every control of each framework with its status, for a tracker |
 | `evidence-manifest.json` | Every cited snippet with path, line range, commit, and SHA-256 |
 | `results.sarif` | Failed checks only, for the GitHub Security tab |
+| `assessment-results.oscal.json` | Only with `--oscal`: the control statuses as an OSCAL 1.1.3 assessment-results document, for a GRC tool that reads OSCAL. See [docs/oscal.md](docs/oscal.md) |
 
 A sample report from the benchmark fixture is in [`docs/sample-run/REPORT.md`](docs/sample-run/REPORT.md).
 

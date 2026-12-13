@@ -73,6 +73,8 @@ The run directory then holds:
 | `evidence-manifest.json` | Every citation with path, lines, commit, and SHA-256 |
 | `results.sarif` | Failed checks only |
 
+If the user asked for OSCAL, add `--oscal` to the `merge.cjs` command. It also writes `assessment-results.oscal.json`, an OSCAL 1.1.3 assessment-results document. Do not add it unasked, and do not describe the file as a FedRAMP deliverable. `report.cjs --run <run-dir> --oscal` adds the file to a finished run.
+
 ## Reporting to the user
 
 Give the path of `REPORT.md`, the count of each verdict, and the failed checks by id and title. State that the result is a readiness signal, not an audit opinion or a certification. Do not add verdicts, scores, or grades of your own, and do not restate an `inconclusive` verdict as a pass or a failure.
