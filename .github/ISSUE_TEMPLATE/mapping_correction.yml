@@ -1,0 +1,57 @@
+name: Mapping correction
+description: A check is mapped to a control it does not give evidence for, or a mapping is missing
+labels: [mapping]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Refer to controls by identifier and describe them in your own words. Do not paste text from
+        ISO/IEC 27001, the AICPA Trust Services Criteria or another copyrighted standard.
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Framework
+      options:
+        - SOC 2
+        - ISO/IEC 27001:2022
+        - FedRAMP 20x
+    validations:
+      required: true
+  - type: input
+    id: check
+    attributes:
+      label: Check id
+      placeholder: CRY-003
+    validations:
+      required: true
+  - type: input
+    id: control
+    attributes:
+      label: Control identifier
+      placeholder: A.8.24
+    validations:
+      required: true
+  - type: dropdown
+    id: change
+    attributes:
+      label: Proposed change
+      options:
+        - remove the mapping
+        - add the mapping
+        - move the control to or from the outside-repository list
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why
+      description: What the control asks for, in your own words, and why passing the check is or is not evidence for it.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source you compared it with
+      description: The document and section. A title and a section number are enough.
+    validations:
+      required: true

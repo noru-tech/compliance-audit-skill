@@ -1,0 +1,27 @@
+# The skill has no runtime dependencies. Two things are watched: the GitHub Actions the workflows
+# pin by commit SHA, and the development dependencies in the root package.json (TypeScript and the
+# Node type definitions, used only by `npm run typecheck`).
+#
+# The manifests under bench/fixtures/ look like dependencies but belong to nothing that runs. They
+# are part of the benchmark fixtures, some of their gaps are planted on purpose, and the expected
+# verdicts in bench/ground-truth/ describe them as they are. No directory under bench/ is listed
+# here, and a pull request that updates one should be closed.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    # The CodeQL sub-actions ship together and must move together.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action/*"
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore

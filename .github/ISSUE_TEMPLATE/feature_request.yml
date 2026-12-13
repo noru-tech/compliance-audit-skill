@@ -1,0 +1,28 @@
+name: Feature request
+description: A change to the pipeline, the report or the install, other than a new check
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Read the ground rules in CONTRIBUTING.md first: no dependencies, no account or telemetry,
+        read-only on the audited repository, no scores or grades, and no wording that suggests an
+        audit opinion.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can you not do today, or what is done badly? Who does it and when?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How would it be tested?
+      description: Every claim gets a test. Which check would prove it works, and fail when it does not?

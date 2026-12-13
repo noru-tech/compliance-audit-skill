@@ -1,0 +1,35 @@
+name: Check proposal
+description: Something a repository's code can prove that no check covers yet
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        A check must be provable from files in a repository, with lines to cite. Wrapping the
+        output of a scanner with control identifiers, questionnaires and anything the user has to
+        attest to are out of scope; see "Ground rules" in CONTRIBUTING.md.
+  - type: textarea
+    id: proves
+    attributes:
+      label: What would the check prove?
+      description: One sentence, about the code.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What does passing and failing evidence look like?
+      description: The kind of file and line a reviewer would cite for `verified` and for `failed`, and when the honest answer is `inconclusive`.
+    validations:
+      required: true
+  - type: input
+    id: controls
+    attributes:
+      label: Controls it would give evidence for
+      description: Identifiers only.
+      placeholder: CC6.1, A.8.3, KSI-IAM-ELP
+  - type: textarea
+    id: test
+    attributes:
+      label: How would it be tested?
+      description: Which fixture would get a planted gap for it, and which stacks it applies to.

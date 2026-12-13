@@ -1,0 +1,72 @@
+name: Bug report
+description: A wrong verdict, a script error, or a citation that was accepted when it should have been rejected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This repository and its issues are public. Never paste a credential or a report from a real
+        organization's repository. Reproduce against `bench/fixtures/` or a synthetic repository,
+        or redact before pasting.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - a check (wrong verdict)
+        - a control mapping
+        - scripts (plan, collect, verify-plan, merge, report, validate)
+        - reviewer or verifier instructions
+        - benchmark
+        - install or plugin manifest
+        - other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The version in the report's scope table, or the commit you installed.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent
+      description: The coding agent that ran the skill, and its version.
+      placeholder: Claude Code 2.1
+    validations:
+      required: true
+  - type: input
+    id: check
+    attributes:
+      label: Check id
+      description: If this is about one check, its id.
+      placeholder: ACC-002
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: The verdict and its cited evidence, or the script's exit code and output. Redact anything identifying.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: A few synthetic files that show the problem, if you can.
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Public-repository check
+      options:
+        - label: This issue contains no credential, customer identifier or report from a real organization.
+          required: true

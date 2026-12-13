@@ -1,0 +1,31 @@
+# compliance-audit
+
+> A coding-agent skill that audits a repository against SOC 2, ISO/IEC 27001:2022 and, on request, the FedRAMP 20x Key Security Indicators, and reports what the code itself proves. The report is a readiness signal, not an audit opinion, an attestation or a certification.
+
+Every verdict cites files and lines. A script checks each citation against the working tree and rejects what does not match, and a second agent that took no part in the review tries to disprove each verdict. There are four verdicts: `verified`, `failed`, `inconclusive` and `outside_repo` (the control cannot be proven from source; it is listed with the evidence an auditor would ask for and never counts as a failure). There are no scores or grades. The scripts are Node.js 18+ with no dependencies, need no account, send no telemetry and write nothing into the audited repository. MIT licensed.
+
+Install as an Agent Skill:
+
+```bash
+npx skills add https://github.com/noru-tech/compliance-audit-skill --skill compliance-audit
+```
+
+Or as a Claude Code plugin:
+
+```text
+/plugin marketplace add noru-tech/compliance-audit-skill
+/plugin install compliance-audit@compliance-audit
+```
+
+Then ask the agent: `run a compliance audit of this repository`. Output goes to `~/compliance-audit/<repo>/run-<N>/`: `REPORT.md`, `findings.json`, `coverage.csv`, `evidence-manifest.json`, `results.sarif`.
+
+## Docs
+
+- [README](https://github.com/noru-tech/compliance-audit-skill/blob/main/README.md): what it does, the checks table, install
+- [Skill entry point](https://github.com/noru-tech/compliance-audit-skill/blob/main/skills/compliance-audit/SKILL.md)
+- [Full audit procedure](https://github.com/noru-tech/compliance-audit-skill/blob/main/skills/compliance-audit/FULL-AUDIT.md)
+- [Framework sources and limits](https://github.com/noru-tech/compliance-audit-skill/blob/main/docs/framework-sources.md)
+- [Benchmark method and results](https://github.com/noru-tech/compliance-audit-skill/blob/main/bench/README.md)
+- [Sample report](https://github.com/noru-tech/compliance-audit-skill/blob/main/docs/sample-run/REPORT.md)
+- [Known limitations](https://github.com/noru-tech/compliance-audit-skill/blob/main/KNOWN-LIMITATIONS.md)
+- [Security policy and threat model](https://github.com/noru-tech/compliance-audit-skill/blob/main/SECURITY.md)

@@ -1,0 +1,49 @@
+# Known limitations
+
+A short index of what this skill does not do, or does not yet prove. Each entry summarizes a
+statement made in full in the linked document.
+
+## What a report is
+
+- **A readiness signal, not an audit opinion, an attestation or a certification.** Only an
+  independent auditor can conclude that a control is met. See the scope statement at the top of
+  every `REPORT.md`.
+- **A verdict covers what its check looks at.** A control marked verified can still have
+  requirements that no check covers, or that only evidence outside the repository can show.
+- **One repository at a time.** Controls implemented in another repository, in a cloud console or
+  in a vendor's product are not seen. The check is reported as inconclusive, not as failed.
+
+## Frameworks
+
+From [docs/framework-sources.md](./docs/framework-sources.md):
+
+- **SOC 2:** the mappings were written against the criteria identifiers and have not been
+  confirmed by a person against the AICPA document, which needs an account to download.
+  [docs/soc2-confirmation-checklist.md](./docs/soc2-confirmation-checklist.md) is the list to
+  check.
+- **ISO/IEC 27001:2022:** the mappings are confirmed against the titles of the Annex A controls,
+  not against the text of the standard.
+- **FedRAMP 20x:** only the Key Security Indicators are covered, 7 of the 46 have no check yet,
+  and a report says nothing about FedRAMP authorization.
+- **No control text.** The repository refers to controls by identifier and describes them in its
+  own words. It cannot be used in place of the standards.
+
+## Benchmark
+
+From [bench/README.md](./bench/README.md), "Limits of these numbers":
+
+- The fixtures are small (15 to 40 files) and were written by the authors of the checks. Recall on
+  a large repository with gaps nobody planted will be lower.
+- Six runs are a small sample, and all of them used one model through one agent.
+
+## Not built or not tested yet
+
+- **Diff review for CI** (GitHub Actions and GitLab CI, one agent, no prompts) is not built.
+- **The GitHub API collector** has unit tests but has not been run against a live repository, so
+  the checks that need repository settings (branch protection, required reviews) are inconclusive
+  in every published run.
+- **Agents other than Claude Code** are untested. The skill needs an agent that can start
+  sub-agents.
+- **`npx skills add`** has not been tested against this repository.
+- **Cost** is not small: a full audit starts about 10 reviewers and one verifier per verdict. See
+  "Cost" in [bench/README.md](./bench/README.md).

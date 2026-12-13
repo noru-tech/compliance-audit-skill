@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: If you use or reference this skill, its check catalog or its benchmark, please cite it as below.
+title: "compliance-audit: an agent skill that reports what a repository's code proves about SOC 2, ISO/IEC 27001:2022 and FedRAMP 20x controls"
+abstract: >-
+  A coding-agent skill that audits a repository against SOC 2, ISO/IEC 27001:2022 and the
+  FedRAMP 20x Key Security Indicators. Every verdict cites files and lines, a script checks each
+  citation against the working tree, and a second agent tries to disprove the verdict before it
+  is reported. The repository holds the skill, a catalog of 40 checks mapped to control
+  identifiers, and a benchmark of three fixture repositories with planted gaps and expected
+  verdicts. The report is a readiness signal, not an audit opinion.
+type: software
+authors:
+  - name: Noru
+    website: https://noru.tech
+repository-code: https://github.com/noru-tech/compliance-audit-skill
+url: https://github.com/noru-tech/compliance-audit-skill
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-13"
+keywords:
+  - compliance
+  - SOC 2
+  - ISO/IEC 27001
+  - FedRAMP 20x
+  - audit readiness
+  - evidence
+  - agent skill
+  - benchmark

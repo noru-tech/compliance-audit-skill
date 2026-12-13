@@ -1,0 +1,27 @@
+{
+  "title": "compliance-audit: an agent skill that reports what a repository's code proves about SOC 2, ISO/IEC 27001:2022 and FedRAMP 20x controls",
+  "upload_type": "software",
+  "description": "<p>A coding-agent skill that audits a repository against SOC 2, ISO/IEC 27001:2022 and the FedRAMP 20x Key Security Indicators. Every verdict cites files and lines, a script checks each citation against the working tree, and a second agent tries to disprove the verdict before it is reported. This archive holds the skill, a catalog of 40 checks mapped to control identifiers, and a benchmark (<code>bench/</code>): three fixture repositories with planted gaps, the expected verdict for every check, a scoring script and the verdicts of the published runs. The report is a readiness signal, not an audit opinion.</p>",
+  "creators": [
+    {
+      "name": "Noru"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "compliance",
+    "SOC 2",
+    "ISO/IEC 27001",
+    "FedRAMP 20x",
+    "audit readiness",
+    "agent skill",
+    "benchmark"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/noru-tech/compliance-audit-skill",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}
