@@ -1,0 +1,62 @@
+{
+  "id": "BCK-003",
+  "title": "Production data stores are redundant across zones",
+  "domain": "backup-recovery",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Databases are deployed across more than one availability zone or with a standby",
+    "Stateless workloads run more than one instance across zones",
+    "The redundancy is declared in infrastructure code"
+  ],
+  "pass_criteria": "Every production database declared in the infrastructure code is deployed with a standby or across zones (multi-AZ, regional availability, zone redundancy, or a replicated cluster).",
+  "fail_criteria": "A production database is declared as a single instance in a single zone, with the redundancy setting off or unset where the default is off.",
+  "inconclusive_when": "The tree declares no database, or the declared database is evidently not production.",
+  "applies_when": {
+    "any": [
+      "terraform"
+    ]
+  },
+  "when_not_applicable": "The repository contains no Terraform, so this setting cannot be read from source. CloudFormation, Pulumi, and Kubernetes manifests are not covered by this check yet.",
+  "collectors": [
+    {
+      "id": "redundancy",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "multi_az|availability_type|zone_redundant|high_availability|availability_zones|replica|aws_rds_cluster_instance|num_cache_clusters|automatic_failover_enabled|min_size|desired_count|replicas"
+    },
+    {
+      "id": "databases",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "resource\\s+\\\"(aws_db_instance|aws_rds_cluster|google_sql_database_instance|azurerm_postgresql_flexible_server|azurerm_mssql_database|aws_elasticache_replication_group)\\\""
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "A1.2"
+    ],
+    "iso27001_2022": [
+      "A.8.14"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "A1.2": "The criterion covers recovery infrastructure and environmental protections that keep the system available."
+    },
+    "iso27001_2022": {
+      "A.8.14": "Redundancy of information processing facilities: facilities have enough redundancy to meet availability needs."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for the availability design of production data stores and the recovery objectives it is meant to meet.",
+  "remediation_hint": "Deploy production databases with a standby in a second zone."
+}

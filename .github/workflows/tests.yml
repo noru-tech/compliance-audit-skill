@@ -30,3 +30,19 @@ jobs:
           node-version: ${{ matrix.node }}
       # The scripts have no dependencies: there is no install step.
       - run: node --test skills/compliance-audit/scripts/*.test.cjs
+
+  typecheck:
+    name: typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # TypeScript is a development dependency only: it checks the JSDoc types
+      # of the scripts and is never needed to run the skill.
+      - run: npm ci
+      - run: npm run typecheck

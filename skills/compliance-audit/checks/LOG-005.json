@@ -1,0 +1,54 @@
+{
+  "id": "LOG-005",
+  "title": "Log retention is defined",
+  "domain": "logging-monitoring",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Log groups, buckets, or sinks in infrastructure code set a retention period",
+    "The period is long enough to investigate incidents (commonly 90 days or more)",
+    "No log destination is left at a provider default that deletes early or never"
+  ],
+  "pass_criteria": "Every log destination declared in the infrastructure code sets an explicit retention period.",
+  "fail_criteria": "A log destination is declared with no retention period, or with one shorter than 30 days.",
+  "inconclusive_when": "The tree declares no log destination (logs are shipped by a platform or agent configured elsewhere).",
+  "applies_when": {
+    "any": [
+      "terraform"
+    ]
+  },
+  "when_not_applicable": "The repository contains no Terraform, so this setting cannot be read from source. CloudFormation, Pulumi, and Kubernetes manifests are not covered by this check yet.",
+  "collectors": [
+    {
+      "id": "log_destinations",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "aws_cloudwatch_log_group|retention_in_days|google_logging_project_(sink|bucket_config)|retention_days|azurerm_log_analytics_workspace|lifecycle_rule|expiration"
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC7.2"
+    ],
+    "iso27001_2022": [
+      "A.8.15"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC7.2": "The criterion covers analysing anomalies to determine whether they are security events; that analysis needs logs kept long enough."
+    },
+    "iso27001_2022": {
+      "A.8.15": "Logging: logs are stored and kept for a defined period."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for the log retention policy and for the settings that implement it.",
+  "remediation_hint": "Set an explicit retention period on every log destination."
+}

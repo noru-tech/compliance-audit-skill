@@ -1,0 +1,66 @@
+{
+  "id": "CHG-002",
+  "title": "Merges to the default branch require passing CI checks",
+  "domain": "change-management",
+  "provable_from": [
+    "repo",
+    "github_api"
+  ],
+  "signals": [
+    "Branch protection or a ruleset on the default branch lists required status checks (GitHub API, or a repository-settings resource in IaC)",
+    "The required checks are jobs that exist in the CI configuration",
+    "Administrators are not exempt, or the exemption is evident and narrow"
+  ],
+  "pass_criteria": "Evidence shows that a change cannot be merged into the default branch while required CI checks fail or have not run: a branch protection or ruleset response from the GitHub API that lists required status checks, or an IaC resource that manages the same setting for this repository. A CI workflow alone is not sufficient, because a failing check that is not required does not block a merge.",
+  "fail_criteria": "Evidence shows that checks are not required: the GitHub API reports no required status checks and no ruleset with them on the default branch, or an IaC resource leaves them empty, or the repository has no CI configuration at all.",
+  "inconclusive_when": "CI exists but the branch settings are not available from the GitHub API or from IaC.",
+  "collectors": [
+    {
+      "id": "ci_config",
+      "type": "files",
+      "globs": [
+        ".github/workflows/*.{yml,yaml}",
+        ".gitlab-ci.yml",
+        ".circleci/config.yml",
+        "Jenkinsfile",
+        "azure-pipelines.yml",
+        "bitbucket-pipelines.yml"
+      ]
+    },
+    {
+      "id": "repo_settings_iac",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "required_status_checks|github_branch_protection|github_repository_ruleset"
+    },
+    {
+      "id": "branch_protection",
+      "type": "github_api",
+      "name": "branch_protection"
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC8.1"
+    ],
+    "iso27001_2022": [
+      "A.8.32"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC8.1": "The criterion covers testing and approving changes before they are implemented; a required check makes the test result a condition of the merge."
+    },
+    "iso27001_2022": {
+      "A.8.32": "Change management: changes pass defined tests before they are put into use."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically samples merged changes and asks for the check results at the time of merge, and for the branch protection settings that make them mandatory.",
+  "remediation_hint": "Mark the CI jobs as required status checks on the default branch through branch protection or a ruleset."
+}

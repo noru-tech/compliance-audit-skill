@@ -1,0 +1,70 @@
+{
+  "id": "CRY-004",
+  "title": "No weak cryptographic algorithms are used for security purposes",
+  "domain": "cryptography",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Hashing for integrity or security uses SHA-256 or stronger",
+    "Encryption uses an authenticated mode with a random IV or nonce",
+    "Security tokens come from a cryptographic random source"
+  ],
+  "pass_criteria": "Wherever the code uses cryptography for a security purpose (protecting data, signing, generating tokens or identifiers that must not be guessed), it uses current algorithms: SHA-2 or SHA-3, AES-GCM or ChaCha20-Poly1305 or an equivalent authenticated mode, and a cryptographic random source. If the code uses none, say so and cite the dependency manifest.",
+  "fail_criteria": "The code uses MD5 or SHA-1 for a security purpose, DES, 3DES, RC4 or ECB mode, a fixed or reused IV, or a non-cryptographic random source (Math.random, random.random, math/rand) for a token, key, or secret.",
+  "inconclusive_when": "A weak primitive is used and the purpose cannot be told from the code (for example MD5 that may be a cache key or an ETag).",
+  "applies_when": {
+    "any": [
+      "node",
+      "python",
+      "go"
+    ]
+  },
+  "when_not_applicable": "No supported application stack (Node.js, Python, Go) was detected.",
+  "collectors": [
+    {
+      "id": "weak_primitives",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "md5|sha1|\\bdes\\b|3des|des-ede|rc4|ecb|createCipher\\(|Math\\.random\\(|random\\.(random|randint|choice)\\(|math/rand|rand\\.(Intn|Int)\\(",
+      "max": 150
+    },
+    {
+      "id": "crypto_use",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "crypto\\.|createCipheriv|createHash|createHmac|randomBytes|randomUUID|secrets\\.|hashlib|cryptography\\.|Fernet|crypto/(aes|cipher|rand|sha256)|nacl|jose|jwt",
+      "max": 150
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC6.1"
+    ],
+    "iso27001_2022": [
+      "A.8.24"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.1": "The criterion's points of focus include using encryption to protect data; a weak algorithm does not provide that protection."
+    },
+    "iso27001_2022": {
+      "A.8.24": "Use of cryptography: algorithms and their use follow rules that provide effective protection."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for the cryptography policy and the list of algorithms in use.",
+  "remediation_hint": "Replace the weak primitive with a current algorithm and a cryptographic random source."
+}

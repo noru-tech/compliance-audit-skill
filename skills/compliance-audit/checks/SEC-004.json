@@ -1,0 +1,71 @@
+{
+  "id": "SEC-004",
+  "title": "CI and infrastructure code take secrets from protected variables",
+  "domain": "secrets",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "CI workflows reference secrets through the CI system's secret store",
+    "Infrastructure variables that carry secrets are marked sensitive and have no default value",
+    "Workflows do not print secrets or pass them to steps triggered by untrusted forks"
+  ],
+  "pass_criteria": "Every credential that CI workflows and infrastructure code use is a reference to the CI secret store, an OIDC role, or a sensitive variable without a default; none is written inline.",
+  "fail_criteria": "A CI file or infrastructure file carries an inline credential, a secret variable has a real default value, or a workflow that runs on untrusted input (pull_request_target with a checkout of the fork) exposes secrets.",
+  "inconclusive_when": "The workflows call reusable workflows or scripts outside the repository, so what happens to the secrets cannot be read.",
+  "applies_when": {
+    "any": [
+      "github_actions",
+      "gitlab_ci",
+      "terraform"
+    ]
+  },
+  "when_not_applicable": "The repository has no CI configuration and no Terraform, so there is nothing for this check to read.",
+  "collectors": [
+    {
+      "id": "ci_secret_use",
+      "type": "grep",
+      "globs": [
+        ".github/workflows/*.{yml,yaml}",
+        ".gitlab-ci.yml",
+        ".circleci/config.yml",
+        "Jenkinsfile",
+        "azure-pipelines.yml",
+        "bitbucket-pipelines.yml"
+      ],
+      "regex": "secrets\\.|\\$\\{\\{\\s*secrets|id-token|pull_request_target|password:|token:|api[_-]?key:|AWS_SECRET_ACCESS_KEY|echo .*(SECRET|TOKEN|PASSWORD)",
+      "max": 150
+    },
+    {
+      "id": "tf_secret_vars",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "sensitive\\s*=|variable\\s+\\\".*(password|secret|token|key).*\\\"|password\\s*=|secret\\s*=|token\\s*=|default\\s*=\\s*\\\"",
+      "max": 150
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC6.1"
+    ],
+    "iso27001_2022": [
+      "A.5.17"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.1": "The criterion's points of focus include managing credentials for infrastructure and software."
+    },
+    "iso27001_2022": {
+      "A.5.17": "Authentication information: secrets used by automation are stored and passed through a protected mechanism."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks who can read pipeline secrets and how the pipeline authenticates to the cloud provider.",
+  "remediation_hint": "Reference CI secrets from the CI secret store or use OIDC, and mark secret variables in infrastructure code as sensitive without defaults."
+}

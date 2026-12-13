@@ -1,0 +1,72 @@
+{
+  "id": "CRY-002",
+  "title": "Inbound traffic is served over TLS",
+  "domain": "cryptography",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Load balancer, gateway, CDN, or ingress resources in infrastructure code listen on HTTPS with a current TLS policy",
+    "Plain HTTP listeners redirect to HTTPS or do not exist",
+    "The application sets HSTS or trusts a proxy that terminates TLS"
+  ],
+  "pass_criteria": "The tree shows that every public entry point defined in infrastructure code accepts traffic only over TLS (HTTPS listeners with a TLS 1.2 or later policy, HTTP redirected or absent), or the application itself terminates TLS for every listener.",
+  "fail_criteria": "A public entry point defined in the tree serves the application over plain HTTP without redirect, or pins a TLS policy older than 1.2.",
+  "inconclusive_when": "The tree does not define the public entry point (no load balancer, gateway, ingress, or TLS listener), so where and how TLS terminates cannot be read. An application that listens on plain HTTP behind an undefined proxy is this case, not a failure.",
+  "applies_when": {
+    "any": [
+      "web_service",
+      "terraform"
+    ]
+  },
+  "when_not_applicable": "No web service and no Terraform were detected, so there is no entry point for this check to read.",
+  "collectors": [
+    {
+      "id": "listeners",
+      "type": "grep",
+      "globs": [
+        "**/*.tf",
+        "**/*.{yml,yaml}"
+      ],
+      "regex": "aws_lb_listener|aws_alb_listener|ssl_policy|protocol\\s*=\\s*\\\"(HTTP|HTTPS|TLS)\\\"|redirect|viewer_protocol_policy|minimum_protocol_version|min_tls_version|https_only|google_compute_(target_https_proxy|ssl_policy)|ingress|tls:|cert-manager|aws_api_gateway|aws_apigatewayv2",
+      "max": 150
+    },
+    {
+      "id": "app_tls",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "https\\.createServer|createSecureServer|ListenAndServeTLS|ssl_context|ssl_certfile|hsts|Strict-Transport-Security|helmet|SECURE_SSL_REDIRECT|SECURE_HSTS|trust proxy|\\.listen\\(",
+      "max": 100
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC6.7",
+      "CC6.6"
+    ],
+    "iso27001_2022": [
+      "A.8.24",
+      "A.8.20"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.7": "The criterion covers protecting information during transmission.",
+      "CC6.6": "The criterion covers logical access security measures at the system boundary."
+    },
+    "iso27001_2022": {
+      "A.8.24": "Use of cryptography: information in transit is protected by encryption.",
+      "A.8.20": "Networks security: information in networks is protected."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for the TLS configuration of each public endpoint, often as a scan report.",
+  "remediation_hint": "Serve every public endpoint over HTTPS with a TLS 1.2 or later policy and redirect plain HTTP."
+}

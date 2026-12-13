@@ -4,8 +4,15 @@
   "private": true,
   "description": "A coding-agent skill that reports what a repository's code proves about SOC 2 and ISO/IEC 27001:2022 controls",
   "license": "MIT",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "test": "node --test skills/compliance-audit/scripts/*.test.cjs"
+    "test": "node --test skills/compliance-audit/scripts/*.test.cjs",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@types/node": "18.19.130",
+    "typescript": "7.0.2"
   }
 }

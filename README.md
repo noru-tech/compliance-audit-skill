@@ -4,7 +4,7 @@ A coding-agent skill that audits a repository against SOC 2 and ISO/IEC 27001:20
 
 > **The report is a readiness signal. It is not an audit opinion, an attestation, or a certification.** Only an independent auditor can conclude that a control is met.
 
-**Status: early.** The pipeline runs end to end with 5 checks and one benchmark fixture. The catalog (about 40 checks), the benchmark numbers, and the CI mode are not done yet. See [Roadmap](#roadmap).
+**Status: early.** The pipeline runs end to end with 40 checks and one benchmark fixture. The benchmark numbers and the CI mode are not done yet. See [Roadmap](#roadmap).
 
 ## What you get
 
@@ -58,7 +58,7 @@ Three rules are enforced by code, and no agent can override them:
 
 ## Install
 
-Needs Node.js 18 or later, git, and a coding agent that can start sub-agents. The scripts have no dependencies.
+Needs Node.js 18 or later, git, and a coding agent that can start sub-agents. The scripts have no dependencies; TypeScript is used only in development, to check their types.
 
 ```bash
 npx skills add https://github.com/noru-tech/compliance-audit-skill --skill compliance-audit
@@ -83,13 +83,62 @@ The skill follows the [Agent Skills](https://agentskills.io/specification) forma
 
 A check is one JSON file in [`skills/compliance-audit/checks/`](skills/compliance-audit/checks). It states the signals to look for, what counts as a pass and as a failure, which collectors gather candidates, and which controls it maps to. Adding a check does not touch the scripts.
 
+<!-- checks:start -->
 | Check | What it checks | SOC 2 | ISO/IEC 27001:2022 |
 |---|---|---|---|
+| **Change management** | | | |
 | CHG-001 | Changes to the default branch require review before merge | CC8.1 | A.8.32, A.8.4 |
+| CHG-002 | Merges to the default branch require passing CI checks | CC8.1 | A.8.32 |
+| CHG-003 | Production deployments run from the CI/CD pipeline | CC8.1 | A.8.32 |
+| **Secure development** | | | |
 | SDL-001 | Automated tests run in CI on every proposed change | CC8.1 | A.8.25, A.8.32 |
+| SDL-002 | Static security analysis runs in CI | CC8.1 | A.8.29, A.8.28 |
+| SDL-003 | Production and non-production environments are separate | CC8.1 | A.8.31 |
+| SDL-004 | Request input is validated at the API boundary | PI1.2 | A.8.28, A.8.26 |
+| SDL-005 | Database queries are parameterized | - | A.8.28 |
+| **Access control in the application** | | | |
 | ACC-001 | Every non-public route requires authentication | CC6.1 | A.8.5, A.8.3 |
-| VUL-001 | Dependency updates are automated and versions are locked | CC7.1 | A.8.8 |
+| ACC-002 | Privileged routes enforce authorization | CC6.3, CC6.1 | A.8.3, A.8.2 |
+| ACC-003 | Passwords are stored with an adaptive hash | CC6.1 | A.8.5, A.5.17 |
+| ACC-004 | Sessions and tokens are verified and expire | CC6.1 | A.8.5 |
+| ACC-005 | Authentication endpoints are protected against brute force | CC6.1, CC6.6 | A.8.5 |
+| **Secrets** | | | |
+| SEC-001 | No credentials are hardcoded in the tree | CC6.1 | A.5.17, A.8.4 |
+| SEC-002 | Secrets are supplied from a secret store at run time | CC6.1 | A.5.17, A.8.24 |
+| SEC-003 | Secret scanning guards the repository | CC6.1 | A.8.12, A.5.17 |
+| SEC-004 | CI and infrastructure code take secrets from protected variables | CC6.1 | A.5.17 |
+| **Cryptography** | | | |
 | CRY-001 | Data stores defined in infrastructure code are encrypted at rest | CC6.1 | A.8.24 |
+| CRY-002 | Inbound traffic is served over TLS | CC6.7, CC6.6 | A.8.24, A.8.20 |
+| CRY-003 | Connections to data stores and services verify TLS | CC6.7 | A.8.24 |
+| CRY-004 | No weak cryptographic algorithms are used for security purposes | CC6.1 | A.8.24 |
+| CRY-005 | Encryption keys are managed and rotated | CC6.1 | A.8.24 |
+| **Logging and monitoring** | | | |
+| LOG-001 | Security-relevant actions are recorded in an audit log | CC7.2 | A.8.15 |
+| LOG-002 | Logs do not contain secrets or request credentials | C1.1 | A.8.15, A.8.11 |
+| LOG-003 | Cloud audit logging is enabled in infrastructure code | CC7.2 | A.8.15 |
+| LOG-004 | Alerts are defined for security and availability signals | CC7.2 | A.8.16 |
+| LOG-005 | Log retention is defined | CC7.2 | A.8.15 |
+| **Vulnerability management** | | | |
+| VUL-001 | Dependency updates are automated and versions are locked | CC7.1 | A.8.8 |
+| VUL-002 | Container images are pinned and scanned | CC7.1 | A.8.8 |
+| VUL-003 | Infrastructure code is scanned for misconfiguration | CC7.1 | A.8.9, A.8.8 |
+| **Infrastructure configuration** | | | |
+| INF-001 | IAM policies in infrastructure code follow least privilege | CC6.3, CC6.1 | A.8.2, A.8.3 |
+| INF-002 | Object storage is not publicly accessible | CC6.1, CC6.6 | A.8.3 |
+| INF-003 | Network access to data stores and administration ports is restricted | CC6.6, CC6.1 | A.8.20, A.8.22 |
+| INF-004 | Infrastructure state is stored remotely, encrypted and locked | CC6.1 | A.8.9 |
+| **Backup and recovery** | | | |
+| BCK-001 | Databases have automated backups with a retention period | A1.2 | A.8.13 |
+| BCK-002 | Stored objects are protected against accidental deletion | A1.2 | A.8.13 |
+| BCK-003 | Production data stores are redundant across zones | A1.2 | A.8.14 |
+| **Data lifecycle** | | | |
+| DAT-001 | A deletion path exists for user data | C1.2, P4.3 | A.8.10 |
+| DAT-002 | Retention limits are enforced on stored data | C1.2, P4.2 | A.8.10 |
+| DAT-003 | Non-production environments do not use production data | CC8.1 | A.8.33, A.8.11 |
+<!-- checks:end -->
+
+Criteria outside the Security category (A1, C1, PI1, P) appear in a report only when that SOC 2 category is selected.
 
 Each check file states, per mapped control, why the check is evidence for it (`mapping_basis`). How the control identifiers and mappings were verified, and what has not been verified, is in [`docs/framework-sources.md`](docs/framework-sources.md).
 
@@ -103,13 +152,13 @@ The framework files hold control identifiers and original descriptions only. The
 
 ```bash
 npm test
+npm ci && npm run typecheck   # optional: checks the JSDoc types with TypeScript
 ```
 
 The tests run the scripts end to end with hand-written reviewer and verifier files, and include a negative test in which every fabricated citation must be rejected.
 
 ## Roadmap
 
-- Catalog of about 40 checks across ten domains, and a complete outside-the-repository list for both frameworks.
 - Python and Go fixtures, and published benchmark numbers.
 - Diff review for GitHub Actions and GitLab CI: one agent, no prompts.
 - Optional use of Semgrep, Trivy, and gitleaks output as evidence candidates when they are installed.

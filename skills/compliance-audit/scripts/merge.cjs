@@ -20,7 +20,32 @@ const { validate } = require('./lib/schema.cjs');
 const { loadRun, evaluateReviews, evaluateVerification, frameworkControls } = require('./lib/run.cjs');
 const { writeReports } = require('./report.cjs');
 
+/** @typedef {import('./lib/types').Check} Check */
+/** @typedef {import('./lib/types').CollectorsUsed} CollectorsUsed */
+/** @typedef {import('./lib/types').ControlRow} ControlRow */
+/** @typedef {import('./lib/types').ControlStatus} ControlStatus */
+/** @typedef {import('./lib/types').Evidence} Evidence */
+/** @typedef {import('./lib/types').Finding} Finding */
+/** @typedef {import('./lib/types').FindingDecision} FindingDecision */
+/** @typedef {import('./lib/types').JsonSchema} JsonSchema */
+/** @typedef {import('./lib/types').ManifestEntry} ManifestEntry */
+/** @typedef {import('./lib/types').Plan} Plan */
+/** @typedef {import('./lib/types').PlannedCheck} PlannedCheck */
+/** @typedef {import('./lib/types').Report} Report */
+/** @typedef {import('./lib/types').ReviewOutcome} ReviewOutcome */
+/** @typedef {import('./lib/types').Run} Run */
+/** @typedef {import('./lib/types').ScopeRow} ScopeRow */
+/** @typedef {import('./lib/types').Verdict} Verdict */
+
+/**
+ * @param {Check} check
+ * @param {PlannedCheck} planned
+ * @param {ReviewOutcome} review only read when the check is applicable
+ * @param {Run} run
+ * @returns {{ finding: FindingDecision, incomplete: string[] }}
+ */
 function decide(check, planned, review, run) {
+  /** @type {FindingDecision} */
   const finding = {
     verdict: 'inconclusive',
     decided_by: 'script',
@@ -62,7 +87,7 @@ function decide(check, planned, review, run) {
       `The reviewer said "${review.verdict}". No valid independent verification exists, so the verdict is reported as inconclusive.`,
       ...verification.errors.map((e) => `Validator: ${e}`),
     );
-    return { finding, incomplete: [`${check.id}: verification ${verification.status}`] };
+    return { finding, incomplete: [`${check.id}: verification ${verification.status}${verification.errors.length ? ` (${verification.errors.join('; ')})` : ''}`] };
   }
   finding.decided_by = 'reviewer+verifier';
   finding.verifier_verdict = verification.verdict;
@@ -81,20 +106,32 @@ function decide(check, planned, review, run) {
   return { finding, incomplete: [] };
 }
 
+/**
+ * @param {Verdict[]} statuses
+ * @returns {Verdict}
+ */
 function rollUp(statuses) {
   if (statuses.includes('failed')) return 'failed';
   if (statuses.includes('inconclusive')) return 'inconclusive';
   return 'verified';
 }
 
+/**
+ * @param {Plan} plan
+ * @param {Finding[]} findings
+ * @returns {{ controls: Report['controls'], scope: Report['scope'] }}
+ */
 function buildControls(plan, findings) {
+  /** @type {Report['controls']} */
   const controls = {};
+  /** @type {Report['scope']} */
   const scope = {};
   for (const id of plan.frameworks) {
     const fw = util.loadFramework(id);
     const rows = frameworkControls(fw, plan.categories[id]).map((control) => {
       const mapped = findings.filter((f) => (f.mappings[id] || []).includes(control.id));
       const outside = fw.outside_repo[control.id];
+      /** @type {ControlStatus} */
       let status = 'not_covered';
       if (mapped.length > 0) status = rollUp(mapped.map((f) => f.verdict));
       else if (outside) status = 'outside_repo';
@@ -108,7 +145,7 @@ function buildControls(plan, findings) {
       };
     });
     controls[id] = rows;
-    const count = (s) => rows.filter((r) => r.status === s).length;
+    const count = (/** @type {ControlStatus} */ s) => rows.filter((r) => r.status === s).length;
     scope[id] = {
       label: fw.label,
       controls_in_scope: rows.length,
@@ -124,10 +161,15 @@ function buildControls(plan, findings) {
   return { controls, scope };
 }
 
+/**
+ * @param {Plan} plan
+ * @param {Finding[]} findings
+ */
 function buildManifest(plan, findings) {
+  /** @type {ManifestEntry[]} */
   const entries = [];
   for (const f of findings) {
-    const add = (list, role) =>
+    const add = (/** @type {Array<Evidence & { snippet?: string }>} */ list, /** @type {string} */ role) =>
       list.forEach((ev, i) => {
         const { snippet, ...rest } = ev;
         entries.push({ id: `${f.check_id}/${role}/${i + 1}`, check_id: f.check_id, cited_by: role, ...rest });
@@ -146,18 +188,24 @@ function buildManifest(plan, findings) {
 function main() {
   const args = util.parseArgs(process.argv.slice(2), { run: 'string', 'allow-incomplete': 'boolean' });
   if (!args.run) util.fail('--run <run-dir> is required');
-  const runDir = path.resolve(args.run);
+  // util.fail exits, but TypeScript does not narrow after a call made through `util.`.
+  const runDir = path.resolve(/** @type {string} */ (args.run));
   const run = loadRun(runDir);
   const { plan } = run;
   const reviews = evaluateReviews(run);
 
+  /** @type {Finding[]} */
   const findings = [];
+  /** @type {string[]} */
   const incomplete = [];
   for (const planned of plan.checks) {
-    const check = run.checks.get(planned.id);
+    // The guard on the next line is what makes this a Check: util.fail exits, but TypeScript does not narrow after a call made through `util.`.
+    const check = /** @type {Check} */ (run.checks.get(planned.id));
     if (!check) util.fail(`check ${planned.id} is in the plan but not in the catalog`);
-    const decided = decide(check, planned, reviews.get(planned.id), run);
+    // There is no review for a check that does not apply; decide() does not read it then.
+    const decided = decide(check, planned, /** @type {ReviewOutcome} */ (reviews.get(planned.id)), run);
     incomplete.push(...decided.incomplete);
+    /** @type {Finding['mappings']} */
     const mappings = {};
     for (const id of plan.frameworks) mappings[id] = check.mappings[id] || [];
     findings.push({
@@ -181,12 +229,14 @@ function main() {
   }
 
   const { controls, scope } = buildControls(plan, findings);
+  /** @type {CollectorsUsed} */
   let collectors = { built_in: ['files', 'grep'], github_api: { requested: false, used: false, reason: null }, external_scanners: [] };
   try {
-    collectors = util.readJson(path.join(runDir, 'collected', 'collectors.json'));
+    collectors = /** @type {CollectorsUsed} */ (util.readJson(path.join(runDir, 'collected', 'collectors.json')));
   } catch {
     // collect.cjs did not run: the review-missing errors above already say so
   }
+  /** @type {Report} */
   const report = {
     schema_version: '0.1',
     tool: { name: 'compliance-audit', version: util.SKILL_VERSION },
@@ -215,7 +265,7 @@ function main() {
     controls,
   };
 
-  const schema = util.readJson(path.join(util.SKILL_DIR, 'report-schema.json'));
+  const schema = /** @type {JsonSchema} */ (util.readJson(path.join(util.SKILL_DIR, 'report-schema.json')));
   const errors = validate(schema, report);
   if (errors.length > 0) util.fail(`findings do not match report-schema.json:\n  ${errors.join('\n  ')}`);
 
@@ -223,7 +273,7 @@ function main() {
   util.writeJson(path.join(runDir, 'evidence-manifest.json'), buildManifest(plan, findings));
   const written = writeReports(report, runDir);
 
-  const tally = (v) => findings.filter((f) => f.verdict === v).length;
+  const tally = (/** @type {Verdict} */ v) => findings.filter((f) => f.verdict === v).length;
   process.stdout.write(
     [
       `checks: ${tally('verified')} verified, ${tally('failed')} failed, ${tally('inconclusive')} inconclusive`,
@@ -241,7 +291,7 @@ if (require.main === module) {
   try {
     main();
   } catch (err) {
-    util.fail(err.message);
+    util.fail(/** @type {Error} */ (err).message);
   }
 }
 

@@ -1,0 +1,82 @@
+{
+  "id": "CRY-003",
+  "title": "Connections to data stores and services verify TLS",
+  "domain": "cryptography",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Database, cache, and queue clients connect with TLS enabled",
+    "Certificate verification is not switched off anywhere",
+    "Infrastructure code requires encrypted connections on the data store side"
+  ],
+  "pass_criteria": "Every client connection to a data store or external service that the tree configures uses TLS with certificate verification, and no code or configuration disables verification.",
+  "fail_criteria": "Code or configuration disables TLS or its verification for a non-test connection: rejectUnauthorized false, verify=False, InsecureSkipVerify true, sslmode=disable, NODE_TLS_REJECT_UNAUTHORIZED=0, or a plain-text scheme for a remote host.",
+  "inconclusive_when": "Connection settings come entirely from environment variables whose values are not in the tree, and no code sets or disables TLS explicitly.",
+  "applies_when": {
+    "any": [
+      "node",
+      "python",
+      "go"
+    ]
+  },
+  "when_not_applicable": "No supported application stack (Node.js, Python, Go) was detected.",
+  "collectors": [
+    {
+      "id": "tls_disabled",
+      "type": "grep",
+      "globs": [
+        "**/*"
+      ],
+      "regex": "rejectUnauthorized\\s*:\\s*false|verify\\s*=\\s*False|InsecureSkipVerify\\s*:\\s*true|sslmode=(disable|allow|prefer)|NODE_TLS_REJECT_UNAUTHORIZED|CURL_CA_BUNDLE=\\\"\\\"|ssl\\s*[:=]\\s*false|--insecure|check_hostname\\s*=\\s*False",
+      "max": 100
+    },
+    {
+      "id": "tls_enabled",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go",
+        "**/*.tf",
+        "**/*.{yml,yaml,json,toml,ini,env}",
+        "**/.env*"
+      ],
+      "regex": "ssl\\s*[:=]|sslmode=|tls\\s*[:=]|rejectUnauthorized|require_secure_transport|rds\\.force_ssl|transit_encryption_enabled|require_ssl|ssl_mode|rediss://|amqps://",
+      "max": 150
+    },
+    {
+      "id": "clients",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "new Pool\\(|createClient\\(|createConnection\\(|MongoClient|psycopg|create_engine\\(|redis\\.(Redis|from_url)|sql\\.Open\\(|pgx\\.|http://(?!localhost|127\\.0\\.0\\.1)",
+      "max": 100
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC6.7"
+    ],
+    "iso27001_2022": [
+      "A.8.24"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.7": "The criterion covers protecting information during transmission between system components."
+    },
+    "iso27001_2022": {
+      "A.8.24": "Use of cryptography: information in transit between components is protected by encryption."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks how connections between the application and its data stores are encrypted, and for the data store settings that require it.",
+  "remediation_hint": "Enable TLS with certificate verification on every client connection and require encrypted connections on the data store."
+}

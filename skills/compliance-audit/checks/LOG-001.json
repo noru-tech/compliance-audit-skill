@@ -1,0 +1,68 @@
+{
+  "id": "LOG-001",
+  "title": "Security-relevant actions are recorded in an audit log",
+  "domain": "logging-monitoring",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Authentication results (success and failure) are logged with the actor and time",
+    "Changes to permissions, roles, credentials, and administrative actions are logged",
+    "Log entries are structured and identify who did what to which object"
+  ],
+  "pass_criteria": "The application writes a log record that identifies the actor and the action for authentication failures and for every administrative or permission-changing operation it offers. Trace each such operation to a log call.",
+  "fail_criteria": "The application offers authentication or administrative operations and at least one of them writes no record at all: failed logins are returned without logging, or an administrative route has no log call on its path.",
+  "inconclusive_when": "Logging of these events is delegated to a platform that is not configured in the tree (an identity provider's log, a gateway's access log).",
+  "applies_when": {
+    "any": [
+      "web_service"
+    ]
+  },
+  "when_not_applicable": "No web framework was detected in the dependency manifests, so there is no application code for this check to read.",
+  "collectors": [
+    {
+      "id": "log_calls",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "logger\\.|log\\.(info|warn|error|Info|Warn|Error|Printf)|logging\\.|console\\.(log|info|warn|error)|audit|winston|pino|bunyan|structlog|zap\\.|slog\\.|logrus",
+      "max": 250
+    },
+    {
+      "id": "security_events",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "401|403|unauthenticated|unauthorized|forbidden|login|logout|role|permission|admin|delete|password",
+      "max": 200
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC7.2"
+    ],
+    "iso27001_2022": [
+      "A.8.15"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC7.2": "The criterion covers monitoring system components for anomalies that indicate malicious acts; that monitoring depends on these events being recorded."
+    },
+    "iso27001_2022": {
+      "A.8.15": "Logging: activities, exceptions and security events are recorded."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks which events are logged, then asks for log entries for a sample of administrative actions and failed logins.",
+  "remediation_hint": "Write a structured audit record with actor, action, object and time for authentication failures and every administrative operation."
+}

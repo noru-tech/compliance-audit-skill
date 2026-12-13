@@ -1,0 +1,72 @@
+{
+  "id": "LOG-004",
+  "title": "Alerts are defined for security and availability signals",
+  "domain": "logging-monitoring",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Alarm, alert rule, or monitor resources exist in infrastructure code or monitoring configuration",
+    "Alerts notify a person or an on-call system",
+    "Alerts cover at least error rates or availability and one security signal"
+  ],
+  "pass_criteria": "The tree defines alerts (cloud alarms, alert rules, monitors) that notify a destination, and they cover the production workload's availability or error signals.",
+  "fail_criteria": "The tree defines the production workload and its infrastructure and defines no alert of any kind, in infrastructure code or monitoring configuration.",
+  "inconclusive_when": "Alerts are evidently configured in a monitoring product outside the repository (the tree references it but holds no rules).",
+  "applies_when": {
+    "any": [
+      "terraform",
+      "docker",
+      "web_service"
+    ]
+  },
+  "when_not_applicable": "No workload or infrastructure was detected, so there is nothing to alert on.",
+  "collectors": [
+    {
+      "id": "alerts",
+      "type": "grep",
+      "globs": [
+        "**/*.tf",
+        "**/*.{yml,yaml,json}"
+      ],
+      "regex": "aws_cloudwatch_metric_alarm|aws_sns_topic|alarm_actions|google_monitoring_alert_policy|notification_channels|azurerm_monitor_metric_alert|datadog_monitor|pagerduty|opsgenie|alert:|PrometheusRule|alertmanager|grafana.*alert|sentry",
+      "max": 150
+    },
+    {
+      "id": "monitoring_clients",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go",
+        "**/package.json",
+        "**/requirements*.txt",
+        "**/go.mod"
+      ],
+      "regex": "sentry|datadog|dd-trace|newrelic|opentelemetry|prom-client|prometheus|honeycomb|bugsnag|rollbar",
+      "max": 60
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC7.2"
+    ],
+    "iso27001_2022": [
+      "A.8.16"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC7.2": "The criterion covers monitoring system components and analysing anomalies; alerts are how anomalies reach a person."
+    },
+    "iso27001_2022": {
+      "A.8.16": "Monitoring activities: systems are monitored for anomalous behaviour and action is taken."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for the alert definitions, who receives them, and a sample of alerts with their follow-up.",
+  "remediation_hint": "Define alerts for error rate, availability and at least one security signal, with a notification destination, in code."
+}

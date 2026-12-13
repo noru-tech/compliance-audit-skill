@@ -1,0 +1,85 @@
+{
+  "id": "VUL-002",
+  "title": "Container images are pinned and scanned",
+  "domain": "vulnerability-management",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Base images are pinned to a version or digest, not to latest or an untagged name",
+    "A CI job scans built images for known vulnerabilities (Trivy, Grype, Snyk, Docker Scout, registry scanning enabled in IaC)",
+    "The scan can fail the job or its results are uploaded"
+  ],
+  "pass_criteria": "Every Dockerfile pins its base images to a specific version or digest, and the tree configures a vulnerability scan of the built images, in CI or by enabling registry scanning in infrastructure code.",
+  "fail_criteria": "A Dockerfile uses latest or an untagged base image, or the tree builds images and configures no vulnerability scan for them.",
+  "inconclusive_when": "Images are built and scanned by a pipeline outside the repository.",
+  "applies_when": {
+    "any": [
+      "docker"
+    ]
+  },
+  "when_not_applicable": "The repository contains no Dockerfile, so there are no container images to check.",
+  "collectors": [
+    {
+      "id": "base_images",
+      "type": "grep",
+      "globs": [
+        "**/Dockerfile",
+        "**/Dockerfile.*",
+        "**/docker-compose*.{yml,yaml}",
+        "**/compose*.{yml,yaml}"
+      ],
+      "regex": "^\\s*FROM\\s|image:",
+      "max": 100
+    },
+    {
+      "id": "image_scanning",
+      "type": "grep",
+      "globs": [
+        ".github/workflows/*.{yml,yaml}",
+        ".gitlab-ci.yml",
+        ".circleci/config.yml",
+        "Jenkinsfile",
+        "azure-pipelines.yml",
+        "bitbucket-pipelines.yml",
+        "**/*.tf"
+      ],
+      "regex": "trivy|grype|snyk container|docker scout|anchore|scan_on_push|image_scanning_configuration|container_scanning|clair"
+    },
+    {
+      "id": "image_builds",
+      "type": "grep",
+      "globs": [
+        ".github/workflows/*.{yml,yaml}",
+        ".gitlab-ci.yml",
+        ".circleci/config.yml",
+        "Jenkinsfile",
+        "azure-pipelines.yml",
+        "bitbucket-pipelines.yml"
+      ],
+      "regex": "docker build|docker/build-push-action|buildx|kaniko|ko build|pack build"
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC7.1"
+    ],
+    "iso27001_2022": [
+      "A.8.8"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC7.1": "The criterion covers detection procedures that identify susceptibility to newly discovered vulnerabilities, here in the images that run in production."
+    },
+    "iso27001_2022": {
+      "A.8.8": "Management of technical vulnerabilities: vulnerabilities in deployed components are identified."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for image scan results and for how findings above a severity threshold are handled.",
+  "remediation_hint": "Pin base images to a version or digest and scan built images in CI."
+}

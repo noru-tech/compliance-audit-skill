@@ -30,4 +30,6 @@ Pass `--second <other-run>/findings.json` to also report how often two runs agre
 
 ## Status
 
-One fixture (Node.js, Express, Terraform) and five checks. That is too small to publish rates from. The Python and Go fixtures, and the published numbers, come with the verification and benchmark milestone.
+One fixture (Node.js, Express, Terraform) with expected verdicts for all 40 checks, 11 of them planted failures. One fixture and one run are too few to publish rates from. The Python and Go fixtures, a second run for agreement, and the published numbers come with the verification and benchmark milestone.
+
+The one full run so far ([`docs/sample-run`](../docs/sample-run)) reported all 11 planted failures as `failed` and no `verified` verdict the ground truth does not support. Two expectations were corrected after that run because the run showed they were wrong (`revisions` in the ground-truth file), so it is not an independent measurement and is not quoted as a rate.

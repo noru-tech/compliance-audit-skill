@@ -13,12 +13,22 @@
 const path = require('node:path');
 const { sha256, resolveInside, readTextLines, matchGlobs } = require('./util.cjs');
 
+/** @typedef {import('./types').TreeContext} TreeContext */
+/** @typedef {import('./types').EvidenceContext} EvidenceContext */
+/** @typedef {import('./types').EvidenceInput} EvidenceInput */
+/** @typedef {import('./types').Evidence} Evidence */
+/** @typedef {import('./types').EvidenceResult} EvidenceResult */
+
 const COLLECTED_PREFIX = '@collected/';
 const MAX_SNIPPET_LINES = 80;
 const MAX_REGEX_LENGTH = 300;
 const MAX_LINE_LENGTH = 2000;
 const MIN_RELOCATE_CHARS = 12;
 
+/**
+ * @param {unknown} text
+ * @returns {string}
+ */
 function normalize(text) {
   const lines = String(text)
     .replace(/\r\n/g, '\n')
@@ -29,6 +39,11 @@ function normalize(text) {
   return lines.join('\n');
 }
 
+/**
+ * @param {string[]} fileLines
+ * @param {string} wanted
+ * @returns {number[]}
+ */
 function locate(fileLines, wanted) {
   // Returns every 1-based start line where `wanted` (normalized) occurs.
   const want = wanted.split('\n');
@@ -47,9 +62,14 @@ function locate(fileLines, wanted) {
   return hits;
 }
 
+/**
+ * @param {EvidenceInput} item
+ * @param {EvidenceContext} ctx
+ * @returns {EvidenceResult}
+ */
 function validateSnippet(item, ctx) {
   const { path: rel, start_line: start, end_line: end, snippet } = item;
-  if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end < start) {
+  if (typeof start !== 'number' || typeof end !== 'number' || !Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end < start) {
     return { ok: false, error: 'start_line and end_line must be integers with 1 <= start_line <= end_line' };
   }
   if (end - start + 1 > MAX_SNIPPET_LINES) {
@@ -59,7 +79,9 @@ function validateSnippet(item, ctx) {
     return { ok: false, error: 'snippet text is missing' };
   }
 
+  /** @type {string} */
   let file;
+  /** @type {'repo' | 'collected'} */
   let source = 'repo';
   try {
     if (typeof rel === 'string' && rel.startsWith(COLLECTED_PREFIX)) {
@@ -69,7 +91,7 @@ function validateSnippet(item, ctx) {
       file = resolveInside(ctx.repo, rel);
     }
   } catch (err) {
-    return { ok: false, error: err.message };
+    return { ok: false, error: /** @type {Error} */ (err).message };
   }
   const lines = readTextLines(file);
   if (!lines) return { ok: false, error: `not a readable text file: ${rel}` };
@@ -102,7 +124,8 @@ function validateSnippet(item, ctx) {
     evidence: {
       kind: 'snippet',
       source,
-      path: rel,
+      // resolveInside threw above unless the cited path is a string.
+      path: /** @type {string} */ (rel),
       start_line: from,
       end_line: to,
       snippet: text,
@@ -113,6 +136,11 @@ function validateSnippet(item, ctx) {
   };
 }
 
+/**
+ * @param {EvidenceInput} item
+ * @param {TreeContext} ctx
+ * @returns {EvidenceResult}
+ */
 function validateAbsence(item, ctx) {
   const { globs, regex } = item;
   if (!Array.isArray(globs) || globs.length === 0 || globs.some((g) => typeof g !== 'string' || !g)) {
@@ -128,11 +156,12 @@ function validateAbsence(item, ctx) {
   if (typeof regex !== 'string' || regex.length > MAX_REGEX_LENGTH) {
     return { ok: false, error: `regex must be a string of at most ${MAX_REGEX_LENGTH} characters` };
   }
+  /** @type {RegExp} */
   let re;
   try {
     re = new RegExp(regex, 'i');
   } catch (err) {
-    return { ok: false, error: `invalid regex: ${err.message}` };
+    return { ok: false, error: `invalid regex: ${/** @type {Error} */ (err).message}` };
   }
   for (const f of files) {
     const lines = readTextLines(path.join(ctx.repo, f));
@@ -146,6 +175,12 @@ function validateAbsence(item, ctx) {
   return { ok: true, evidence: { kind: 'absence', globs, regex, files_searched: files.length } };
 }
 
+/**
+ * @param {EvidenceInput} item an evidence item as an agent wrote it: the guard
+ *   below still runs, because the value may not be an object at all
+ * @param {EvidenceContext} ctx
+ * @returns {EvidenceResult}
+ */
 function validateEvidence(item, ctx) {
   if (!item || typeof item !== 'object') return { ok: false, error: 'evidence item must be an object' };
   if (item.kind === 'snippet') return validateSnippet(item, ctx);
@@ -154,8 +189,15 @@ function validateEvidence(item, ctx) {
 }
 
 // Validates a list; returns { evidence: [...valid], errors: [...] }.
+/**
+ * @param {unknown} items
+ * @param {EvidenceContext} ctx
+ * @returns {{ evidence: Evidence[], errors: string[] }}
+ */
 function validateEvidenceList(items, ctx) {
+  /** @type {Evidence[]} */
   const evidence = [];
+  /** @type {string[]} */
   const errors = [];
   if (!Array.isArray(items)) return { evidence, errors: ['"evidence" must be an array'] };
   items.forEach((item, index) => {
@@ -167,11 +209,17 @@ function validateEvidenceList(items, ctx) {
 }
 
 // Re-checks stored evidence (from findings.json) against a tree by hash.
+/**
+ * @param {Evidence} ev
+ * @param {TreeContext} ctx
+ * @returns {string | null} the problem, or null when the evidence still holds
+ */
 function recheckStored(ev, ctx) {
   if (ev.kind === 'absence') {
     const res = validateAbsence(ev, ctx);
     return res.ok ? null : res.error;
   }
+  /** @type {string} */
   let file;
   try {
     file =
@@ -179,7 +227,7 @@ function recheckStored(ev, ctx) {
         ? resolveInside(path.join(ctx.runDir, 'collected'), ev.path.slice(COLLECTED_PREFIX.length))
         : resolveInside(ctx.repo, ev.path);
   } catch (err) {
-    return err.message;
+    return /** @type {Error} */ (err).message;
   }
   const lines = readTextLines(file);
   if (!lines) return `not a readable text file: ${ev.path}`;

@@ -1,0 +1,68 @@
+{
+  "id": "ACC-004",
+  "title": "Sessions and tokens are verified and expire",
+  "domain": "access-control",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Token verification pins the algorithm and checks signature and expiry",
+    "Issued tokens and sessions have a bounded lifetime",
+    "Session cookies set Secure and HttpOnly, and a SameSite policy"
+  ],
+  "pass_criteria": "Every place that accepts a token or session verifies its signature with a fixed algorithm list and rejects expired credentials; tokens or sessions the application issues carry an expiry; session cookies, if used, set Secure and HttpOnly.",
+  "fail_criteria": "A token is decoded without verification, the algorithm is taken from the token or allows 'none', expiry checking is disabled, issued tokens never expire, or a session cookie is set without Secure or HttpOnly.",
+  "inconclusive_when": "Tokens are issued and their lifetime is set by an identity provider outside the repository, and the tree shows verification only in part.",
+  "applies_when": {
+    "any": [
+      "web_service"
+    ]
+  },
+  "when_not_applicable": "No web framework was detected in the dependency manifests, so there is no application code for this check to read.",
+  "collectors": [
+    {
+      "id": "token_verification",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "jwt\\.(verify|decode|sign)|jose|jwtVerify|ParseWithClaims|jwt\\.Parse|algorithms|ignoreExpiration|verify_exp|verify_signature|expiresIn|exp\\b|maxAge|max_age",
+      "max": 200
+    },
+    {
+      "id": "cookies_sessions",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "cookie|session|httpOnly|HttpOnly|secure:|Secure:|sameSite|SameSite|SESSION_COOKIE",
+      "max": 200
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC6.1"
+    ],
+    "iso27001_2022": [
+      "A.8.5"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.1": "The criterion covers identifying and authenticating users before access, which includes rejecting forged and expired credentials."
+    },
+    "iso27001_2022": {
+      "A.8.5": "Secure authentication: authentication mechanisms resist forged and replayed credentials, and sessions end."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for session timeout settings and how tokens are validated, and may test with an expired token.",
+  "remediation_hint": "Verify tokens with a pinned algorithm, enforce expiry, and set Secure, HttpOnly and SameSite on session cookies."
+}

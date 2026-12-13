@@ -1,0 +1,82 @@
+{
+  "id": "CHG-003",
+  "title": "Production deployments run from the CI/CD pipeline",
+  "domain": "change-management",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "A pipeline job deploys to production, triggered from the default branch, a release tag, or a protected environment",
+    "The deploy job obtains its cloud credentials from the pipeline (OIDC or pipeline secrets)",
+    "No script or document in the tree deploys to production from a developer machine with personal credentials"
+  ],
+  "pass_criteria": "The tree contains a pipeline job that performs the production deployment, it is triggered only from the default branch, a tag, or a manually approved environment, and nothing in the tree deploys to production by another route.",
+  "fail_criteria": "The tree shows production deployments outside the pipeline: a deploy script or Makefile target meant to be run locally against production, documented manual deploy steps, or a deploy job that any branch can trigger.",
+  "inconclusive_when": "The tree has no deployment configuration at all (deployment is defined in another repository or tool), or the deploy job calls a script or reusable workflow that is not in the repository.",
+  "collectors": [
+    {
+      "id": "deploy_jobs",
+      "type": "grep",
+      "globs": [
+        ".github/workflows/*.{yml,yaml}",
+        ".gitlab-ci.yml",
+        ".circleci/config.yml",
+        "Jenkinsfile",
+        "azure-pipelines.yml",
+        "bitbucket-pipelines.yml"
+      ],
+      "regex": "deploy|release|environment:|terraform apply|kubectl|helm (upgrade|install)|gcloud run deploy|aws (ecs|lambda|s3 sync)|id-token:\\s*write",
+      "max": 150
+    },
+    {
+      "id": "deploy_scripts",
+      "type": "files",
+      "globs": [
+        "**/deploy*.{sh,js,ts,py}",
+        "**/release*.{sh,js,ts,py}",
+        "Makefile",
+        "**/Makefile",
+        "Procfile",
+        "fly.toml",
+        "render.yaml",
+        "vercel.json",
+        "netlify.toml",
+        "app.yaml"
+      ]
+    },
+    {
+      "id": "manual_deploy_docs",
+      "type": "grep",
+      "globs": [
+        "**/*.md",
+        "Makefile",
+        "**/Makefile",
+        "package.json"
+      ],
+      "regex": "\\b(deploy|rollout|release)\\b.*\\b(prod|production)\\b|\\b(prod|production)\\b.*\\b(deploy|rollout)\\b",
+      "max": 60
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC8.1"
+    ],
+    "iso27001_2022": [
+      "A.8.32"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC8.1": "The criterion covers implementing changes through a controlled process; a pipeline-only deployment is the mechanism that keeps unapproved changes out of production."
+    },
+    "iso27001_2022": {
+      "A.8.32": "Change management: changes reach production only through the controlled procedure."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks how code reaches production and who can deploy, then matches a sample of production deployments to approved changes.",
+  "remediation_hint": "Deploy to production only from a pipeline job tied to the default branch or a protected environment, and remove local deploy paths."
+}

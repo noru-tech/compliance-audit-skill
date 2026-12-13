@@ -8,14 +8,29 @@ const path = require('node:path');
 const { readJson, listFiles, loadChecks, sha256 } = require('./util.cjs');
 const { validateEvidenceList } = require('./evidence.cjs');
 
+/** @typedef {import('./types').AgentJson} AgentJson */
+/** @typedef {import('./types').AgentFile} AgentFile */
+/** @typedef {import('./types').EvidenceContext} EvidenceContext */
+/** @typedef {import('./types').Framework} Framework */
+/** @typedef {import('./types').FrameworkControl} FrameworkControl */
+/** @typedef {import('./types').Plan} Plan */
+/** @typedef {import('./types').ReviewOk} ReviewOk */
+/** @typedef {import('./types').ReviewOutcome} ReviewOutcome */
+/** @typedef {import('./types').Run} Run */
+/** @typedef {import('./types').VerificationOutcome} VerificationOutcome */
+
 const REVIEW_VERDICTS = ['verified', 'failed', 'inconclusive'];
 const VERIFIER_VERDICTS = ['upheld', 'refuted', 'inconclusive'];
 const MIN_RATIONALE = 20;
 
+/**
+ * @param {string} runDir
+ * @returns {Run}
+ */
 function loadRun(runDir) {
   const planFile = path.join(runDir, 'plan.json');
   if (!fs.existsSync(planFile)) throw new Error(`no plan.json in ${runDir}: run plan.cjs first`);
-  const plan = readJson(planFile);
+  const plan = /** @type {Plan} */ (readJson(planFile));
   const checks = new Map(loadChecks().map((c) => [c.id, c]));
   const ctx = {
     repo: plan.repo.path,
@@ -26,7 +41,13 @@ function loadRun(runDir) {
   return { runDir, plan, checks, ctx };
 }
 
+/**
+ * @param {Framework} framework
+ * @param {string[]} [selectedCategories] the framework's default categories when omitted
+ * @returns {FrameworkControl[]}
+ */
 function frameworkControls(framework, selectedCategories) {
+  /** @type {FrameworkControl[]} */
   const out = [];
   for (const cat of framework.categories) {
     const selected = selectedCategories ? selectedCategories.includes(cat.id) : cat.default;
@@ -39,23 +60,33 @@ function frameworkControls(framework, selectedCategories) {
   return out;
 }
 
+/**
+ * @param {string} file
+ * @returns {AgentFile}
+ */
 function readAgentJson(file) {
   if (!fs.existsSync(file)) return { missing: true };
   try {
     return { value: readJson(file) };
   } catch (err) {
-    return { error: `not valid JSON: ${err.message}` };
+    return { error: `not valid JSON: ${/** @type {Error} */ (err).message}` };
   }
 }
 
 // Reads reviews/<group>.json for every group and validates each result.
 // Returns Map(check_id -> { status: 'ok' | 'rejected' | 'missing', ... }).
+/**
+ * @param {Run} run
+ * @returns {Map<string, ReviewOutcome>}
+ */
 function evaluateReviews(run) {
   const { plan, runDir, ctx } = run;
+  /** @type {Map<string, ReviewOutcome>} */
   const out = new Map();
   for (const group of plan.groups) {
     const file = path.join(runDir, 'reviews', `${group.id}.json`);
     const read = readAgentJson(file);
+    /** @type {AgentJson[]} */
     const results = read.value && Array.isArray(read.value.results) ? read.value.results : [];
     for (const checkId of group.checks) {
       if (read.missing) {
@@ -83,7 +114,13 @@ function evaluateReviews(run) {
   return out;
 }
 
+/**
+ * @param {AgentJson} result one entry of a reviewer's "results" array, not yet validated
+ * @param {EvidenceContext} ctx
+ * @returns {ReviewOutcome}
+ */
 function evaluateReviewResult(result, ctx) {
+  /** @type {string[]} */
   const errors = [];
   if (!REVIEW_VERDICTS.includes(result.verdict)) {
     errors.push(`verdict must be one of ${REVIEW_VERDICTS.join(', ')}`);
@@ -107,23 +144,35 @@ function evaluateReviewResult(result, ctx) {
     rationale: result.rationale.trim(),
     evidence: checked.evidence,
     gaps_considered: Array.isArray(result.gaps_considered)
-      ? result.gaps_considered.filter((g) => typeof g === 'string')
+      ? result.gaps_considered.filter((/** @type {unknown} */ g) => typeof g === 'string')
       : [],
     remediation: typeof result.remediation === 'string' ? result.remediation.trim() : null,
   };
 }
 
+/**
+ * @param {string} checkId
+ * @param {ReviewOk} review
+ * @returns {string}
+ */
 function claimId(checkId, review) {
   return sha256(JSON.stringify([checkId, review.verdict, review.rationale, review.evidence])).slice(0, 16);
 }
 
 // Reads verify/results/<check_id>.json for one check.
+/**
+ * @param {Run} run
+ * @param {string} checkId
+ * @param {ReviewOk} review
+ * @returns {VerificationOutcome}
+ */
 function evaluateVerification(run, checkId, review) {
   const file = path.join(run.runDir, 'verify', 'results', `${checkId}.json`);
   const read = readAgentJson(file);
   if (read.missing) return { status: 'missing', errors: [`no verifier file: verify/results/${checkId}.json`] };
   if (read.error) return { status: 'rejected', errors: [read.error] };
   const result = read.value;
+  /** @type {string[]} */
   const errors = [];
   if (!result || result.check_id !== checkId) errors.push(`check_id must be ${checkId}`);
   if (!result || result.claim_id !== claimId(checkId, review)) {

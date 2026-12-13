@@ -9,23 +9,48 @@ const { execFileSync } = require('node:child_process');
 const SKILL_DIR = path.resolve(__dirname, '..', '..');
 const SKILL_VERSION = '0.1.0';
 const MAX_FILE_BYTES = 1024 * 1024;
+/** @typedef {import('./types').ArgSpec} ArgSpec */
+/** @typedef {import('./types').Check} Check */
+/** @typedef {import('./types').Framework} Framework */
+/** @typedef {import('./types').GitInfo} GitInfo */
+
 const WALK_SKIP = new Set(['.git', 'node_modules', 'vendor', '.venv', 'venv', 'dist', 'build', '.terraform', '__pycache__']);
 
+/**
+ * @param {string} text
+ * @returns {string}
+ */
 function sha256(text) {
   return crypto.createHash('sha256').update(text, 'utf8').digest('hex');
 }
 
+/**
+ * Parsed JSON is `unknown`: the caller says what it expects the file to hold.
+ * @param {string} file
+ * @returns {unknown}
+ */
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
+/**
+ * @param {string} file
+ * @param {unknown} value
+ */
 function writeJson(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
 }
 
+/**
+ * @template {ArgSpec} S
+ * @param {string[]} argv
+ * @param {S} spec
+ * @returns {import('./types').ParsedArgs<S>}
+ */
 function parseArgs(argv, spec) {
   // spec: { name: 'string' | 'boolean' }
+  /** @type {Record<string, string | true>} */
   const out = {};
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -41,9 +66,13 @@ function parseArgs(argv, spec) {
       out[name] = value;
     }
   }
-  return out;
+  return /** @type {import('./types').ParsedArgs<S>} */ (out);
 }
 
+/**
+ * @param {string} message
+ * @returns {never}
+ */
 function fail(message) {
   process.stderr.write(`error: ${message}\n`);
   process.exit(1);
@@ -52,6 +81,10 @@ function fail(message) {
 // --- globs -----------------------------------------------------------------
 
 // Supports **, *, ?, and {a,b}. Paths always use forward slashes.
+/**
+ * @param {string} glob
+ * @returns {RegExp}
+ */
 function globToRegExp(glob) {
   let re = '';
   let i = 0;
@@ -88,6 +121,11 @@ function globToRegExp(glob) {
   return new RegExp(`^${re}$`);
 }
 
+/**
+ * @param {string[]} files
+ * @param {string[]} globs
+ * @returns {string[]}
+ */
 function matchGlobs(files, globs) {
   const res = globs.map(globToRegExp);
   return files.filter((f) => res.some((r) => r.test(f)));
@@ -95,6 +133,11 @@ function matchGlobs(files, globs) {
 
 // --- repository access -----------------------------------------------------
 
+/**
+ * @param {string} repo
+ * @param {string[]} args
+ * @returns {string}
+ */
 function git(repo, args) {
   return execFileSync('git', ['-C', repo, ...args], {
     encoding: 'utf8',
@@ -103,7 +146,12 @@ function git(repo, args) {
   });
 }
 
+/**
+ * @param {string} repo
+ * @returns {GitInfo}
+ */
 function gitInfo(repo) {
+  /** @type {GitInfo} */
   const info = { commit: null, dirty: null, remote: null, is_git: false, prefix: '' };
   try {
     info.commit = git(repo, ['rev-parse', 'HEAD']).trim();
@@ -123,6 +171,11 @@ function gitInfo(repo) {
   return info;
 }
 
+/**
+ * @param {string} root
+ * @param {string} rel
+ * @param {string[]} out
+ */
 function walk(root, rel, out) {
   for (const entry of fs.readdirSync(path.join(root, rel), { withFileTypes: true })) {
     if (entry.isSymbolicLink()) continue;
@@ -137,7 +190,12 @@ function walk(root, rel, out) {
 
 // Every file the audit may read or cite: tracked and untracked-but-not-ignored
 // files when the target is a git checkout, a directory walk otherwise.
+/**
+ * @param {string} repo
+ * @returns {string[]}
+ */
 function listFiles(repo) {
+  /** @type {string[]} */
   let files;
   try {
     files = git(repo, ['ls-files', '-co', '--exclude-standard', '-z'])
@@ -159,12 +217,19 @@ function listFiles(repo) {
 }
 
 // Resolves a cited path to a real file under `root`, or throws.
+/**
+ * `rel` is `unknown` on purpose: it comes straight from an agent's citation.
+ * @param {string} root
+ * @param {unknown} rel
+ * @returns {string}
+ */
 function resolveInside(root, rel) {
   if (typeof rel !== 'string' || rel.length === 0) throw new Error('path is empty');
   if (path.isAbsolute(rel) || rel.split(/[\\/]/).includes('..')) {
     throw new Error(`path must be relative to the repository: ${rel}`);
   }
   const realRoot = fs.realpathSync(root);
+  /** @type {string} */
   let real;
   try {
     real = fs.realpathSync(path.join(realRoot, rel));
@@ -178,6 +243,10 @@ function resolveInside(root, rel) {
   return real;
 }
 
+/**
+ * @param {string} file
+ * @returns {string[] | null} null for a file that is too large or binary
+ */
 function readTextLines(file) {
   const stat = fs.statSync(file);
   if (stat.size > MAX_FILE_BYTES) return null;
@@ -188,17 +257,26 @@ function readTextLines(file) {
 
 // --- catalog ---------------------------------------------------------------
 
+/**
+ * @param {string} [skillDir]
+ * @returns {Check[]}
+ */
 function loadChecks(skillDir = SKILL_DIR) {
   const dir = path.join(skillDir, 'checks');
   return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
     .sort()
-    .map((f) => readJson(path.join(dir, f)));
+    .map((f) => /** @type {Check} */ (readJson(path.join(dir, f))));
 }
 
+/**
+ * @param {string} id
+ * @param {string} [skillDir]
+ * @returns {Framework}
+ */
 function loadFramework(id, skillDir = SKILL_DIR) {
-  return readJson(path.join(skillDir, 'frameworks', `${id}.json`));
+  return /** @type {Framework} */ (readJson(path.join(skillDir, 'frameworks', `${id}.json`)));
 }
 
 const FRAMEWORK_IDS = ['soc2', 'iso27001_2022'];

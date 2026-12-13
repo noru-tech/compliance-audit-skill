@@ -1,0 +1,62 @@
+{
+  "id": "BCK-002",
+  "title": "Stored objects are protected against accidental deletion",
+  "domain": "backup-recovery",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Buckets that hold application data have versioning enabled",
+    "Alternatively objects are replicated or covered by a backup plan",
+    "Lifecycle rules do not delete current versions earlier than the retention need"
+  ],
+  "pass_criteria": "Every bucket declared in the infrastructure code that holds application data has versioning enabled, or is covered by replication or a backup plan in the tree.",
+  "fail_criteria": "A bucket that holds application data is declared with versioning absent or suspended and nothing else in the tree protects its objects.",
+  "inconclusive_when": "The tree declares no bucket that holds application data.",
+  "applies_when": {
+    "any": [
+      "terraform"
+    ]
+  },
+  "when_not_applicable": "The repository contains no Terraform, so this setting cannot be read from source. CloudFormation, Pulumi, and Kubernetes manifests are not covered by this check yet.",
+  "collectors": [
+    {
+      "id": "buckets",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "resource\\s+\\\"(aws_s3_bucket|google_storage_bucket|azurerm_storage_account)\\\""
+    },
+    {
+      "id": "versioning",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "aws_s3_bucket_versioning|versioning\\s*\\{|versioning_configuration|status\\s*=\\s*\\\"(Enabled|Suspended)\\\"|aws_s3_bucket_replication|object_lock|blob_properties|versioning_enabled|soft_delete|delete_retention_policy|aws_backup_selection"
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "A1.2"
+    ],
+    "iso27001_2022": [
+      "A.8.13"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "A1.2": "The criterion covers data backup processes and recovery infrastructure."
+    },
+    "iso27001_2022": {
+      "A.8.13": "Information backup: stored information can be recovered after loss."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks how object data is protected against deletion and for a restore example.",
+  "remediation_hint": "Enable versioning on every bucket that holds application data."
+}

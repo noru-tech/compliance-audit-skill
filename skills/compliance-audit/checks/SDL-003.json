@@ -1,0 +1,87 @@
+{
+  "id": "SDL-003",
+  "title": "Production and non-production environments are separate",
+  "domain": "secure-development",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Infrastructure code or deployment configuration defines distinct environments (separate accounts, projects, workspaces, state, or variable files)",
+    "Non-production resources do not share the production database, bucket, or credentials",
+    "Application configuration selects resources per environment"
+  ],
+  "pass_criteria": "The tree defines at least one non-production environment that is separate from production: its own state or workspace and its own data stores, with no resource or credential of production reused by it.",
+  "fail_criteria": "The tree shows shared use: non-production configuration that points at the production database or bucket, or a single environment used for both testing and production.",
+  "inconclusive_when": "Only one environment is defined in the tree and nothing shows where testing happens, or environments are created by tooling outside the repository.",
+  "applies_when": {
+    "any": [
+      "terraform",
+      "docker",
+      "github_actions",
+      "gitlab_ci"
+    ]
+  },
+  "when_not_applicable": "The repository has no infrastructure or deployment configuration, so environment separation cannot be read from source.",
+  "collectors": [
+    {
+      "id": "env_files",
+      "type": "files",
+      "globs": [
+        "**/*.tfvars",
+        "**/environments/**",
+        "**/envs/**",
+        "**/overlays/**",
+        "**/config/*.{json,yml,yaml,toml}",
+        "**/.env.*",
+        "**/values-*.{yml,yaml}"
+      ],
+      "max": 100
+    },
+    {
+      "id": "env_names",
+      "type": "grep",
+      "globs": [
+        "**/*.tf",
+        ".github/workflows/*.{yml,yaml}",
+        ".gitlab-ci.yml",
+        ".circleci/config.yml",
+        "Jenkinsfile",
+        "azure-pipelines.yml",
+        "bitbucket-pipelines.yml",
+        "**/*.{yml,yaml}"
+      ],
+      "regex": "\\b(staging|stage|preprod|pre-prod|sandbox|development|dev|test|qa|prod|production)\\b",
+      "max": 150
+    },
+    {
+      "id": "backends_workspaces",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "backend\\s+\\\"|workspace|terraform\\.workspace|var\\.env(ironment)?\\b"
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC8.1"
+    ],
+    "iso27001_2022": [
+      "A.8.31"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC8.1": "The criterion covers testing changes before implementation; a separate environment is where that testing can happen without touching production."
+    },
+    "iso27001_2022": {
+      "A.8.31": "Separation of development, test and production environments."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for the list of environments, how they are separated, and who has access to each.",
+  "remediation_hint": "Define a non-production environment with its own state, data stores and credentials."
+}

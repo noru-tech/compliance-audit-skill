@@ -1,0 +1,73 @@
+{
+  "id": "DAT-001",
+  "title": "A deletion path exists for user data",
+  "domain": "data-lifecycle",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "An endpoint, job, or command deletes or anonymises a user's or tenant's personal data",
+    "The deletion covers every store that holds the data (related tables, files, caches)",
+    "Deletion is real: not only a flag that leaves the personal data in place"
+  ],
+  "pass_criteria": "The application has a code path that deletes or irreversibly anonymises the personal data of a user or tenant, and that path covers each store where the tree shows such data is kept.",
+  "fail_criteria": "The application stores personal data of users and the tree contains no code path that deletes or anonymises it, or the only path sets a flag and leaves the personal data intact.",
+  "inconclusive_when": "The application stores no personal data that the tree shows, or deletion is handled by another service that is not in the repository.",
+  "applies_when": {
+    "any": [
+      "web_service"
+    ]
+  },
+  "when_not_applicable": "No web framework was detected in the dependency manifests, so there is no application code for this check to read.",
+  "collectors": [
+    {
+      "id": "deletion_paths",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go",
+        "**/*.sql"
+      ],
+      "regex": "DELETE FROM|\\.delete\\(|\\.destroy\\(|\\.remove\\(|deleteUser|delete_user|deleteAccount|delete_account|anonymi[sz]e|erase|purge|gdpr|right.?to.?be.?forgotten|deleted_at|soft.?delete|ON DELETE CASCADE|DeleteObject",
+      "max": 200
+    },
+    {
+      "id": "personal_data",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go",
+        "**/*.sql",
+        "**/schema.prisma"
+      ],
+      "regex": "email|first_?name|last_?name|phone|address|birth|ssn|national_id|ip_address|users?\\b",
+      "max": 200
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "C1.2",
+      "P4.3"
+    ],
+    "iso27001_2022": [
+      "A.8.10"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "C1.2": "The criterion covers disposing of confidential information.",
+      "P4.3": "The criterion covers secure disposal of personal information."
+    },
+    "iso27001_2022": {
+      "A.8.10": "Information deletion: information is deleted when it is no longer required."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for the deletion procedure and for a sample of completed deletion requests.",
+  "remediation_hint": "Add a deletion path that removes or anonymises a user's personal data in every store that holds it."
+}

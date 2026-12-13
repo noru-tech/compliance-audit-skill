@@ -1,0 +1,80 @@
+{
+  "id": "SEC-003",
+  "title": "Secret scanning guards the repository",
+  "domain": "secrets",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "A secret scanner runs in CI or as a pre-commit hook (gitleaks, trufflehog, detect-secrets, ggshield)",
+    "The scan can fail the job or block the commit",
+    "The ignore file excludes environment and key files"
+  ],
+  "pass_criteria": "A secret scanning tool is configured in the tree to run on every proposed change, in CI or as an enforced pre-commit hook, and its step can fail.",
+  "fail_criteria": "No secret scanning tool is configured in the tree, or the only such step cannot fail.",
+  "inconclusive_when": "The tree has no scanner but refers to one configured elsewhere, for example GitHub secret scanning with push protection, which is a repository setting and cannot be read from source.",
+  "collectors": [
+    {
+      "id": "scanners",
+      "type": "grep",
+      "globs": [
+        ".github/workflows/*.{yml,yaml}",
+        ".gitlab-ci.yml",
+        ".circleci/config.yml",
+        "Jenkinsfile",
+        "azure-pipelines.yml",
+        "bitbucket-pipelines.yml",
+        ".pre-commit-config.yaml",
+        ".husky/**",
+        "lefthook.{yml,yaml}",
+        "**/package.json"
+      ],
+      "regex": "gitleaks|trufflehog|detect-secrets|ggshield|gitguardian|git-secrets|secretlint|continue-on-error|\\|\\| true"
+    },
+    {
+      "id": "scanner_config",
+      "type": "files",
+      "globs": [
+        ".gitleaks.toml",
+        ".gitleaksignore",
+        ".secrets.baseline",
+        ".trufflehog*",
+        ".secretlintrc*",
+        ".pre-commit-config.yaml"
+      ]
+    },
+    {
+      "id": "gitignore_rules",
+      "type": "grep",
+      "globs": [
+        ".gitignore",
+        "**/.gitignore"
+      ],
+      "regex": "\\.env|\\.pem|\\.key|credentials|secrets|tfvars|tfstate"
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC6.1"
+    ],
+    "iso27001_2022": [
+      "A.8.12",
+      "A.5.17"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.1": "The criterion's points of focus include protecting credentials; scanning is the detective control that keeps them out of the source."
+    },
+    "iso27001_2022": {
+      "A.8.12": "Data leakage prevention: a detective measure is applied where sensitive information could leak.",
+      "A.5.17": "Authentication information: exposure of secrets is detected."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for the secret scanning configuration and for how alerts were handled in the period.",
+  "remediation_hint": "Run a secret scanner on every pull request and let it fail the job."
+}

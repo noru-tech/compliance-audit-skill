@@ -1,0 +1,69 @@
+{
+  "id": "INF-001",
+  "title": "IAM policies in infrastructure code follow least privilege",
+  "domain": "infrastructure",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "No policy grants all actions on all resources",
+    "Workload roles are not attached to administrator or power-user managed policies",
+    "Trust policies name specific principals"
+  ],
+  "pass_criteria": "No identity policy declared in the infrastructure code grants wildcard actions on wildcard resources, no workload role is attached to an administrator-level managed policy, and no trust policy allows any principal. If the tree declares no IAM resources, that is inconclusive, not a pass.",
+  "fail_criteria": "A declared policy allows Action \"*\" (or service:*) on Resource \"*\" for a workload, a workload role is attached to an administrator-level managed policy, or a trust policy allows a wildcard principal without a narrowing condition.",
+  "inconclusive_when": "The tree declares no IAM resources (identities and policies are managed elsewhere).",
+  "applies_when": {
+    "any": [
+      "terraform"
+    ]
+  },
+  "when_not_applicable": "The repository contains no Terraform, so this setting cannot be read from source. CloudFormation, Pulumi, and Kubernetes manifests are not covered by this check yet.",
+  "collectors": [
+    {
+      "id": "iam_resources",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "aws_iam_(role|policy|role_policy|user_policy|group_policy|role_policy_attachment|policy_attachment)|google_project_iam|google_service_account|azurerm_role_assignment|aws_iam_policy_document",
+      "max": 150
+    },
+    {
+      "id": "wildcards",
+      "type": "grep",
+      "globs": [
+        "**/*.tf",
+        "**/*.json"
+      ],
+      "regex": "\\\"?(Action|actions|Resource|resources)\\\"?\\s*[:=]\\s*\\[?\\s*\\\"\\*\\\"|\\\"[a-z0-9-]+:\\*\\\"|AdministratorAccess|PowerUserAccess|roles/(owner|editor)|\\\"Owner\\\"|\\\"Contributor\\\"|Principal.*\\\"\\*\\\"|identifiers\\s*=\\s*\\[\\\"\\*\\\"\\]",
+      "max": 100
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC6.3",
+      "CC6.1"
+    ],
+    "iso27001_2022": [
+      "A.8.2",
+      "A.8.3"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.3": "The criterion covers authorizing access based on roles with consideration of least privilege.",
+      "CC6.1": "The criterion covers logical access security over infrastructure."
+    },
+    "iso27001_2022": {
+      "A.8.2": "Privileged access rights: privileged rights are restricted and allocated narrowly.",
+      "A.8.3": "Information access restriction: access by workloads is limited to what they need."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for the list of roles with administrative rights and the justification for each.",
+  "remediation_hint": "Replace wildcard grants with the specific actions and resources the workload needs."
+}
