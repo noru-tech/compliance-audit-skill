@@ -115,7 +115,7 @@ iso27001_2022,A.8.21,technological,Security of network services,outside_repo,,Se
 iso27001_2022,A.8.22,technological,Segregation of networks,verified,INF-003,
 iso27001_2022,A.8.23,technological,Web filtering,outside_repo,,The web filtering configuration applied to staff devices or networks.
 iso27001_2022,A.8.24,technological,Use of cryptography,inconclusive,CRY-001 CRY-002 CRY-003 CRY-004 CRY-005 SEC-002,
-iso27001_2022,A.8.25,technological,Secure development life cycle,verified,SDL-001,
+iso27001_2022,A.8.25,technological,Secure development life cycle,inconclusive,SDL-001,
 iso27001_2022,A.8.26,technological,Application security requirements,verified,SDL-004,
 iso27001_2022,A.8.27,technological,Secure architecture and engineering principles,outside_repo,,The documented engineering principles and design reviews that applied them.
 iso27001_2022,A.8.28,technological,Secure coding,failed,SDL-002 SDL-004 SDL-005,
@@ -125,3 +125,49 @@ iso27001_2022,A.8.31,technological,"Separation of development, test and producti
 iso27001_2022,A.8.32,technological,Change management,inconclusive,CHG-001 CHG-002 CHG-003 SDL-001,
 iso27001_2022,A.8.33,technological,Test information,inconclusive,DAT-003,
 iso27001_2022,A.8.34,technological,Protecting systems during audit testing,outside_repo,,Agreements on the scope and timing of audit tests and the access granted for them.
+fedramp_20x,KSI-CED-RAT,ced,Reviewing All Training,outside_repo,,"Training content and completion records for all staff and for high-risk, engineering and response roles, and records of reviews of how well the training works."
+fedramp_20x,KSI-CMT-LMC,cmt,Logging Changes,inconclusive,LOG-003,
+fedramp_20x,KSI-CMT-RMV,cmt,Redeploying vs Modifying,inconclusive,CHG-003,
+fedramp_20x,KSI-CMT-RVP,cmt,Reviewing Change Procedures,outside_repo,,The documented change management procedure and records of its periodic review.
+fedramp_20x,KSI-CMT-VTD,cmt,Validating Throughout Deployment,failed,CHG-002 SDL-001 SDL-002,
+fedramp_20x,KSI-CNA-DFP,cna,Defining Functionality and Privileges,not_covered,,
+fedramp_20x,KSI-CNA-EIS,cna,Enforcing Intended State,not_covered,,
+fedramp_20x,KSI-CNA-IBP,cna,Implementing Best Practices,outside_repo,,"Records comparing the configuration of third-party services against each provider's published guidance, for example benchmark or posture reports."
+fedramp_20x,KSI-CNA-MAT,cna,Minimizing Attack Surface,not_covered,,
+fedramp_20x,KSI-CNA-OFA,cna,Optimizing for Availability,failed,BCK-003,
+fedramp_20x,KSI-CNA-RNT,cna,Restricting Network Traffic,verified,INF-003,
+fedramp_20x,KSI-CNA-RVP,cna,Reviewing Protections,inconclusive,ACC-005,
+fedramp_20x,KSI-CNA-ULN,cna,Using Logical Networking,not_covered,,
+fedramp_20x,KSI-IAM-AAM,iam,Automating Account Management,outside_repo,,"Identity provider configuration and provisioning records showing that accounts, roles and groups are created, changed and removed through automation."
+fedramp_20x,KSI-IAM-APM,iam,Adopting Passwordless Methods,outside_repo,,"Identity provider settings showing passwordless sign-in or phishing-resistant MFA, and the enrolment status of all users."
+fedramp_20x,KSI-IAM-ELP,iam,Ensuring Least Privilege,failed,ACC-001 ACC-002 INF-001,
+fedramp_20x,KSI-IAM-JIT,iam,Authorizing Just-in-Time,outside_repo,,"Configuration and request records of just-in-time access for user and service accounts, and records of its review."
+fedramp_20x,KSI-IAM-SNU,iam,Securing Non-User Authentication,not_covered,,
+fedramp_20x,KSI-IAM-SUS,iam,Responding to Suspicious Activity,outside_repo,,Detection rules and response records showing that privileged accounts were disabled or secured after suspicious activity.
+fedramp_20x,KSI-INR-AAR,inr,Generating After Action Reports,outside_repo,,After-action reports for past incidents and records showing that the lessons were acted on.
+fedramp_20x,KSI-INR-RIR,inr,Reviewing Incident Response Procedures,outside_repo,,The incident response procedure and records of its review and exercises.
+fedramp_20x,KSI-INR-RPI,inr,Reviewing Past Incidents,outside_repo,,Records of periodic review of past incidents for patterns.
+fedramp_20x,KSI-MLA-ALA,mla,Authorizing Log Access,outside_repo,,"Access settings on the logging platform, the list of who can read which logs, and records of access reviews."
+fedramp_20x,KSI-MLA-EVC,mla,Evaluating Configurations,failed,VUL-003,
+fedramp_20x,KSI-MLA-LET,mla,Logging Event Types,failed,LOG-001,
+fedramp_20x,KSI-MLA-OSM,mla,Operating SIEM Capability,inconclusive,LOG-003,
+fedramp_20x,KSI-MLA-RVL,mla,Reviewing Logs,failed,LOG-004,
+fedramp_20x,KSI-PIY-GIV,piy,Generating Inventories,not_covered,,
+fedramp_20x,KSI-PIY-RES,piy,Reviewing Executive Support,outside_repo,,"Records showing leadership involvement in security goals, such as meeting minutes and approved plans."
+fedramp_20x,KSI-PIY-RIS,piy,Reviewing Investments in Security,outside_repo,,Records of reviews of security spending and staffing against the security goals.
+fedramp_20x,KSI-PIY-RSD,piy,Reviewing Security in the SDLC,outside_repo,,"The secure development procedure, and records of reviews of how well security is built into the development life cycle."
+fedramp_20x,KSI-PIY-RVD,piy,Reviewing Vulnerability Disclosures,outside_repo,,"The published vulnerability disclosure policy, reports received, and records of reviews of the programme."
+fedramp_20x,KSI-RPL-ABO,rpl,Aligning Backups with Objectives,failed,BCK-001 BCK-002,
+fedramp_20x,KSI-RPL-ARP,rpl,Aligning Recovery Plan,outside_repo,,The recovery plan and records of its review against the recovery objectives.
+fedramp_20x,KSI-RPL-RRO,rpl,Reviewing Recovery Objectives,outside_repo,,Documented recovery time and recovery point objectives and records of their review.
+fedramp_20x,KSI-RPL-TRC,rpl,Testing Recovery Capabilities,outside_repo,,"Records of recovery tests, with results measured against the recovery objectives."
+fedramp_20x,KSI-SCR-MIT,scr,Mitigating Supply Chain Risk,outside_repo,,"The supplier inventory, supplier risk assessments, and records of mitigation."
+fedramp_20x,KSI-SCR-MON,scr,Monitoring Supply Chain Risk,failed,VUL-001 VUL-002,
+fedramp_20x,KSI-SVC-ACM,svc,Automating Configuration Management,not_covered,,
+fedramp_20x,KSI-SVC-ASM,svc,Automating Secret Management,inconclusive,CRY-005 SEC-001 SEC-002 SEC-004,
+fedramp_20x,KSI-SVC-EIS,svc,Evaluating and Improving Security,outside_repo,,Records of periodic security evaluations of the service and of the improvements that followed.
+fedramp_20x,KSI-SVC-PRR,svc,Preventing Residual Risk,outside_repo,,"Post-change review records showing that leftover resources, accounts and data were found and removed."
+fedramp_20x,KSI-SVC-RUD,svc,Removing Unwanted Data,failed,DAT-001,
+fedramp_20x,KSI-SVC-SIN,svc,Securing Information,inconclusive,CRY-001 CRY-002 CRY-003 CRY-004 INF-002,
+fedramp_20x,KSI-SVC-VCM,svc,Validating Communications,verified,CRY-003,
+fedramp_20x,KSI-SVC-VRI,svc,Validating Resource Integrity,inconclusive,VUL-002,

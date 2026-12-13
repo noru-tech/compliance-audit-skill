@@ -1,13 +1,13 @@
 ---
 name: compliance-audit
-description: Audits a source repository against SOC 2 and ISO/IEC 27001:2022 and reports, per control, what the code itself proves, with file and line evidence that a script checks and a second agent tries to disprove. Use when the user asks for a compliance audit, a SOC 2 or ISO 27001 readiness check of a codebase, a control-by-control evidence report, or which controls a repository can and cannot prove. Not a policy generator, a questionnaire, or a certification.
+description: Audits a source repository against SOC 2 and ISO/IEC 27001:2022 (and FedRAMP 20x Key Security Indicators on request) and reports, per control, what the code itself proves, with file and line evidence that a script checks and a second agent tries to disprove. Use when the user asks for a compliance audit, a SOC 2, ISO 27001 or FedRAMP 20x readiness check of a codebase, a control-by-control evidence report, or which controls a repository can and cannot prove. Not a policy generator, a questionnaire, or a certification.
 compatibility: Needs Node.js 18 or later and git. A full audit needs a coding agent that can start sub-agents. The optional GitHub settings collector needs an authenticated gh CLI.
 license: MIT
 ---
 
 # Compliance audit
 
-Report what a repository's source code proves about a fixed catalog of checks, mapped to SOC 2 and ISO/IEC 27001:2022 controls. The result is a readiness signal. It is never an audit opinion, an attestation, or a certification, and you must not describe it as one.
+Report what a repository's source code proves about a fixed catalog of checks, mapped to SOC 2 and ISO/IEC 27001:2022 controls, and to FedRAMP 20x Key Security Indicators when the user asks for FedRAMP. The result is a readiness signal. It is never an audit opinion, an attestation, or a certification, and you must not describe it as one.
 
 ## How the work is divided
 

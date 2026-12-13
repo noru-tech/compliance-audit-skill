@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "repository": {
     "name": "ledgerly-api",
-    "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f",
+    "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb",
     "uncommitted_changes": false
   },
   "hash": "snippet_sha256 is the SHA-256 of the cited lines, joined with \"\\n\", as read from the working tree at the time of the run.",
@@ -17,7 +17,7 @@
       "start_line": 15,
       "end_line": 18,
       "snippet_sha256": "66a7a9038f21e817c257922e341a2458fb21b6edd8c61f2ac93beb1898a455d5",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-001/reviewer/2",
@@ -26,10 +26,10 @@
       "kind": "snippet",
       "source": "repo",
       "path": "src/routes/admin-reports.js",
-      "start_line": 20,
-      "end_line": 23,
-      "snippet_sha256": "76dd3fb3e8d67c399cd367d1f12557e2bc0ad320d6458135fae0fba0871bd2fd",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 8,
+      "end_line": 13,
+      "snippet_sha256": "c8c9981834f2da26f16755769e4e6f119a4416fa8149f0ed239839e2385e53f6",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-001/reviewer/3",
@@ -38,21 +38,33 @@
       "kind": "snippet",
       "source": "repo",
       "path": "src/routes/admin-reports.js",
-      "start_line": 8,
-      "end_line": 8,
-      "snippet_sha256": "2346b70b5c69b7c585a2731bcf977466c8ba1e8720859a19949aa1157a33f4a2",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 20,
+      "end_line": 23,
+      "snippet_sha256": "76dd3fb3e8d67c399cd367d1f12557e2bc0ad320d6458135fae0fba0871bd2fd",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-001/reviewer/4",
       "check_id": "ACC-001",
       "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/middleware/auth.js",
+      "start_line": 5,
+      "end_line": 20,
+      "snippet_sha256": "b184ca5ef783642c4b85e9471a99c99e6db614129f3dc06911c5980b8ef0b954",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "ACC-001/reviewer/5",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "src/routes/*.js"
+        "src/routes/admin-reports.js"
       ],
-      "regex": "requireAuth|requireRole|jwt\\.verify|authorization",
-      "files_searched": 4
+      "regex": "requireAuth|requireRole|authorization|jwt",
+      "files_searched": 1
     },
     {
       "id": "ACC-001/verifier/1",
@@ -64,7 +76,7 @@
       "start_line": 11,
       "end_line": 18,
       "snippet_sha256": "d067adef7c745fce2a139c41473e7cd4f988868e2fca7a0752b00c8d30e389e0",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-001/verifier/2",
@@ -76,7 +88,7 @@
       "start_line": 3,
       "end_line": 8,
       "snippet_sha256": "6dd24dbc7dd4b4fee10808ffcfdadb44257d8a9659821e10b623d19bd62b5b33",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-001/verifier/3",
@@ -84,10 +96,10 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "src/**/*.js"
+        "src/routes/admin-reports.js"
       ],
-      "regex": "app\\.use\\(\\s*requireAuth|router\\.use\\(|requireRole\\(\\s*['\"]",
-      "files_searched": 8
+      "regex": "router\\.use|require\\(['\"]\\.\\./middleware",
+      "files_searched": 1
     },
     {
       "id": "ACC-001/verifier/4",
@@ -99,7 +111,7 @@
         "README.md",
         ".github/**"
       ],
-      "regex": "gateway|authorizer|cognito|oidc|proxy|load_balancer|aws_lb|waf",
+      "regex": "gateway|proxy|ingress|authorizer|load_balancer|aws_lb|cognito|service.?mesh",
       "files_searched": 3
     },
     {
@@ -112,7 +124,7 @@
       "start_line": 18,
       "end_line": 18,
       "snippet_sha256": "47a559f9e64d67ad2e5e52677bf369ee54034ea8aa90ca7c49d4a82af6d9c9ed",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-002/reviewer/2",
@@ -121,10 +133,10 @@
       "kind": "snippet",
       "source": "repo",
       "path": "src/routes/admin-reports.js",
-      "start_line": 8,
-      "end_line": 14,
-      "snippet_sha256": "8eb2796ed84ee8ae41f0569fad63fe6ce81baacd353b14ed2f5dd3ca60839b34",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 10,
+      "end_line": 13,
+      "snippet_sha256": "bba657e95df53f0a09fc3f236c21ae0caedb87790d68efa57738568374c9b221",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-002/reviewer/3",
@@ -136,7 +148,7 @@
       "start_line": 22,
       "end_line": 22,
       "snippet_sha256": "6c0a623c1b193f2fdaf9b808ff0c84b275103f49b57d0866e8e97ceb33ae467c",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-002/reviewer/4",
@@ -146,9 +158,9 @@
       "source": "repo",
       "path": "src/middleware/auth.js",
       "start_line": 22,
-      "end_line": 28,
-      "snippet_sha256": "0871cd82c288d0774426bc47eed782298d2c1f07c2e0d3ca63b1e405ce2bea8a",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "end_line": 29,
+      "snippet_sha256": "f2a1fe3767a436043d488fb8796587ed0f8eb902bdab4a0083ecf13eae7e68c7",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-002/reviewer/5",
@@ -157,11 +169,34 @@
       "kind": "absence",
       "globs": [
         "src/app.js",
-        "src/server.js",
         "src/routes/*.js"
       ],
-      "regex": "requireRole|roles|isAdmin|permission",
-      "files_searched": 6
+      "regex": "requireRole|roles|isAdmin",
+      "files_searched": 5
+    },
+    {
+      "id": "ACC-002/reviewer/6",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/routes/invoices.js",
+      "start_line": 10,
+      "end_line": 13,
+      "snippet_sha256": "ead691c56ae11adbddfab70525a6e29d466610077ea17529e389da3e7978afb1",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "ACC-002/reviewer/7",
+      "check_id": "ACC-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/routes/users.js",
+      "start_line": 10,
+      "end_line": 10,
+      "snippet_sha256": "50d06ad7a301c23b473fc0c1e57f8a4b2724904d965cd7bf37530a0c86179320",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-002/verifier/1",
@@ -170,25 +205,13 @@
       "kind": "snippet",
       "source": "repo",
       "path": "src/app.js",
-      "start_line": 4,
-      "end_line": 4,
-      "snippet_sha256": "0668ba67ef61d4c3c7d128a879ecf1901e9ac9a9f2e321012b05426ae2de8614",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 15,
+      "end_line": 18,
+      "snippet_sha256": "66a7a9038f21e817c257922e341a2458fb21b6edd8c61f2ac93beb1898a455d5",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-002/verifier/2",
-      "check_id": "ACC-002",
-      "cited_by": "verifier",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "src/app.js",
-      "start_line": 16,
-      "end_line": 18,
-      "snippet_sha256": "868d4ff5b3e7e0b6644e61f55db38306fe93eee2b415222f4819d1b8318fbaec",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "ACC-002/verifier/3",
       "check_id": "ACC-002",
       "cited_by": "verifier",
       "kind": "snippet",
@@ -197,19 +220,30 @@
       "start_line": 3,
       "end_line": 8,
       "snippet_sha256": "6dd24dbc7dd4b4fee10808ffcfdadb44257d8a9659821e10b623d19bd62b5b33",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "ACC-002/verifier/3",
+      "check_id": "ACC-002",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "src/routes/admin-reports.js"
+      ],
+      "regex": "req\\.user|requireAuth|requireRole|authorization|router\\.use",
+      "files_searched": 1
     },
     {
       "id": "ACC-002/verifier/4",
       "check_id": "ACC-002",
       "cited_by": "verifier",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "src/server.js",
-      "start_line": 7,
-      "end_line": 7,
-      "snippet_sha256": "43d1a61ea5e5a8f7e835fe263c54ff648d978db2b428a199ebc22b55f7f1efaf",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "kind": "absence",
+      "globs": [
+        "src/app.js",
+        "src/server.js"
+      ],
+      "regex": "app\\.use\\(\\s*requireAuth|requireRole",
+      "files_searched": 2
     },
     {
       "id": "ACC-002/verifier/5",
@@ -217,24 +251,12 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "src/app.js",
-        "src/server.js",
-        "src/routes/*.js"
+        "infra/**",
+        "README.md",
+        ".github/**"
       ],
-      "regex": "requireRole|router\\.use\\(|app\\.use\\(requireAuth",
-      "files_searched": 6
-    },
-    {
-      "id": "ACC-002/verifier/6",
-      "check_id": "ACC-002",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "infra/**/*.tf",
-        "README.md"
-      ],
-      "regex": "admin|ingress|waf|gateway|cidr|iap|auth",
-      "files_searched": 2
+      "regex": "admin|ingress|internal",
+      "files_searched": 3
     },
     {
       "id": "ACC-003/reviewer/1",
@@ -246,10 +268,22 @@
       "start_line": 12,
       "end_line": 15,
       "snippet_sha256": "9cdb3bd75966b879218e10db792abf12eb839a2686df77f8db8acccede9af313",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-003/reviewer/2",
+      "check_id": "ACC-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/routes/users.js",
+      "start_line": 27,
+      "end_line": 31,
+      "snippet_sha256": "be3f22e418231c5bbc118b3fd153855b053794448e982e27e18f3bc7e541dcbc",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "ACC-003/reviewer/3",
       "check_id": "ACC-003",
       "cited_by": "reviewer",
       "kind": "snippet",
@@ -258,20 +292,7 @@
       "start_line": 11,
       "end_line": 15,
       "snippet_sha256": "de9ea39eb23f167a5118020ee1afafe4a5f9ed01d2567826b6c48d2be5f98079",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "ACC-003/reviewer/3",
-      "check_id": "ACC-003",
-      "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        "src/*.js",
-        "src/*/*.js",
-        "package.json"
-      ],
-      "regex": "password|passwd|pwd|bcrypt|argon2|scrypt|pbkdf2|createHash",
-      "files_searched": 9
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-003/reviewer/4",
@@ -279,11 +300,22 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "src/*.js",
-        "src/*/*.js"
+        "**/*.js"
       ],
-      "regex": "jwt\\.sign|login|signin|sign-in",
-      "files_searched": 8
+      "regex": "password|passwd|pwd",
+      "files_searched": 9
+    },
+    {
+      "id": "ACC-003/reviewer/5",
+      "check_id": "ACC-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.js",
+        "package.json"
+      ],
+      "regex": "bcrypt|argon2|scrypt|pbkdf2|createHash",
+      "files_searched": 10
     },
     {
       "id": "ACC-004/reviewer/1",
@@ -292,10 +324,10 @@
       "kind": "snippet",
       "source": "repo",
       "path": "src/middleware/auth.js",
-      "start_line": 11,
-      "end_line": 18,
-      "snippet_sha256": "b21b5d6c811d40b6037e698f2f6414b4218f4afbb2f3b1b01e4477af0a80b8a5",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 8,
+      "end_line": 19,
+      "snippet_sha256": "01afe2a0a5cc452fc08a89b14a5ac3810bca216d16fea54a962788d309af47a2",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-004/reviewer/2",
@@ -303,11 +335,10 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "src/*.js",
-        "src/*/*.js"
+        "**/*.js"
       ],
-      "regex": "jwt\\.sign|jwt\\.decode|ignoreExpiration|maxAge|expiresIn",
-      "files_searched": 8
+      "regex": "ignoreExpiration|jwt\\.(decode|sign)",
+      "files_searched": 9
     },
     {
       "id": "ACC-004/reviewer/3",
@@ -315,11 +346,56 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "src/*.js",
-        "src/*/*.js"
+        "**/*.js"
       ],
       "regex": "cookie|session",
-      "files_searched": 8
+      "files_searched": 9
+    },
+    {
+      "id": "ACC-004/verifier/1",
+      "check_id": "ACC-004",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/app.js",
+      "start_line": 16,
+      "end_line": 18,
+      "snippet_sha256": "868d4ff5b3e7e0b6644e61f55db38306fe93eee2b415222f4819d1b8318fbaec",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "ACC-004/verifier/2",
+      "check_id": "ACC-004",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "package.json",
+      "start_line": 13,
+      "end_line": 13,
+      "snippet_sha256": "8f245128eaa2261c8f81ef9a9af8e9fb2286415fa0b94defb3d9142862105200",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "ACC-004/verifier/3",
+      "check_id": "ACC-004",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.js"
+      ],
+      "regex": "req\\.(query|headers|cookies)|x-api-key|api[-_]?key|passport|express-jwt|jose",
+      "files_searched": 9
+    },
+    {
+      "id": "ACC-004/verifier/4",
+      "check_id": "ACC-004",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.js"
+      ],
+      "regex": "ignoreExpiration|ignoreNotBefore|clockTolerance|maxAge|complete\\s*:",
+      "files_searched": 9
     },
     {
       "id": "ACC-005/reviewer/1",
@@ -331,7 +407,7 @@
       "start_line": 15,
       "end_line": 18,
       "snippet_sha256": "66a7a9038f21e817c257922e341a2458fb21b6edd8c61f2ac93beb1898a455d5",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-005/reviewer/2",
@@ -340,10 +416,10 @@
       "kind": "snippet",
       "source": "repo",
       "path": "src/middleware/auth.js",
-      "start_line": 12,
-      "end_line": 12,
-      "snippet_sha256": "9901e2cd7d431f78d5d9675fc5f7fbbf4dab1b0d3451f58cc70f6974229afc99",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 11,
+      "end_line": 18,
+      "snippet_sha256": "b21b5d6c811d40b6037e698f2f6414b4218f4afbb2f3b1b01e4477af0a80b8a5",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "ACC-005/reviewer/3",
@@ -351,11 +427,10 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "src/*.js",
-        "src/*/*.js"
+        "**/*.js"
       ],
-      "regex": "login|signin|sign-in|/token|forgot|reset|otp|mfa|verify.?code",
-      "files_searched": 8
+      "regex": "\\.(get|post|put|patch|delete|all)\\(['\"][^'\"]*(login|signin|sign-in|token|password|reset|forgot|otp|mfa|code)",
+      "files_searched": 9
     },
     {
       "id": "ACC-005/reviewer/4",
@@ -363,13 +438,12 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "src/*.js",
-        "src/*/*.js",
-        "package.json",
-        "infra/*.tf"
+        "**/*.js",
+        "**/*.tf",
+        "package.json"
       ],
-      "regex": "rate.?limit|throttle|limiter|lockout|attempts|waf|api_gateway|apigateway",
-      "files_searched": 10
+      "regex": "rate.?limit|throttl|limiter|lockout|attempts|wafv2|rate_based",
+      "files_searched": 11
     },
     {
       "id": "BCK-001/reviewer/1",
@@ -381,7 +455,7 @@
       "start_line": 29,
       "end_line": 31,
       "snippet_sha256": "bc73d52ada6b61750ee20b12cca42074ccff65ff14f15e07286d2c29e014910d",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "BCK-001/reviewer/2",
@@ -393,7 +467,7 @@
       "start_line": 40,
       "end_line": 43,
       "snippet_sha256": "2c875a843ce14490c666f822f6c5e66e16856c6aafcd3769250452dba580b76b",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "BCK-001/reviewer/3",
@@ -401,10 +475,9 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "**/*.tf",
-        "**/*.tf.json"
+        "**/*.tf"
       ],
-      "regex": "resource\\s+\"(aws_rds_cluster|aws_dynamodb_table|aws_docdb_cluster|aws_elasticache_\\w+|aws_redshift_cluster|aws_neptune_cluster)\"",
+      "regex": "aws_rds_cluster|aws_dynamodb_table|aws_docdb_cluster|aws_elasticache|aws_redshift|aws_neptune",
       "files_searched": 1
     },
     {
@@ -414,10 +487,10 @@
       "kind": "snippet",
       "source": "repo",
       "path": "infra/main.tf",
-      "start_line": 29,
-      "end_line": 44,
-      "snippet_sha256": "0af4c3785629163e690ab614df5d8002577309556a9370ab3b308da4943a12ea",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 40,
+      "end_line": 40,
+      "snippet_sha256": "b79608fb5513d3e84aa22db6a68d5da2bad547af12d1e11d04ec33fac714ba43",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "BCK-001/verifier/2",
@@ -425,16 +498,24 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "**/*.tf",
-        "**/*.tf.json",
-        "**/*.tfvars",
-        "**/*.{yml,yaml}"
+        "**/*.tf"
       ],
-      "regex": "backup_retention_period\\s*=\\s*0\\b|replicate_source_db|resource\\s+\"aws_(rds_cluster|dynamodb_table|docdb_cluster|elasticache_\\w+|redshift_cluster|neptune_cluster|memorydb_cluster|lightsail_database|opensearch_domain)\"|AWS::(RDS|DynamoDB)::",
-      "files_searched": 2
+      "regex": "backup_retention_period\\s*=\\s*(0|[1-6])\\s*$|replicate_source_db|aws_rds_cluster|aws_dynamodb_table|aws_docdb|aws_elasticache|aws_redshift|aws_neptune|aws_opensearch|aws_memorydb|aws_lightsail_database",
+      "files_searched": 1
     },
     {
       "id": "BCK-001/verifier/3",
+      "check_id": "BCK-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.{yml,yaml,json,js}"
+      ],
+      "regex": "AWS::RDS|AWS::DynamoDB|image:\\s*(postgres|mysql|mongo|redis)|mongodb://|redis://",
+      "files_searched": 12
+    },
+    {
+      "id": "BCK-001/verifier/4",
       "check_id": "BCK-001",
       "cited_by": "verifier",
       "kind": "snippet",
@@ -443,7 +524,7 @@
       "start_line": 3,
       "end_line": 3,
       "snippet_sha256": "a5c28a931fd4356127d267506009c3067ec65c120cdfeb862ff639bbba5c6469",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "BCK-002/reviewer/1",
@@ -455,7 +536,7 @@
       "start_line": 46,
       "end_line": 48,
       "snippet_sha256": "01f9c2f65ddff93cd9ff040d2cdc8a61e7ec504b30f239c9ce3dddae5b5907c2",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "BCK-002/reviewer/2",
@@ -467,7 +548,7 @@
       "start_line": 3,
       "end_line": 3,
       "snippet_sha256": "a5c28a931fd4356127d267506009c3067ec65c120cdfeb862ff639bbba5c6469",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "BCK-002/reviewer/3",
@@ -475,11 +556,23 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "**/*.tf",
-        "**/*.tf.json"
+        "**/*.tf"
       ],
       "regex": "versioning|replication|object_lock|aws_backup",
       "files_searched": 1
+    },
+    {
+      "id": "BCK-002/reviewer/4",
+      "check_id": "BCK-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf.json",
+        "**/*.tfvars",
+        "**/*.tfvars.json"
+      ],
+      "regex": null,
+      "files_searched": 15
     },
     {
       "id": "BCK-002/verifier/1",
@@ -491,7 +584,7 @@
       "start_line": 46,
       "end_line": 67,
       "snippet_sha256": "88d0da5040faa4e01f9b8a627174d3763ea93ecc468eddc79319ebaa082f460e",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "BCK-002/verifier/2",
@@ -503,7 +596,7 @@
       "start_line": 40,
       "end_line": 40,
       "snippet_sha256": "b79608fb5513d3e84aa22db6a68d5da2bad547af12d1e11d04ec33fac714ba43",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "BCK-002/verifier/3",
@@ -516,11 +609,21 @@
         "**/*.yml",
         "**/*.yaml",
         "**/*.json",
-        "**/*.js",
-        "**/*.md"
+        "**/*.js"
       ],
-      "regex": "versioning|replication|object_lock|aws_backup|backup_plan|backup_selection",
-      "files_searched": 14
+      "regex": "versioning|replication_configuration|aws_s3_bucket_replication|object_lock|aws_backup_|lifecycle_configuration",
+      "files_searched": 13
+    },
+    {
+      "id": "BCK-002/verifier/4",
+      "check_id": "BCK-002",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "^\\s*module\\s+\"",
+      "files_searched": 1
     },
     {
       "id": "BCK-003/reviewer/1",
@@ -532,7 +635,7 @@
       "start_line": 29,
       "end_line": 44,
       "snippet_sha256": "0af4c3785629163e690ab614df5d8002577309556a9370ab3b308da4943a12ea",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "BCK-003/reviewer/2",
@@ -540,11 +643,23 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "**/*.tf",
-        "**/*.tf.json"
+        "**/*.tf"
       ],
-      "regex": "multi_az|availability_zone|replica|standby|aws_rds_cluster",
+      "regex": "multi_az|replica|aws_rds_cluster|availability_zone|standby",
       "files_searched": 1
+    },
+    {
+      "id": "BCK-003/reviewer/3",
+      "check_id": "BCK-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf.json",
+        "**/*.tfvars",
+        "**/*.tfvars.json"
+      ],
+      "regex": null,
+      "files_searched": 15
     },
     {
       "id": "BCK-003/verifier/1",
@@ -556,7 +671,7 @@
       "start_line": 29,
       "end_line": 30,
       "snippet_sha256": "ab819deef3da7e164d6254c86b990b23987d92dc89cf5cd473ff1fac9c40e2be",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "BCK-003/verifier/2",
@@ -568,7 +683,7 @@
       "start_line": 3,
       "end_line": 3,
       "snippet_sha256": "a5c28a931fd4356127d267506009c3067ec65c120cdfeb862ff639bbba5c6469",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "BCK-003/verifier/3",
@@ -576,10 +691,26 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "**/*"
+        "**/*.tf",
+        "**/*.tf.json",
+        "**/*.tfvars",
+        "**/*.yml",
+        "**/*.yaml",
+        "**/*.json"
       ],
-      "regex": "multi_?az|replicate_source_db|aws_rds_cluster|AWS::RDS|^\\s*module\\s+\"",
-      "files_searched": 15
+      "regex": "multi_az|multi-az|multiaz|replicate_source_db|aws_rds_cluster|aurora|standby",
+      "files_searched": 4
+    },
+    {
+      "id": "BCK-003/verifier/4",
+      "check_id": "BCK-003",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "^\\s*module\\s+\"",
+      "files_searched": 1
     },
     {
       "id": "CHG-001/reviewer/1",
@@ -591,19 +722,19 @@
       "start_line": 1,
       "end_line": 3,
       "snippet_sha256": "f26f7fa3187e7bab364791e736af6dbae355f9f6ec2d8594538fa7de60b2c1b7",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CHG-001/reviewer/2",
       "check_id": "CHG-001",
       "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        "**/*.tf",
-        "**/*.tf.json"
-      ],
-      "regex": "github_branch_protection|github_repository_ruleset|required_approving_review_count|integrations/github",
-      "files_searched": 1
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 3,
+      "end_line": 8,
+      "snippet_sha256": "a7f92026211eb7da655c68582f92ff3cb95a52c69a4728fd35f4039e3e229b4a",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CHG-001/reviewer/3",
@@ -611,13 +742,11 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        ".github/rulesets/*",
-        ".github/settings.yml",
-        ".github/settings.yaml",
-        ".github/branch-protection*"
+        "**/*.tf",
+        "**/*.tf.json"
       ],
-      "regex": null,
-      "files_searched": 15
+      "regex": "github_branch_protection|github_repository_ruleset|required_approving_review_count|required_pull_request_reviews",
+      "files_searched": 1
     },
     {
       "id": "CHG-001/reviewer/4",
@@ -625,23 +754,10 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        ".github/workflows/*.yml",
-        ".github/workflows/*.yaml"
+        ".github/workflows/*.{yml,yaml}"
       ],
       "regex": "git push|contents:\\s*write",
       "files_searched": 1
-    },
-    {
-      "id": "CHG-001/reviewer/5",
-      "check_id": "CHG-001",
-      "cited_by": "reviewer",
-      "kind": "snippet",
-      "source": "repo",
-      "path": ".github/workflows/ci.yml",
-      "start_line": 9,
-      "end_line": 10,
-      "snippet_sha256": "893e619df25e8e991d1fccf5091944563f0dc5b2b977e71116e5b9fc02acbdc8",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
     },
     {
       "id": "CHG-002/reviewer/1",
@@ -653,7 +769,7 @@
       "start_line": 3,
       "end_line": 7,
       "snippet_sha256": "ea6da06f7bc6fdaac8adb22e1b9b7b754b299d5bc1f10a2580bcb727aabdcda4",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CHG-002/reviewer/2",
@@ -665,7 +781,7 @@
       "start_line": 12,
       "end_line": 22,
       "snippet_sha256": "7d21ac5730d31435dfb68439409bbfc013d9fb7c6ce15750b15cff8751dcb6d8",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CHG-002/reviewer/3",
@@ -680,86 +796,19 @@
       "files_searched": 1
     },
     {
-      "id": "CHG-002/reviewer/4",
-      "check_id": "CHG-002",
-      "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        ".github/rulesets/*",
-        ".github/settings.yml",
-        ".github/settings.yaml"
-      ],
-      "regex": null,
-      "files_searched": 15
-    },
-    {
       "id": "CHG-003/reviewer/1",
       "check_id": "CHG-003",
       "cited_by": "reviewer",
       "kind": "snippet",
       "source": "repo",
       "path": ".github/workflows/ci.yml",
-      "start_line": 12,
+      "start_line": 9,
       "end_line": 22,
-      "snippet_sha256": "7d21ac5730d31435dfb68439409bbfc013d9fb7c6ce15750b15cff8751dcb6d8",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "snippet_sha256": "4e19b22167c5946f398edabfd51f02734f92836c88927fdc9ee03f5d0d830173",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CHG-003/reviewer/2",
-      "check_id": "CHG-003",
-      "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        ".github/workflows/*.yml",
-        ".github/workflows/*.yaml"
-      ],
-      "regex": "deploy|release|environment:|terraform|kubectl|helm|gcloud|aws-actions|aws (ecs|lambda|s3)|id-token|secrets\\.",
-      "files_searched": 1
-    },
-    {
-      "id": "CHG-003/reviewer/3",
-      "check_id": "CHG-003",
-      "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        "**/deploy*",
-        "**/release*",
-        "Makefile",
-        "**/Makefile",
-        "Dockerfile",
-        "**/Dockerfile",
-        "docker-compose*.yml",
-        "Procfile",
-        "fly.toml",
-        "render.yaml",
-        "vercel.json",
-        "netlify.toml",
-        "app.yaml",
-        "scripts/*",
-        "bin/*",
-        ".gitlab-ci.yml",
-        ".circleci/config.yml",
-        "Jenkinsfile",
-        "azure-pipelines.yml",
-        "bitbucket-pipelines.yml"
-      ],
-      "regex": null,
-      "files_searched": 15
-    },
-    {
-      "id": "CHG-003/reviewer/4",
-      "check_id": "CHG-003",
-      "cited_by": "reviewer",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "package.json",
-      "start_line": 7,
-      "end_line": 10,
-      "snippet_sha256": "a47e68959876c59ba34ca856f2a67ebed5b01808d1543eabd0c9bfd7438a95e4",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "CHG-003/reviewer/5",
       "check_id": "CHG-003",
       "cited_by": "reviewer",
       "kind": "snippet",
@@ -768,18 +817,53 @@
       "start_line": 11,
       "end_line": 11,
       "snippet_sha256": "5a61b962594a813e2ebcb9aa51cd76dbda6c4a170da9986daa240a4b09f7dbcb",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
-      "id": "CHG-003/reviewer/6",
+      "id": "CHG-003/reviewer/3",
+      "check_id": "CHG-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "package.json",
+      "start_line": 7,
+      "end_line": 10,
+      "snippet_sha256": "a47e68959876c59ba34ca856f2a67ebed5b01808d1543eabd0c9bfd7438a95e4",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "CHG-003/reviewer/4",
       "check_id": "CHG-003",
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "**/*.tf"
+        ".github/workflows/*.{yml,yaml}"
       ],
-      "regex": "aws_ecs|aws_lambda|aws_apprunner|aws_instance|aws_eks|aws_codedeploy|aws_codepipeline|local-exec",
+      "regex": "deploy|release|environment:|terraform|kubectl|helm|gcloud|aws |id-token",
       "files_searched": 1
+    },
+    {
+      "id": "CHG-003/reviewer/5",
+      "check_id": "CHG-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/deploy*",
+        "**/release*",
+        "Makefile",
+        "**/Makefile",
+        "Procfile",
+        "Dockerfile",
+        "**/Dockerfile",
+        "fly.toml",
+        "render.yaml",
+        "vercel.json",
+        "netlify.toml",
+        "app.yaml",
+        "**/*.sh"
+      ],
+      "regex": null,
+      "files_searched": 15
     },
     {
       "id": "CRY-001/reviewer/1",
@@ -791,7 +875,7 @@
       "start_line": 29,
       "end_line": 29,
       "snippet_sha256": "0e843f930d0f7e64af568fe6db79e44cc6b7db2375dc6c0239e31bd40569dd49",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CRY-001/reviewer/2",
@@ -803,7 +887,7 @@
       "start_line": 38,
       "end_line": 39,
       "snippet_sha256": "0f688a2fbf78d49927ae384ceb68e9e8f820488fbc054e65a206a218bdeff8eb",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CRY-001/reviewer/3",
@@ -813,12 +897,24 @@
       "source": "repo",
       "path": "infra/main.tf",
       "start_line": 46,
-      "end_line": 59,
-      "snippet_sha256": "fe6c663a26ba4d07969a942b9556e041c90e2b234de7fb967fd045981cbabed7",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "end_line": 48,
+      "snippet_sha256": "01f9c2f65ddff93cd9ff040d2cdc8a61e7ec504b30f239c9ce3dddae5b5907c2",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CRY-001/reviewer/4",
+      "check_id": "CRY-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 50,
+      "end_line": 59,
+      "snippet_sha256": "6ca62b989c6afada3f2fd9b9af397c9ab9fe282980d02f0b942f78493f6c28a6",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "CRY-001/reviewer/5",
       "check_id": "CRY-001",
       "cited_by": "reviewer",
       "kind": "absence",
@@ -829,14 +925,14 @@
       "files_searched": 1
     },
     {
-      "id": "CRY-001/reviewer/5",
+      "id": "CRY-001/reviewer/6",
       "check_id": "CRY-001",
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
         "**/*.tf"
       ],
-      "regex": "resource\\s+\"aws_(ebs_volume|dynamodb_table|efs_file_system|elasticache|sqs_queue|sns_topic|redshift|rds_cluster|db_snapshot|opensearch|kinesis)",
+      "regex": "aws_ebs_volume|aws_dynamodb_table|aws_efs_file_system|aws_elasticache|aws_sqs_queue|aws_redshift|aws_rds_cluster|aws_sns_topic|aws_opensearch",
       "files_searched": 1
     },
     {
@@ -849,7 +945,7 @@
       "start_line": 24,
       "end_line": 27,
       "snippet_sha256": "45a867c2f7ec85b6e0158cafe60e35c46b8f57c4bd8b1576036fb6c7aead3277",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CRY-001/verifier/2",
@@ -859,7 +955,7 @@
       "globs": [
         "**/*.tf"
       ],
-      "regex": "resource\\s+\"(?!aws_(kms_key|db_instance|s3_bucket|s3_bucket_server_side_encryption_configuration|s3_bucket_public_access_block)\")",
+      "regex": "storage_encrypted\\s*=\\s*false|sse_algorithm\\s*=\\s*\"none\"|encrypted\\s*=\\s*false",
       "files_searched": 1
     },
     {
@@ -870,7 +966,7 @@
       "globs": [
         "**/*.tf"
       ],
-      "regex": "storage_encrypted\\s*=\\s*false|sse_algorithm\\s*=\\s*\"(?!aws:kms\")",
+      "regex": "resource\\s+\"aws_(ebs_volume|instance|launch_template|dynamodb_table|efs_file_system|elasticache_\\w+|sqs_queue|sns_topic|rds_cluster|redshift_\\w+|opensearch_\\w+|kinesis_\\w+|msk_\\w+|docdb_\\w+|neptune_\\w+|db_snapshot|backup_vault|cloudwatch_log_group|ecr_repository|secretsmanager_secret)\"",
       "files_searched": 1
     },
     {
@@ -879,9 +975,9 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "**/*.{yml,yaml,json,hcl,tfvars}"
+        "**/*.{yml,yaml,json}"
       ],
-      "regex": "AWS::|PersistentVolume|azurerm_|google_|volumes:",
+      "regex": "AWSTemplateFormatVersion|AWS::(RDS|S3|DynamoDB|SQS|EC2)::|kind:\\s*(PersistentVolume|StatefulSet)",
       "files_searched": 3
     },
     {
@@ -894,7 +990,7 @@
       "start_line": 5,
       "end_line": 9,
       "snippet_sha256": "ac76ef6bbae6342615d3cd7f248ddc2095751417dd06f505d5f63d4f34c0e196",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CRY-002/reviewer/2",
@@ -902,11 +998,10 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "**/*.tf",
-        ".github/**/*.{yml,yaml}"
+        "**/*.tf"
       ],
-      "regex": "aws_lb|aws_alb|aws_elb|cloudfront|api_gateway|apigatewayv2|listener|ingress|certificate",
-      "files_searched": 2
+      "regex": "aws_lb|aws_alb|aws_elb|aws_cloudfront|aws_api_gateway|aws_apigatewayv2|ingress|listener",
+      "files_searched": 1
     },
     {
       "id": "CRY-002/reviewer/3",
@@ -914,10 +1009,10 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "src/**/*.js"
+        "**/*.{js,cjs,mjs,ts,tsx}"
       ],
-      "regex": "https\\.createServer|createSecureServer|helmet|Strict-Transport-Security|hsts|trust proxy",
-      "files_searched": 8
+      "regex": "https\\.createServer|createSecureServer|Strict-Transport-Security|helmet|trust proxy",
+      "files_searched": 9
     },
     {
       "id": "CRY-003/reviewer/1",
@@ -929,19 +1024,18 @@
       "start_line": 5,
       "end_line": 8,
       "snippet_sha256": "adafb933b8450e150420bdcf9caceb44cb7d91c6a913e9236b612ec6b55c9313",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CRY-003/reviewer/2",
       "check_id": "CRY-003",
       "cited_by": "reviewer",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "package.json",
-      "start_line": 11,
-      "end_line": 15,
-      "snippet_sha256": "de9ea39eb23f167a5118020ee1afafe4a5f9ed01d2567826b6c48d2be5f98079",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "kind": "absence",
+      "globs": [
+        "**/*"
+      ],
+      "regex": "rejectUnauthorized\\s*:\\s*false|sslmode=|NODE_TLS_REJECT_UNAUTHORIZED|http://|--insecure",
+      "files_searched": 15
     },
     {
       "id": "CRY-003/reviewer/3",
@@ -949,26 +1043,9 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "src/**/*.js",
-        "test/**/*.js",
-        "infra/**/*.tf",
-        ".github/**/*.yml",
-        "package.json",
-        "README.md"
+        "**/*.{js,cjs,mjs,ts,tsx}"
       ],
-      "regex": "rejectUnauthorized\\s*:\\s*false|sslmode=|NODE_TLS_REJECT_UNAUTHORIZED|ssl\\s*[:=]\\s*false|--insecure",
-      "files_searched": 13
-    },
-    {
-      "id": "CRY-003/reviewer/4",
-      "check_id": "CRY-003",
-      "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        "src/**/*.js",
-        "package.json"
-      ],
-      "regex": "http://|redis|amqp|mongodb|createClient\\(|createConnection\\(|fetch\\(|axios|https?\\.request",
+      "regex": "createClient\\(|createConnection\\(|MongoClient|fetch\\(|axios|require\\('(node:)?https?'\\)",
       "files_searched": 9
     },
     {
@@ -977,11 +1054,11 @@
       "cited_by": "verifier",
       "kind": "snippet",
       "source": "repo",
-      "path": "src/db.js",
-      "start_line": 5,
-      "end_line": 8,
-      "snippet_sha256": "adafb933b8450e150420bdcf9caceb44cb7d91c6a913e9236b612ec6b55c9313",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "path": "package.json",
+      "start_line": 11,
+      "end_line": 15,
+      "snippet_sha256": "de9ea39eb23f167a5118020ee1afafe4a5f9ed01d2567826b6c48d2be5f98079",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CRY-003/verifier/2",
@@ -989,15 +1066,10 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "src/**/*.js",
-        "test/**/*.js",
-        "infra/**/*.tf",
-        ".github/**/*.yml",
-        "package.json",
-        "README.md"
+        "**/*"
       ],
-      "regex": "sslmode|no-verify|verify\\s*=\\s*false|InsecureSkipVerify|checkServerIdentity|NODE_EXTRA_CA_CERTS|strict-ssl|secureProtocol|minVersion",
-      "files_searched": 13
+      "regex": "rejectUnauthorized\\s*:\\s*false|sslmode|NODE_TLS_REJECT_UNAUTHORIZED|InsecureSkipVerify|verify\\s*=\\s*False|strictSSL|checkServerIdentity|ssl\\s*:\\s*false",
+      "files_searched": 15
     },
     {
       "id": "CRY-003/verifier/3",
@@ -1005,10 +1077,10 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "src/**/*.js"
+        "**/*.{js,cjs,mjs,ts,json,yml,yaml,tf}"
       ],
-      "regex": "require\\('(net|tls|http|https|dgram|child_process)'\\)|aws-sdk|@aws-sdk|S3Client|new Client\\(",
-      "files_searched": 8
+      "regex": "redis|amqp|mongodb|kafka|memcache|aws-sdk|@aws-sdk|nodemailer|smtp|new Client\\(",
+      "files_searched": 13
     },
     {
       "id": "CRY-003/verifier/4",
@@ -1016,9 +1088,9 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "infra/**/*.tf"
+        "**/*.tf"
       ],
-      "regex": "parameter_group|force_ssl|SecureTransport",
+      "regex": "parameter_group|force_ssl|ca_cert_identifier",
       "files_searched": 1
     },
     {
@@ -1031,7 +1103,7 @@
       "start_line": 12,
       "end_line": 15,
       "snippet_sha256": "9cdb3bd75966b879218e10db792abf12eb839a2686df77f8db8acccede9af313",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CRY-004/reviewer/2",
@@ -1040,10 +1112,10 @@
       "kind": "snippet",
       "source": "repo",
       "path": "package.json",
-      "start_line": 11,
-      "end_line": 15,
-      "snippet_sha256": "de9ea39eb23f167a5118020ee1afafe4a5f9ed01d2567826b6c48d2be5f98079",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 12,
+      "end_line": 16,
+      "snippet_sha256": "01bb8897d1d9a5f13a213cf10f4c89a17a38a51e3bc7df5dba17ef22205c2d99",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CRY-004/reviewer/3",
@@ -1051,10 +1123,10 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "src/**/*.js"
+        "**/*.{js,cjs,mjs,ts,tsx}"
       ],
-      "regex": "md5|sha1|\\bdes\\b|3des|rc4|ecb|createCipher|Math\\.random",
-      "files_searched": 8
+      "regex": "md5|sha1|Math\\.random|createCipher|createHash|createHmac|randomBytes|randomUUID",
+      "files_searched": 9
     },
     {
       "id": "CRY-004/reviewer/4",
@@ -1062,10 +1134,10 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "src/**/*.js"
+        "**/*.{js,cjs,mjs,ts,tsx}"
       ],
-      "regex": "createHash|createHmac|randomBytes|randomUUID|jwt\\.sign|HS256",
-      "files_searched": 8
+      "regex": "require\\('(node:)?crypto'\\)|jwt\\.sign",
+      "files_searched": 9
     },
     {
       "id": "CRY-004/verifier/1",
@@ -1073,12 +1145,10 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "**/*.js",
-        "**/*.tf",
-        "**/*.yml"
+        "**/*"
       ],
-      "regex": "require\\(['\"](node:)?crypto['\"]\\)|createCipher|createHash|Math\\.random|md5|sha-?1\\b|rc4|aes-[0-9]+-ecb",
-      "files_searched": 11
+      "regex": "md5|sha-?1|\\bdes\\b|3des|rc4|ecb|Math\\.random|createCipher",
+      "files_searched": 15
     },
     {
       "id": "CRY-004/verifier/2",
@@ -1086,11 +1156,11 @@
       "cited_by": "verifier",
       "kind": "snippet",
       "source": "repo",
-      "path": "src/db.js",
-      "start_line": 5,
-      "end_line": 8,
-      "snippet_sha256": "adafb933b8450e150420bdcf9caceb44cb7d91c6a913e9236b612ec6b55c9313",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "path": "infra/main.tf",
+      "start_line": 55,
+      "end_line": 56,
+      "snippet_sha256": "514aa90f04c245d91129a3a0db21f9d3a482cba8ef86bd8eac73e65aede7df19",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CRY-004/verifier/3",
@@ -1098,11 +1168,23 @@
       "cited_by": "verifier",
       "kind": "snippet",
       "source": "repo",
-      "path": "infra/main.tf",
-      "start_line": 54,
-      "end_line": 57,
-      "snippet_sha256": "f26013303794e65752ba48dbdd77a0648a3029778bc2f465eebcfc04a3d26b77",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "path": "src/db.js",
+      "start_line": 7,
+      "end_line": 7,
+      "snippet_sha256": "9324e8b8c6d8fb357b746064b874796ce2932af19ea0a56379c9474d767a3e53",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "CRY-004/verifier/4",
+      "check_id": "CRY-004",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/routes/users.js",
+      "start_line": 30,
+      "end_line": 30,
+      "snippet_sha256": "b1c4b5abb210a7f367ec9e86135daa67ec96c86324e30d2cfa7ef296a2911612",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CRY-005/reviewer/1",
@@ -1114,7 +1196,7 @@
       "start_line": 24,
       "end_line": 27,
       "snippet_sha256": "45a867c2f7ec85b6e0158cafe60e35c46b8f57c4bd8b1576036fb6c7aead3277",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CRY-005/reviewer/2",
@@ -1124,7 +1206,18 @@
       "globs": [
         "**/*.tf"
       ],
-      "regex": "aws_kms_key_policy|^\\s*policy\\s*=|Principal|aws_kms_grant|aws_iam",
+      "regex": "aws_kms_key_policy|^\\s*policy\\s*=|Principal|kms:",
+      "files_searched": 1
+    },
+    {
+      "id": "CRY-005/reviewer/3",
+      "check_id": "CRY-005",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "google_kms_crypto_key|azurerm_key_vault_key|aws_kms_external_key|aws_kms_replica_key",
       "files_searched": 1
     },
     {
@@ -1134,13 +1227,37 @@
       "kind": "snippet",
       "source": "repo",
       "path": "infra/main.tf",
-      "start_line": 39,
-      "end_line": 39,
-      "snippet_sha256": "5fcd5f7ec98520adca5049977ebcf0bae0239dc3c634de360a458dfd0413a09b",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 24,
+      "end_line": 27,
+      "snippet_sha256": "45a867c2f7ec85b6e0158cafe60e35c46b8f57c4bd8b1576036fb6c7aead3277",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "CRY-005/verifier/2",
+      "check_id": "CRY-005",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf",
+        "**/*.tf.json",
+        "**/*.tfvars"
+      ],
+      "regex": "aws_kms_grant|customer_master_key_spec|key_usage|enable_key_rotation\\s*=\\s*false|rotation_period_in_days",
+      "files_searched": 1
+    },
+    {
+      "id": "CRY-005/verifier/3",
+      "check_id": "CRY-005",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.{yml,yaml,json,js,ts}"
+      ],
+      "regex": "AWS::KMS::Key|aws_kms_key|kms\\.Key\\(|EnableKeyRotation",
+      "files_searched": 12
+    },
+    {
+      "id": "CRY-005/verifier/4",
       "check_id": "CRY-005",
       "cited_by": "verifier",
       "kind": "snippet",
@@ -1149,30 +1266,7 @@
       "start_line": 55,
       "end_line": 56,
       "snippet_sha256": "514aa90f04c245d91129a3a0db21f9d3a482cba8ef86bd8eac73e65aede7df19",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "CRY-005/verifier/3",
-      "check_id": "CRY-005",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "**/*.tf"
-      ],
-      "regex": "enable_key_rotation\\s*=\\s*false|customer_master_key_spec|aws_kms_external_key|aws_kms_replica_key|\"\\*\"",
-      "files_searched": 1
-    },
-    {
-      "id": "CRY-005/verifier/4",
-      "check_id": "CRY-005",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "**/*.{yml,yaml,json,js,md}",
-        "CODEOWNERS"
-      ],
-      "regex": "kms|Principal|key_?rotation",
-      "files_searched": 14
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "DAT-001/reviewer/1",
@@ -1181,10 +1275,10 @@
       "kind": "snippet",
       "source": "repo",
       "path": "src/routes/users.js",
-      "start_line": 10,
-      "end_line": 10,
-      "snippet_sha256": "50d06ad7a301c23b473fc0c1e57f8a4b2724904d965cd7bf37530a0c86179320",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 27,
+      "end_line": 31,
+      "snippet_sha256": "be3f22e418231c5bbc118b3fd153855b053794448e982e27e18f3bc7e541dcbc",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "DAT-001/reviewer/2",
@@ -1192,61 +1286,80 @@
       "cited_by": "reviewer",
       "kind": "snippet",
       "source": "repo",
-      "path": "src/routes/admin-reports.js",
-      "start_line": 22,
-      "end_line": 22,
-      "snippet_sha256": "6c0a623c1b193f2fdaf9b808ff0c84b275103f49b57d0866e8e97ceb33ae467c",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "path": "src/app.js",
+      "start_line": 15,
+      "end_line": 18,
+      "snippet_sha256": "66a7a9038f21e817c257922e341a2458fb21b6edd8c61f2ac93beb1898a455d5",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "DAT-001/reviewer/3",
       "check_id": "DAT-001",
       "cited_by": "reviewer",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "src/routes/invoices.js",
-      "start_line": 27,
-      "end_line": 27,
-      "snippet_sha256": "277dff2ff435f02d63c751060b8b1535fd17839d9c608589d6550f375c740933",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "kind": "absence",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx,sql,py,go,sh}"
+      ],
+      "regex": "DELETE FROM|\\.delete\\(|\\.destroy\\(|\\.remove\\(|deleteUser|delete_user|deleteAccount|delete_account",
+      "files_searched": 9
     },
     {
       "id": "DAT-001/reviewer/4",
       "check_id": "DAT-001",
       "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx,sql,py,go,sh}"
+      ],
+      "regex": "anonymi[sz]e|erase|purge|gdpr|forgotten|deleted_at|soft.?delete|ON DELETE CASCADE|DeleteObject|TRUNCATE|DROP TABLE",
+      "files_searched": 9
+    },
+    {
+      "id": "DAT-001/verifier/1",
+      "check_id": "DAT-001",
+      "cited_by": "verifier",
       "kind": "snippet",
       "source": "repo",
-      "path": "README.md",
-      "start_line": 3,
-      "end_line": 3,
-      "snippet_sha256": "a5c28a931fd4356127d267506009c3067ec65c120cdfeb862ff639bbba5c6469",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "path": "src/routes/admin-reports.js",
+      "start_line": 22,
+      "end_line": 22,
+      "snippet_sha256": "6c0a623c1b193f2fdaf9b808ff0c84b275103f49b57d0866e8e97ceb33ae467c",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
-      "id": "DAT-001/reviewer/5",
+      "id": "DAT-001/verifier/2",
       "check_id": "DAT-001",
-      "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        "src/**/*.js",
-        "test/**/*.js",
-        "**/*.sql"
-      ],
-      "regex": "DELETE FROM|\\.delete\\(|\\.destroy\\(|\\.remove\\(|delete_?user|delete_?account|anonymi[sz]e|erase|purge|gdpr|deleted_at|soft.?delete|DeleteObject",
-      "files_searched": 9
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "package.json",
+      "start_line": 7,
+      "end_line": 10,
+      "snippet_sha256": "a47e68959876c59ba34ca856f2a67ebed5b01808d1543eabd0c9bfd7438a95e4",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
-      "id": "DAT-001/reviewer/6",
+      "id": "DAT-001/verifier/3",
       "check_id": "DAT-001",
-      "cited_by": "reviewer",
+      "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "src/**/*.js",
-        "test/**/*.js",
-        "**/*.sql"
+        "**/*.{js,json,md,yml,yaml,tf,sql,sh}",
+        "CODEOWNERS"
       ],
-      "regex": "INSERT INTO users|UPDATE users",
-      "files_searched": 9
+      "regex": "delete|anonymi[sz]|erase|purge|truncate|router\\.(delete|patch)|SET\\s+(email|name)\\s*=\\s*(NULL|'')",
+      "files_searched": 15
+    },
+    {
+      "id": "DAT-001/verifier/4",
+      "check_id": "DAT-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "lifecycle|expiration|expire|noncurrent_version",
+      "files_searched": 1
     },
     {
       "id": "DAT-002/reviewer/1",
@@ -1258,7 +1371,7 @@
       "start_line": 46,
       "end_line": 48,
       "snippet_sha256": "01f9c2f65ddff93cd9ff040d2cdc8a61e7ec504b30f239c9ce3dddae5b5907c2",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "DAT-002/reviewer/2",
@@ -1270,35 +1383,10 @@
       "start_line": 3,
       "end_line": 3,
       "snippet_sha256": "a5c28a931fd4356127d267506009c3067ec65c120cdfeb862ff639bbba5c6469",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "DAT-002/reviewer/3",
-      "check_id": "DAT-002",
-      "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        "**/*.tf"
-      ],
-      "regex": "aws_s3_bucket_lifecycle_configuration|lifecycle_rule|expiration|ttl\\s*\\{|time_to_live|retention_in_days|retention_policy|delete_after",
-      "files_searched": 1
-    },
-    {
-      "id": "DAT-002/reviewer/4",
-      "check_id": "DAT-002",
-      "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        "src/**/*.js",
-        "test/**/*.js",
-        ".github/workflows/*.{yml,yaml}",
-        "**/*.sql"
-      ],
-      "regex": "cron|schedule|retention|expire|cleanup|clean_up|purge|prune|ttl|older than|INTERVAL",
-      "files_searched": 10
-    },
-    {
-      "id": "DAT-002/reviewer/5",
       "check_id": "DAT-002",
       "cited_by": "reviewer",
       "kind": "snippet",
@@ -1307,7 +1395,30 @@
       "start_line": 40,
       "end_line": 40,
       "snippet_sha256": "b79608fb5513d3e84aa22db6a68d5da2bad547af12d1e11d04ec33fac714ba43",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "DAT-002/reviewer/4",
+      "check_id": "DAT-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "aws_s3_bucket_lifecycle_configuration|lifecycle_rule|lifecycle|expiration|ttl|time_to_live|retention_in_days|retention_policy|delete_after",
+      "files_searched": 1
+    },
+    {
+      "id": "DAT-002/reviewer/5",
+      "check_id": "DAT-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx,sql,py,go,sh}",
+        ".github/workflows/*.{yml,yaml}"
+      ],
+      "regex": "cron|schedule|retention|expire|cleanup|clean_up|purge|prune|ttl|older than|INTERVAL",
+      "files_searched": 10
     },
     {
       "id": "DAT-002/verifier/1",
@@ -1319,22 +1430,19 @@
       "start_line": 50,
       "end_line": 67,
       "snippet_sha256": "bd10834095407f83b8f3d46899c114a7ff69d5efc614dfca46a994976e6325c1",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "DAT-002/verifier/2",
       "check_id": "DAT-002",
       "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "**/*.tf",
-        "**/*.js",
-        "**/*.{yml,yaml}",
-        "**/*.md",
-        "package.json"
-      ],
-      "regex": "lifecycle|expir|object_lock|setInterval|setTimeout|cron|schedule|cleanup|purge|prune|ttl|maxAge|older than",
-      "files_searched": 13
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/routes/users.js",
+      "start_line": 28,
+      "end_line": 28,
+      "snippet_sha256": "38b0ebebddf438d2ff996e09b1cf3db1407521d1af4070991783373c43a4b704",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "DAT-002/verifier/3",
@@ -1342,13 +1450,50 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "**/*.tf"
+        "src/**/*.js",
+        "test/**/*.js",
+        "infra/**/*.tf"
       ],
-      "regex": "^\\s*module\\s+\"|aws_cloudwatch_log_group|aws_dynamodb_table|aws_backup_",
+      "regex": "DELETE FROM|\\.delete\\(|DeleteObject|TRUNCATE|DROP TABLE",
+      "files_searched": 10
+    },
+    {
+      "id": "DAT-002/verifier/4",
+      "check_id": "DAT-002",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.{yml,yaml}"
+      ],
+      "regex": "schedule|cron",
       "files_searched": 1
     },
     {
       "id": "DAT-003/reviewer/1",
+      "check_id": "DAT-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "test/auth.test.js",
+      "start_line": 13,
+      "end_line": 16,
+      "snippet_sha256": "c4977e1dce5bc8bcfac823294e7131cc75bd89fb8fac8f93f278ac63c2b41fa5",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "DAT-003/reviewer/2",
+      "check_id": "DAT-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 29,
+      "end_line": 30,
+      "snippet_sha256": "ab819deef3da7e164d6254c86b990b23987d92dc89cf5cd473ff1fac9c40e2be",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "DAT-003/reviewer/3",
       "check_id": "DAT-003",
       "cited_by": "reviewer",
       "kind": "absence",
@@ -1359,13 +1504,17 @@
         "**/factories/**",
         "**/testdata/**",
         "**/*.fixture.*",
-        "**/mock*/**"
+        "**/mock*/**",
+        "**/*.sql",
+        "**/*.sh",
+        "**/Makefile",
+        "Makefile"
       ],
       "regex": null,
       "files_searched": 15
     },
     {
-      "id": "DAT-003/reviewer/2",
+      "id": "DAT-003/reviewer/4",
       "check_id": "DAT-003",
       "cited_by": "reviewer",
       "kind": "absence",
@@ -1374,32 +1523,8 @@
         "Makefile",
         "**/Makefile"
       ],
-      "regex": "pg_dump|pg_restore|mysqldump|mongodump|snapshot_identifier|restore_to_point_in_time|anonymi[sz]e|mask|faker|scrub",
+      "regex": "pg_dump|pg_restore|mysqldump|mongodump|restore|snapshot_identifier|anonymi[sz]e|mask|faker|scrub|staging",
       "files_searched": 12
-    },
-    {
-      "id": "DAT-003/reviewer/3",
-      "check_id": "DAT-003",
-      "cited_by": "reviewer",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "test/auth.test.js",
-      "start_line": 13,
-      "end_line": 16,
-      "snippet_sha256": "c4977e1dce5bc8bcfac823294e7131cc75bd89fb8fac8f93f278ac63c2b41fa5",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "DAT-003/reviewer/4",
-      "check_id": "DAT-003",
-      "cited_by": "reviewer",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "infra/main.tf",
-      "start_line": 30,
-      "end_line": 30,
-      "snippet_sha256": "90e7a3422f21f38db9c93790110067063380fd247b268592ebc199163a067646",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
     },
     {
       "id": "INF-001/reviewer/1",
@@ -1420,10 +1545,13 @@
       "kind": "absence",
       "globs": [
         "**/*.tf",
-        "**/*.tf.json"
+        "**/*.tf.json",
+        "**/*.json",
+        "**/*.yml",
+        "**/*.yaml"
       ],
-      "regex": "assume_role_policy|Principal|AdministratorAccess|PowerUserAccess|\\bpolicy\\s*=",
-      "files_searched": 1
+      "regex": "AdministratorAccess|PowerUserAccess|\"?Principal\"?\\s*[:=]|assume_role_policy|\"?Statement\"?\\s*[:=]",
+      "files_searched": 4
     },
     {
       "id": "INF-001/reviewer/3",
@@ -1435,7 +1563,7 @@
       "start_line": 24,
       "end_line": 27,
       "snippet_sha256": "45a867c2f7ec85b6e0158cafe60e35c46b8f57c4bd8b1576036fb6c7aead3277",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "INF-002/reviewer/1",
@@ -1447,7 +1575,7 @@
       "start_line": 46,
       "end_line": 48,
       "snippet_sha256": "01f9c2f65ddff93cd9ff040d2cdc8a61e7ec504b30f239c9ce3dddae5b5907c2",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "INF-002/reviewer/2",
@@ -1459,7 +1587,7 @@
       "start_line": 61,
       "end_line": 67,
       "snippet_sha256": "597a62b486f3da6a5f2ae4dfe96ddb31ae7477db0a4841a868fabc95060cea08",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "INF-002/reviewer/3",
@@ -1470,7 +1598,19 @@
         "**/*.tf",
         "**/*.tf.json"
       ],
-      "regex": "aws_s3_bucket_policy|aws_s3_bucket_acl|acl\\s*=|public-read|Principal|aws_s3_bucket_website",
+      "regex": "aws_s3_bucket_policy|aws_s3_bucket_acl|acl\\s*=|public-read|Principal|aws_s3_bucket_website|aws_s3_access_point",
+      "files_searched": 1
+    },
+    {
+      "id": "INF-002/reviewer/4",
+      "check_id": "INF-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf",
+        "**/*.tf.json"
+      ],
+      "regex": "google_storage_bucket|azurerm_storage_account|azurerm_storage_container|allUsers|allAuthenticatedUsers",
       "files_searched": 1
     },
     {
@@ -1483,7 +1623,7 @@
       "start_line": 61,
       "end_line": 67,
       "snippet_sha256": "597a62b486f3da6a5f2ae4dfe96ddb31ae7477db0a4841a868fabc95060cea08",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "INF-002/verifier/2",
@@ -1492,14 +1632,10 @@
       "kind": "absence",
       "globs": [
         "**/*.tf",
-        "**/*.tf.json",
-        "**/*.tfvars",
-        "**/*.yml",
-        "**/*.yaml",
-        "**/*.json"
+        "**/*.tf.json"
       ],
-      "regex": "aws_s3_bucket_policy|aws_s3_bucket_acl|aws_s3_bucket_ownership_controls|aws_s3_bucket_website|aws_s3_access_point|AWS::S3::|public-read|\"Principal\"|google_storage_bucket|azurerm_storage",
-      "files_searched": 4
+      "regex": "^\\s*module\\s+\"|aws_s3_bucket_ownership_controls|aws_s3_bucket_cors_configuration|aws_iam_policy_document|aws_cloudfront",
+      "files_searched": 1
     },
     {
       "id": "INF-002/verifier/3",
@@ -1507,10 +1643,12 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "infra/**/*.tf"
+        "src/**/*.js",
+        ".github/**/*.{yml,yaml}",
+        "package.json"
       ],
-      "regex": "(block_public_acls|block_public_policy|ignore_public_acls|restrict_public_buckets)\\s*=\\s*(false|var\\.|local\\.)",
-      "files_searched": 1
+      "regex": "PutBucketPolicy|PutBucketAcl|PutObjectAcl|PutPublicAccessBlock|public-read|s3api|aws s3 ",
+      "files_searched": 10
     },
     {
       "id": "INF-002/verifier/4",
@@ -1518,12 +1656,10 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "src/**/*.js",
-        "test/**/*.js",
-        "package.json"
+        "**/*.{yml,yaml,json,ts,js}"
       ],
-      "regex": "client-s3|aws-sdk|PutObjectAcl|PutBucketAcl|PutBucketPolicy|public-read|\\bACL\\b",
-      "files_searched": 10
+      "regex": "AWS::S3::Bucket|s3\\.Bucket\\(|google_storage_bucket|azurerm_storage",
+      "files_searched": 12
     },
     {
       "id": "INF-003/reviewer/1",
@@ -1535,7 +1671,7 @@
       "start_line": 29,
       "end_line": 44,
       "snippet_sha256": "0af4c3785629163e690ab614df5d8002577309556a9370ab3b308da4943a12ea",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "INF-003/reviewer/2",
@@ -1546,7 +1682,7 @@
         "**/*.tf",
         "**/*.tf.json"
       ],
-      "regex": "aws_security_group|aws_vpc_security_group|ingress|cidr_blocks|0\\.0\\.0\\.0/0|::/0|from_port|to_port",
+      "regex": "0\\.0\\.0\\.0/0|::/0|cidr_blocks|ingress|from_port|to_port|source_ranges|aws_security_group|google_compute_firewall|azurerm_network_security",
       "files_searched": 1
     },
     {
@@ -1558,7 +1694,19 @@
         "**/*.tf",
         "**/*.tf.json"
       ],
-      "regex": "aws_elasticache|aws_rds_cluster|aws_redshift|aws_docdb|aws_opensearch|aws_memorydb|aws_instance",
+      "regex": "aws_elasticache|aws_rds_cluster|aws_redshift|aws_docdb|aws_neptune|aws_opensearch|aws_elasticsearch|aws_memorydb|google_sql|google_redis|azurerm_(postgresql|mysql|mssql|redis|cosmosdb)",
+      "files_searched": 1
+    },
+    {
+      "id": "INF-003/reviewer/4",
+      "check_id": "INF-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf",
+        "**/*.tf.json"
+      ],
+      "regex": "aws_instance|assign_public_ip|associate_public_ip_address|aws_network_acl",
       "files_searched": 1
     },
     {
@@ -1571,19 +1719,18 @@
       "start_line": 42,
       "end_line": 42,
       "snippet_sha256": "bf6086f184a5c2a511a4c70feee54bdb8946fa53bc001d4238b80ac6fed7058a",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "INF-003/verifier/2",
       "check_id": "INF-003",
       "cited_by": "verifier",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "infra/main.tf",
-      "start_line": 61,
-      "end_line": 67,
-      "snippet_sha256": "597a62b486f3da6a5f2ae4dfe96ddb31ae7477db0a4841a868fabc95060cea08",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "kind": "absence",
+      "globs": [
+        "**/*.{yml,yaml,json,js,md,tf}"
+      ],
+      "regex": "0\\.0\\.0\\.0/0|::/0|AWS::(RDS|EC2|ElastiCache)|hostPort|type:\\s*LoadBalancer|publicly_accessible\\s*=\\s*true",
+      "files_searched": 14
     },
     {
       "id": "INF-003/verifier/3",
@@ -1591,27 +1738,10 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "**/*.tf",
-        "**/*.tf.json",
-        "**/*.{yml,yaml}",
-        "**/*.json"
+        "**/*.tf"
       ],
-      "regex": "0\\.0\\.0\\.0/0|::/0|publicly_accessible\\s*[=:]\\s*\"?true|vpc_security_group_ids|elasticache|redis|mongo",
-      "files_searched": 4
-    },
-    {
-      "id": "INF-003/verifier/4",
-      "check_id": "INF-003",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "**/docker-compose*.{yml,yaml}",
-        "**/compose*.{yml,yaml}",
-        "**/*.tfvars",
-        "**/Dockerfile*"
-      ],
-      "regex": ".",
-      "files_searched": 0
+      "regex": "vpc_security_group_ids|aws_security_group|aws_vpc_security_group|aws_elasticache|aws_rds_cluster",
+      "files_searched": 1
     },
     {
       "id": "INF-004/reviewer/1",
@@ -1623,7 +1753,7 @@
       "start_line": 1,
       "end_line": 9,
       "snippet_sha256": "5d6a1433ef67a76bfec5e3796b71aecc20bde73a0633a8a5b126cf73e028de19",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "INF-004/reviewer/2",
@@ -1634,7 +1764,7 @@
         "**/*.tf",
         "**/*.tf.json"
       ],
-      "regex": "backend\\s+\"|cloud\\s*\\{|dynamodb_table|use_lockfile|encrypt\\s*=",
+      "regex": "backend\\s+\"|cloud\\s*\\{|encrypt\\s*=|dynamodb_table|use_lockfile",
       "files_searched": 1
     },
     {
@@ -1657,9 +1787,9 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
+        "**/terragrunt.hcl",
         "**/*.tfbackend",
         "**/backend.hcl",
-        "**/terragrunt.hcl",
         "**/*.tfvars"
       ],
       "regex": null,
@@ -1674,7 +1804,7 @@
         ".github/workflows/*.yml",
         ".github/workflows/*.yaml"
       ],
-      "regex": "terraform|tofu|backend-config",
+      "regex": "terraform|tofu|terragrunt|backend-config",
       "files_searched": 1
     },
     {
@@ -1687,7 +1817,7 @@
       "start_line": 8,
       "end_line": 18,
       "snippet_sha256": "5c35c831746806f8825bd3e26075127555d853bcba9a13cca87e368fa2c045e5",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "LOG-001/reviewer/2",
@@ -1699,7 +1829,7 @@
       "start_line": 18,
       "end_line": 18,
       "snippet_sha256": "47a559f9e64d67ad2e5e52677bf369ee54034ea8aa90ca7c49d4a82af6d9c9ed",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "LOG-001/reviewer/3",
@@ -1711,7 +1841,7 @@
       "start_line": 20,
       "end_line": 27,
       "snippet_sha256": "1c47ebe4c6b7d8403fa2ba55a1ae18eee56c9e3f6efd40fe1990a1367b66821d",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "LOG-001/reviewer/4",
@@ -1723,7 +1853,7 @@
         "src/routes/*.js",
         "src/db.js"
       ],
-      "regex": "console\\.|logger|audit|winston|pino|bunyan|morgan",
+      "regex": "console\\.|logger|audit|\\blog\\(",
       "files_searched": 6
     },
     {
@@ -1732,37 +1862,14 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
+        "src/**/*.js",
         "package.json"
       ],
-      "regex": "winston|pino|bunyan|morgan|log4js",
-      "files_searched": 1
+      "regex": "morgan|pino|winston|bunyan|express-winston",
+      "files_searched": 9
     },
     {
       "id": "LOG-001/verifier/1",
-      "check_id": "LOG-001",
-      "cited_by": "verifier",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "src/middleware/auth.js",
-      "start_line": 22,
-      "end_line": 29,
-      "snippet_sha256": "f2a1fe3767a436043d488fb8796587ed0f8eb902bdab4a0083ecf13eae7e68c7",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "LOG-001/verifier/2",
-      "check_id": "LOG-001",
-      "cited_by": "verifier",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "src/routes/admin-reports.js",
-      "start_line": 8,
-      "end_line": 18,
-      "snippet_sha256": "bfd679bc4f28b7acac726ce3a358287184a741eadac71141c07923c689825aa7",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "LOG-001/verifier/3",
       "check_id": "LOG-001",
       "cited_by": "verifier",
       "kind": "snippet",
@@ -1771,7 +1878,30 @@
       "start_line": 20,
       "end_line": 23,
       "snippet_sha256": "8078f6af13eaad5cf7b4453853a5fdf43062a531512adb249d7a05755a770013",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "LOG-001/verifier/2",
+      "check_id": "LOG-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/middleware/auth.js",
+      "start_line": 24,
+      "end_line": 26,
+      "snippet_sha256": "ae52b3e6b36a71117017bc114d7709f5fdaa91f2ff438ebbaa13b0d74794739b",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "LOG-001/verifier/3",
+      "check_id": "LOG-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "src/**/*.js"
+      ],
+      "regex": "audit|logger|console\\.(info|warn|debug)",
+      "files_searched": 8
     },
     {
       "id": "LOG-001/verifier/4",
@@ -1779,23 +1909,13 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "src/**/*.js"
-      ],
-      "regex": "logger|audit|winston|pino|bunyan|morgan|log4js|process\\.stdout|process\\.stderr",
-      "files_searched": 8
-    },
-    {
-      "id": "LOG-001/verifier/5",
-      "check_id": "LOG-001",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
         "infra/**/*.tf",
         "README.md",
-        ".github/**/*.yml"
+        "package.json",
+        ".github/workflows/*.yml"
       ],
-      "regex": "log|audit|trail|gateway|aws_lb|identity|cognito|auth0|okta",
-      "files_searched": 3
+      "regex": "cloudwatch|cloudtrail|access_log|aws_lb|api_gateway|cognito|log_group|morgan|pino|winston",
+      "files_searched": 4
     },
     {
       "id": "LOG-002/reviewer/1",
@@ -1804,10 +1924,10 @@
       "kind": "snippet",
       "source": "repo",
       "path": "src/app.js",
-      "start_line": 20,
-      "end_line": 23,
-      "snippet_sha256": "8078f6af13eaad5cf7b4453853a5fdf43062a531512adb249d7a05755a770013",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 13,
+      "end_line": 13,
+      "snippet_sha256": "ddb2589a1ec52e1669d217d659b56e124cf4eec0f9ca19b50f970ed9eff8c15d",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "LOG-002/reviewer/2",
@@ -1816,10 +1936,10 @@
       "kind": "snippet",
       "source": "repo",
       "path": "src/app.js",
-      "start_line": 13,
-      "end_line": 13,
-      "snippet_sha256": "ddb2589a1ec52e1669d217d659b56e124cf4eec0f9ca19b50f970ed9eff8c15d",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 20,
+      "end_line": 23,
+      "snippet_sha256": "8078f6af13eaad5cf7b4453853a5fdf43062a531512adb249d7a05755a770013",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "LOG-002/reviewer/3",
@@ -1828,24 +1948,13 @@
       "kind": "snippet",
       "source": "repo",
       "path": "src/server.js",
-      "start_line": 7,
-      "end_line": 9,
-      "snippet_sha256": "eee2574adf06e0e78c3c6a78ea8e5860a23e3fe530f5453b3a1384e2628d59e0",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 8,
+      "end_line": 8,
+      "snippet_sha256": "3f4d96040783a07c9cec290bab3a362cf328d9144a051edf8338c206b20c8f3b",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "LOG-002/reviewer/4",
-      "check_id": "LOG-002",
-      "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        "src/**/*.js"
-      ],
-      "regex": "console\\.[a-z]+\\(.*(req\\b|request|body|headers|password|token|authorization|secret|cookie)",
-      "files_searched": 8
-    },
-    {
-      "id": "LOG-002/reviewer/5",
       "check_id": "LOG-002",
       "cited_by": "reviewer",
       "kind": "absence",
@@ -1857,6 +1966,17 @@
       "files_searched": 9
     },
     {
+      "id": "LOG-002/reviewer/5",
+      "check_id": "LOG-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "node_modules/**"
+      ],
+      "regex": null,
+      "files_searched": 15
+    },
+    {
       "id": "LOG-003/reviewer/1",
       "check_id": "LOG-003",
       "cited_by": "reviewer",
@@ -1864,9 +1984,9 @@
       "source": "repo",
       "path": "infra/main.tf",
       "start_line": 24,
-      "end_line": 30,
-      "snippet_sha256": "7cd43893e7887443fa88762558d28fa3b06f546829db025574b5157815ee90cc",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "end_line": 27,
+      "snippet_sha256": "45a867c2f7ec85b6e0158cafe60e35c46b8f57c4bd8b1576036fb6c7aead3277",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "LOG-003/reviewer/2",
@@ -1875,21 +1995,22 @@
       "kind": "snippet",
       "source": "repo",
       "path": "infra/main.tf",
-      "start_line": 46,
-      "end_line": 48,
-      "snippet_sha256": "01f9c2f65ddff93cd9ff040d2cdc8a61e7ec504b30f239c9ce3dddae5b5907c2",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 29,
+      "end_line": 31,
+      "snippet_sha256": "bc73d52ada6b61750ee20b12cca42074ccff65ff14f15e07286d2c29e014910d",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "LOG-003/reviewer/3",
       "check_id": "LOG-003",
       "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        "**/*.tf"
-      ],
-      "regex": "aws_cloudtrail|aws_config_configuration_recorder|aws_guardduty|aws_flow_log",
-      "files_searched": 1
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 46,
+      "end_line": 48,
+      "snippet_sha256": "01f9c2f65ddff93cd9ff040d2cdc8a61e7ec504b30f239c9ce3dddae5b5907c2",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "LOG-003/reviewer/4",
@@ -1899,7 +2020,29 @@
       "globs": [
         "**/*.tf"
       ],
-      "regex": "aws_iam_account|aws_organizations|aws_account|aws_iam_(user|group)",
+      "regex": "cloudtrail|audit|flow_log|guardduty|config_configuration_recorder",
+      "files_searched": 1
+    },
+    {
+      "id": "LOG-003/reviewer/5",
+      "check_id": "LOG-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "aws_iam|aws_organizations|aws_account",
+      "files_searched": 1
+    },
+    {
+      "id": "LOG-003/reviewer/6",
+      "check_id": "LOG-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "access_logs|aws_s3_bucket_logging|enabled_cloudwatch_logs_exports|logging",
       "files_searched": 1
     },
     {
@@ -1910,20 +2053,21 @@
       "source": "repo",
       "path": "infra/main.tf",
       "start_line": 29,
-      "end_line": 33,
-      "snippet_sha256": "741c81ba7b6bd05cb7f9535d3d2b44da2ab007328a9520f6c62d18cc02e91146",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "end_line": 30,
+      "snippet_sha256": "ab819deef3da7e164d6254c86b990b23987d92dc89cf5cd473ff1fac9c40e2be",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "LOG-004/reviewer/2",
       "check_id": "LOG-004",
       "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        "**/*.tf"
-      ],
-      "regex": "aws_cloudwatch_metric_alarm|aws_sns_topic|alarm|google_monitoring_alert_policy|datadog_monitor|pagerduty|opsgenie",
-      "files_searched": 1
+      "kind": "snippet",
+      "source": "repo",
+      "path": "package.json",
+      "start_line": 11,
+      "end_line": 15,
+      "snippet_sha256": "de9ea39eb23f167a5118020ee1afafe4a5f9ed01d2567826b6c48d2be5f98079",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "LOG-004/reviewer/3",
@@ -1931,13 +2075,12 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "src/**/*.js",
-        "package.json",
-        ".github/workflows/*.yml",
-        "README.md"
+        "**/*.tf",
+        "**/*.{yml,yaml}",
+        ".github/workflows/*.yml"
       ],
-      "regex": "sentry|datadog|dd-trace|newrelic|opentelemetry|prom-client|prometheus|honeycomb|bugsnag|rollbar|pagerduty|opsgenie|grafana|cloudwatch",
-      "files_searched": 11
+      "regex": "alarm|alert|sns_topic|monitor|pagerduty|opsgenie|notification_channels",
+      "files_searched": 2
     },
     {
       "id": "LOG-004/reviewer/4",
@@ -1945,45 +2088,17 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "**/*alert*",
-        "**/*prometheus*",
-        "**/*monitor*",
-        "**/*grafana*",
-        "**/*datadog*"
+        "src/**/*.js",
+        "package.json",
+        "README.md",
+        "**/*.tf",
+        ".github/workflows/*.yml"
       ],
-      "regex": null,
-      "files_searched": 15
+      "regex": "sentry|datadog|dd-trace|newrelic|opentelemetry|prom-client|prometheus|honeycomb|bugsnag|rollbar|grafana",
+      "files_searched": 12
     },
     {
       "id": "LOG-004/verifier/1",
-      "check_id": "LOG-004",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "**/*.tf",
-        "**/*.js",
-        "**/*.json",
-        "**/*.yml",
-        "**/*.yaml",
-        "**/*.md",
-        "CODEOWNERS"
-      ],
-      "regex": "alarm|alert|aws_sns|monitor|uptime|webhook|guardduty|eventbridge|aws_cloudwatch|statuspage|slack",
-      "files_searched": 15
-    },
-    {
-      "id": "LOG-004/verifier/2",
-      "check_id": "LOG-004",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "**/*.tf"
-      ],
-      "regex": "^\\s*module\\s+\"|aws_cloudwatch|aws_sns_topic|aws_budgets|aws_guardduty|aws_securityhub|aws_route53_health_check",
-      "files_searched": 1
-    },
-    {
-      "id": "LOG-004/verifier/3",
       "check_id": "LOG-004",
       "cited_by": "verifier",
       "kind": "snippet",
@@ -1992,33 +2107,35 @@
       "start_line": 11,
       "end_line": 11,
       "snippet_sha256": "5a61b962594a813e2ebcb9aa51cd76dbda6c4a170da9986daa240a4b09f7dbcb",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
-      "id": "LOG-004/verifier/4",
+      "id": "LOG-004/verifier/2",
       "check_id": "LOG-004",
       "cited_by": "verifier",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "package.json",
-      "start_line": 11,
-      "end_line": 15,
-      "snippet_sha256": "de9ea39eb23f167a5118020ee1afafe4a5f9ed01d2567826b6c48d2be5f98079",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "kind": "absence",
+      "globs": [
+        "**/*.tf",
+        "**/*.{yml,yaml,json,md}",
+        "src/**/*.js",
+        "CODEOWNERS"
+      ],
+      "regex": "alarm|alert|sns|pagerduty|opsgenie|cloudwatch|metric|slack|webhook|on-?call|uptime|statuspage|event_rule|guardduty|securityhub",
+      "files_searched": 14
     },
     {
-      "id": "LOG-005/reviewer/1",
-      "check_id": "LOG-005",
-      "cited_by": "reviewer",
+      "id": "LOG-004/verifier/3",
+      "check_id": "LOG-004",
+      "cited_by": "verifier",
       "kind": "absence",
       "globs": [
         "**/*.tf"
       ],
-      "regex": "aws_cloudwatch_log_group|retention_in_days|retention_days|lifecycle_rule|expiration|aws_s3_bucket_logging",
+      "regex": "resource\\s+\"aws_(cloudwatch|sns|cloudtrail|guardduty|securityhub|config|budgets|route53_health)",
       "files_searched": 1
     },
     {
-      "id": "LOG-005/reviewer/2",
+      "id": "LOG-005/reviewer/1",
       "check_id": "LOG-005",
       "cited_by": "reviewer",
       "kind": "snippet",
@@ -2027,10 +2144,10 @@
       "start_line": 46,
       "end_line": 48,
       "snippet_sha256": "01f9c2f65ddff93cd9ff040d2cdc8a61e7ec504b30f239c9ce3dddae5b5907c2",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
-      "id": "LOG-005/reviewer/3",
+      "id": "LOG-005/reviewer/2",
       "check_id": "LOG-005",
       "cited_by": "reviewer",
       "kind": "snippet",
@@ -2039,7 +2156,18 @@
       "start_line": 21,
       "end_line": 21,
       "snippet_sha256": "dc3ffad69bac19e409c824008bdb1154da0635d82b1b485760cacf903fdfe859",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "LOG-005/reviewer/3",
+      "check_id": "LOG-005",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "log_group|retention_in_days|retention_days|logging|cloudwatch|lifecycle|expiration",
+      "files_searched": 1
     },
     {
       "id": "SDL-001/reviewer/1",
@@ -2051,7 +2179,7 @@
       "start_line": 3,
       "end_line": 7,
       "snippet_sha256": "ea6da06f7bc6fdaac8adb22e1b9b7b754b299d5bc1f10a2580bcb727aabdcda4",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-001/reviewer/2",
@@ -2060,10 +2188,10 @@
       "kind": "snippet",
       "source": "repo",
       "path": ".github/workflows/ci.yml",
-      "start_line": 21,
+      "start_line": 12,
       "end_line": 22,
-      "snippet_sha256": "298c9fdbfb5b9a562321a466d1493174aad6f7f3b15cfdd3e858121bbc299c55",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "snippet_sha256": "7d21ac5730d31435dfb68439409bbfc013d9fb7c6ce15750b15cff8751dcb6d8",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-001/reviewer/3",
@@ -2072,10 +2200,10 @@
       "kind": "snippet",
       "source": "repo",
       "path": "package.json",
-      "start_line": 9,
-      "end_line": 9,
-      "snippet_sha256": "5409898c8c5b628a37c7a87cadaa174e07707e8b99a18723e18ecb516e301f3d",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 7,
+      "end_line": 10,
+      "snippet_sha256": "a47e68959876c59ba34ca856f2a67ebed5b01808d1543eabd0c9bfd7438a95e4",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-001/reviewer/4",
@@ -2084,10 +2212,10 @@
       "kind": "snippet",
       "source": "repo",
       "path": "test/auth.test.js",
-      "start_line": 13,
+      "start_line": 3,
       "end_line": 16,
-      "snippet_sha256": "c4977e1dce5bc8bcfac823294e7131cc75bd89fb8fac8f93f278ac63c2b41fa5",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "snippet_sha256": "6f33a98b3f21667a33cd271956ac706a16dd0f40f6116957eaa646d62a47eaed",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-001/reviewer/5",
@@ -2095,10 +2223,11 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        ".github/workflows/*.{yml,yaml}"
+        ".github/workflows/*.{yml,yaml}",
+        "package.json"
       ],
-      "regex": "continue-on-error|\\|\\| true|if:\\s*false",
-      "files_searched": 1
+      "regex": "continue-on-error|\\|\\| true",
+      "files_searched": 2
     },
     {
       "id": "SDL-001/verifier/1",
@@ -2107,55 +2236,20 @@
       "kind": "snippet",
       "source": "repo",
       "path": ".github/workflows/ci.yml",
-      "start_line": 12,
-      "end_line": 22,
-      "snippet_sha256": "7d21ac5730d31435dfb68439409bbfc013d9fb7c6ce15750b15cff8751dcb6d8",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 4,
+      "end_line": 5,
+      "snippet_sha256": "68f0acf45fc0f8f0037d6ee5f5e3b667c28bee9d4ee38b6a9c8743f515f5ddc0",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-001/verifier/2",
-      "check_id": "SDL-001",
-      "cited_by": "verifier",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "test/auth.test.js",
-      "start_line": 8,
-      "end_line": 11,
-      "snippet_sha256": "05d3a180c07353e4fcc6ddcd7bc3d0625513a2b0c164b8a22d483b7b2c05ada8",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "SDL-001/verifier/3",
-      "check_id": "SDL-001",
-      "cited_by": "verifier",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "test/auth.test.js",
-      "start_line": 18,
-      "end_line": 21,
-      "snippet_sha256": "2b0a4e0d67adf1493da254b508737fb6ec058977ca7f3b6b90fd80a8bbcb921a",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "SDL-001/verifier/4",
       "check_id": "SDL-001",
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
         ".github/workflows/*.{yml,yaml}"
       ],
-      "regex": "workflow_call|uses:\\s*\\S+\\.ya?ml|paths-ignore|paths:|branches-ignore|^\\s*if:",
-      "files_searched": 1
-    },
-    {
-      "id": "SDL-001/verifier/5",
-      "check_id": "SDL-001",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "test/**/*.js"
-      ],
-      "regex": "\\.skip\\(|\\.todo\\(|skip:\\s*true|todo:\\s*true|process\\.exit",
+      "regex": "master|branches-ignore|paths(-ignore)?:|if:",
       "files_searched": 1
     },
     {
@@ -2168,10 +2262,22 @@
       "start_line": 12,
       "end_line": 22,
       "snippet_sha256": "7d21ac5730d31435dfb68439409bbfc013d9fb7c6ce15750b15cff8751dcb6d8",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-002/reviewer/2",
+      "check_id": "SDL-002",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "package.json",
+      "start_line": 7,
+      "end_line": 18,
+      "snippet_sha256": "8809920f6ba9e12e63ad507380be72cc3fcb282160006ba317a021d33f852bac",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "SDL-002/reviewer/3",
       "check_id": "SDL-002",
       "cited_by": "reviewer",
       "kind": "absence",
@@ -2183,20 +2289,8 @@
         "azure-pipelines.yml",
         "bitbucket-pipelines.yml"
       ],
-      "regex": "codeql|semgrep|gosec|bandit|sonar|snyk|eslint|sarif|njsscan|brakeman",
+      "regex": "codeql|semgrep|gosec|bandit|sonar|snyk|eslint|brakeman|staticcheck|sarif|njsscan|trivy|checkov|tfsec",
       "files_searched": 1
-    },
-    {
-      "id": "SDL-002/reviewer/3",
-      "check_id": "SDL-002",
-      "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        "package.json",
-        "README.md"
-      ],
-      "regex": "codeql|semgrep|sonar|snyk|eslint|sarif|njsscan|\\blint\\b",
-      "files_searched": 2
     },
     {
       "id": "SDL-002/reviewer/4",
@@ -2209,25 +2303,37 @@
         ".github/codeql/**",
         "sonar-project.properties",
         "**/.eslintrc*",
-        "**/eslint.config.*"
+        "**/eslint.config.*",
+        ".pre-commit-config.yaml"
       ],
       "regex": null,
       "files_searched": 15
     },
     {
-      "id": "SDL-002/verifier/1",
+      "id": "SDL-002/reviewer/5",
       "check_id": "SDL-002",
-      "cited_by": "verifier",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "package.json",
-      "start_line": 7,
-      "end_line": 10,
-      "snippet_sha256": "a47e68959876c59ba34ca856f2a67ebed5b01808d1543eabd0c9bfd7438a95e4",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "package.json"
+      ],
+      "regex": "eslint|semgrep|sonar|snyk|njsscan|codeql",
+      "files_searched": 1
     },
     {
-      "id": "SDL-002/verifier/2",
+      "id": "SDL-002/reviewer/6",
+      "check_id": "SDL-002",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "README.md",
+        "CODEOWNERS"
+      ],
+      "regex": "codeql|code scanning|semgrep|sonar|snyk|static analysis|sast",
+      "files_searched": 2
+    },
+    {
+      "id": "SDL-002/verifier/1",
       "check_id": "SDL-002",
       "cited_by": "verifier",
       "kind": "snippet",
@@ -2236,7 +2342,19 @@
       "start_line": 21,
       "end_line": 22,
       "snippet_sha256": "298c9fdbfb5b9a562321a466d1493174aad6f7f3b15cfdd3e858121bbc299c55",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "SDL-002/verifier/2",
+      "check_id": "SDL-002",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "package.json",
+      "start_line": 9,
+      "end_line": 9,
+      "snippet_sha256": "5409898c8c5b628a37c7a87cadaa174e07707e8b99a18723e18ecb516e301f3d",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-002/verifier/3",
@@ -2246,7 +2364,27 @@
       "globs": [
         "**/*"
       ],
-      "regex": "codeql|semgrep|sonar|snyk|eslint|sarif|static analysis|code scanning|\\bsast\\b|\\blint",
+      "regex": "codeql|semgrep|gosec|bandit|sonar|snyk|eslint|sarif|trivy|checkov|tfsec|static analysis|sast|code scanning|lint|biome|njsscan",
+      "files_searched": 15
+    },
+    {
+      "id": "SDL-002/verifier/4",
+      "check_id": "SDL-002",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        ".gitlab-ci.yml",
+        ".circleci/**",
+        "Jenkinsfile",
+        "azure-pipelines.yml",
+        "bitbucket-pipelines.yml",
+        ".pre-commit-config.yaml",
+        ".husky/**",
+        "Makefile",
+        ".github/codeql/**",
+        ".github/dependabot.yml"
+      ],
+      "regex": null,
       "files_searched": 15
     },
     {
@@ -2257,9 +2395,9 @@
       "source": "repo",
       "path": "infra/main.tf",
       "start_line": 29,
-      "end_line": 30,
-      "snippet_sha256": "ab819deef3da7e164d6254c86b990b23987d92dc89cf5cd473ff1fac9c40e2be",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "end_line": 31,
+      "snippet_sha256": "bc73d52ada6b61750ee20b12cca42074ccff65ff14f15e07286d2c29e014910d",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-003/reviewer/2",
@@ -2271,7 +2409,7 @@
       "start_line": 46,
       "end_line": 48,
       "snippet_sha256": "01f9c2f65ddff93cd9ff040d2cdc8a61e7ec504b30f239c9ce3dddae5b5907c2",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-003/reviewer/3",
@@ -2283,7 +2421,7 @@
       "start_line": 5,
       "end_line": 8,
       "snippet_sha256": "adafb933b8450e150420bdcf9caceb44cb7d91c6a913e9236b612ec6b55c9313",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-003/reviewer/4",
@@ -2295,21 +2433,10 @@
       "start_line": 11,
       "end_line": 11,
       "snippet_sha256": "5a61b962594a813e2ebcb9aa51cd76dbda6c4a170da9986daa240a4b09f7dbcb",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-003/reviewer/5",
-      "check_id": "SDL-003",
-      "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        "**/*.tf"
-      ],
-      "regex": "backend\\s+\"|workspace|var\\.env|staging|sandbox|preprod|\\bdev\\b|\\bqa\\b",
-      "files_searched": 1
-    },
-    {
-      "id": "SDL-003/reviewer/6",
       "check_id": "SDL-003",
       "cited_by": "reviewer",
       "kind": "absence",
@@ -2318,27 +2445,41 @@
         "**/environments/**",
         "**/envs/**",
         "**/overlays/**",
-        "**/.env.*",
+        "**/.env*",
         "**/values-*.{yml,yaml}",
-        "**/config/*.{json,yml,yaml,toml}"
+        "**/docker-compose*.{yml,yaml}"
       ],
       "regex": null,
       "files_searched": 15
     },
     {
-      "id": "SDL-004/reviewer/1",
-      "check_id": "SDL-004",
+      "id": "SDL-003/reviewer/6",
+      "check_id": "SDL-003",
       "cited_by": "reviewer",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "src/routes/invoices.js",
-      "start_line": 20,
-      "end_line": 29,
-      "snippet_sha256": "bc72e83a851a753325386c997df51cf625be18a763101a4394a62dbc9fa7630d",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "backend\\s+\"|terraform\\.workspace|var\\.env",
+      "files_searched": 1
     },
     {
-      "id": "SDL-004/reviewer/2",
+      "id": "SDL-003/reviewer/7",
+      "check_id": "SDL-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf",
+        ".github/workflows/*.{yml,yaml}",
+        "README.md",
+        "package.json",
+        "src/**/*.js"
+      ],
+      "regex": "\\b(staging|stage|preprod|pre-prod|sandbox|development|dev|qa)\\b",
+      "files_searched": 12
+    },
+    {
+      "id": "SDL-004/reviewer/1",
       "check_id": "SDL-004",
       "cited_by": "reviewer",
       "kind": "snippet",
@@ -2347,18 +2488,31 @@
       "start_line": 13,
       "end_line": 18,
       "snippet_sha256": "e7f0ce4adc95f0a1ff85091856cc7bd05857d5ce4dd95e54744217187766ace9",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "SDL-004/reviewer/2",
+      "check_id": "SDL-004",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/routes/invoices.js",
+      "start_line": 20,
+      "end_line": 29,
+      "snippet_sha256": "bc72e83a851a753325386c997df51cf625be18a763101a4394a62dbc9fa7630d",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-004/reviewer/3",
       "check_id": "SDL-004",
       "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        "src/**/*.js"
-      ],
-      "regex": "\\.(put|patch|delete|all)\\(",
-      "files_searched": 8
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/routes/users.js",
+      "start_line": 18,
+      "end_line": 31,
+      "snippet_sha256": "4b4635c95d5d707fafb19d9b857f7195fab5ffa870cfb17fed960495bda0bd55",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-004/reviewer/4",
@@ -2368,65 +2522,54 @@
       "globs": [
         "src/**/*.js"
       ],
-      "regex": "req\\.(query|params)",
+      "regex": "\\.(patch|delete)\\(|router\\.all\\(|req\\.(query|params)",
       "files_searched": 8
     },
     {
       "id": "SDL-004/verifier/1",
       "check_id": "SDL-004",
       "cited_by": "verifier",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "src/routes/invoices.js",
-      "start_line": 22,
-      "end_line": 25,
-      "snippet_sha256": "100757e971bc21e4aafb0f4203d9ca838010f9ee6b7c95d40f31992e747227b5",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "kind": "absence",
+      "globs": [
+        "src/**/*.js"
+      ],
+      "regex": "router\\.(post|put|patch|delete|all|use)\\((?!'/'|'/me')",
+      "files_searched": 8
     },
     {
       "id": "SDL-004/verifier/2",
       "check_id": "SDL-004",
       "cited_by": "verifier",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "package.json",
-      "start_line": 12,
-      "end_line": 12,
-      "snippet_sha256": "92d41a2fa6655467b6918355df542490cb5e14d02700b90fd5d0b2c345bf0ea1",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "kind": "absence",
+      "globs": [
+        "src/**/*.js"
+      ],
+      "regex": "req\\.(query|params|cookies|headers)",
+      "files_searched": 8
     },
     {
       "id": "SDL-004/verifier/3",
       "check_id": "SDL-004",
       "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "src/**/*.js"
-      ],
-      "regex": "req\\.(cookies|headers|files|rawBody)",
-      "files_searched": 8
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/routes/invoices.js",
+      "start_line": 23,
+      "end_line": 25,
+      "snippet_sha256": "a067e817649abbd8218f2ef9093c6be4195ce9bd3cd3bea2a8257cb21cc67e3e",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-004/verifier/4",
       "check_id": "SDL-004",
       "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "src/**/*.js"
-      ],
-      "regex": "\\b(app|server)\\.(post|put|patch|delete|all)\\(",
-      "files_searched": 8
-    },
-    {
-      "id": "SDL-004/verifier/5",
-      "check_id": "SDL-004",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "src/**/*.js"
-      ],
-      "regex": "\\b(UPDATE|DELETE FROM|UPSERT|TRUNCATE|DROP)\\b",
-      "files_searched": 8
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/routes/admin-reports.js",
+      "start_line": 8,
+      "end_line": 8,
+      "snippet_sha256": "2346b70b5c69b7c585a2731bcf977466c8ba1e8720859a19949aa1157a33f4a2",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-005/reviewer/1",
@@ -2438,46 +2581,10 @@
       "start_line": 10,
       "end_line": 10,
       "snippet_sha256": "15c98e46519d3a9b3c4ca2281ad9cee47f4c426bf6be06772e3ea03d19104009",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-005/reviewer/2",
-      "check_id": "SDL-005",
-      "cited_by": "reviewer",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "src/routes/invoices.js",
-      "start_line": 10,
-      "end_line": 13,
-      "snippet_sha256": "ead691c56ae11adbddfab70525a6e29d466610077ea17529e389da3e7978afb1",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "SDL-005/reviewer/3",
-      "check_id": "SDL-005",
-      "cited_by": "reviewer",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "src/routes/invoices.js",
-      "start_line": 26,
-      "end_line": 29,
-      "snippet_sha256": "1c2b0d3b8f65bb70254241bf6c8f06eefa6d43887c020f1671e1f2f6b21eba1d",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "SDL-005/reviewer/4",
-      "check_id": "SDL-005",
-      "cited_by": "reviewer",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "src/routes/users.js",
-      "start_line": 10,
-      "end_line": 10,
-      "snippet_sha256": "50d06ad7a301c23b473fc0c1e57f8a4b2724904d965cd7bf37530a0c86179320",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "SDL-005/reviewer/5",
       "check_id": "SDL-005",
       "cited_by": "reviewer",
       "kind": "snippet",
@@ -2486,10 +2593,10 @@
       "start_line": 10,
       "end_line": 13,
       "snippet_sha256": "bba657e95df53f0a09fc3f236c21ae0caedb87790d68efa57738568374c9b221",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
-      "id": "SDL-005/reviewer/6",
+      "id": "SDL-005/reviewer/3",
       "check_id": "SDL-005",
       "cited_by": "reviewer",
       "kind": "snippet",
@@ -2498,18 +2605,55 @@
       "start_line": 22,
       "end_line": 22,
       "snippet_sha256": "6c0a623c1b193f2fdaf9b808ff0c84b275103f49b57d0866e8e97ceb33ae467c",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "SDL-005/reviewer/4",
+      "check_id": "SDL-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/routes/invoices.js",
+      "start_line": 10,
+      "end_line": 13,
+      "snippet_sha256": "ead691c56ae11adbddfab70525a6e29d466610077ea17529e389da3e7978afb1",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "SDL-005/reviewer/5",
+      "check_id": "SDL-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/routes/invoices.js",
+      "start_line": 26,
+      "end_line": 29,
+      "snippet_sha256": "1c2b0d3b8f65bb70254241bf6c8f06eefa6d43887c020f1671e1f2f6b21eba1d",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "SDL-005/reviewer/6",
+      "check_id": "SDL-005",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/routes/users.js",
+      "start_line": 10,
+      "end_line": 10,
+      "snippet_sha256": "50d06ad7a301c23b473fc0c1e57f8a4b2724904d965cd7bf37530a0c86179320",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-005/reviewer/7",
       "check_id": "SDL-005",
       "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        "src/**/*.js"
-      ],
-      "regex": "(SELECT|INSERT|UPDATE|DELETE)\\b.*(\\$\\{|\" ?\\+|' ?\\+)",
-      "files_searched": 8
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/routes/users.js",
+      "start_line": 27,
+      "end_line": 31,
+      "snippet_sha256": "be3f22e418231c5bbc118b3fd153855b053794448e982e27e18f3bc7e541dcbc",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SDL-005/reviewer/8",
@@ -2517,28 +2661,94 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "src/routes/**/*.js",
+        "src/**/*.js"
+      ],
+      "regex": "\\$\\{.*\\}.*(select|insert|update|delete)|(select|insert|update|delete)\\b.*\\$\\{",
+      "files_searched": 8
+    },
+    {
+      "id": "SDL-005/reviewer/9",
+      "check_id": "SDL-005",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "src/routes/*.js",
+        "src/middleware/*.js",
+        "src/app.js",
+        "src/server.js"
+      ],
+      "regex": "require\\('pg'\\)|pool\\.|\\.connect\\(|client\\.query",
+      "files_searched": 7
+    },
+    {
+      "id": "SDL-005/reviewer/10",
+      "check_id": "SDL-005",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "package.json"
+      ],
+      "regex": "prisma|sequelize|typeorm|drizzle|knex|mongoose",
+      "files_searched": 1
+    },
+    {
+      "id": "SDL-005/verifier/1",
+      "check_id": "SDL-005",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "src/routes/*.js",
+        "src/middleware/*.js",
+        "src/app.js",
+        "src/server.js",
+        "test/**/*.js"
+      ],
+      "regex": "\\.query\\(\\s*[a-z_`]",
+      "files_searched": 8
+    },
+    {
+      "id": "SDL-005/verifier/2",
+      "check_id": "SDL-005",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "src/routes/*.js",
         "src/db.js",
-        "src/middleware/**/*.js",
+        "src/middleware/*.js",
         "src/app.js"
       ],
       "regex": "`",
       "files_searched": 7
     },
     {
-      "id": "SDL-005/verifier/1",
+      "id": "SDL-005/verifier/3",
+      "check_id": "SDL-005",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "src/middleware/*.js",
+        "src/app.js",
+        "src/server.js",
+        "src/routes/health.js",
+        "test/**/*.js"
+      ],
+      "regex": "require\\(['\"](\\.\\.?/)+db['\"]\\)|require\\(['\"]pg['\"]\\)",
+      "files_searched": 5
+    },
+    {
+      "id": "SDL-005/verifier/4",
       "check_id": "SDL-005",
       "cited_by": "verifier",
       "kind": "snippet",
       "source": "repo",
-      "path": "src/db.js",
-      "start_line": 3,
-      "end_line": 3,
-      "snippet_sha256": "5184e72b4554dfec96151e51684e1f327a993317c2dbc19d1f13e395e821f2b6",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "path": "src/routes/users.js",
+      "start_line": 20,
+      "end_line": 20,
+      "snippet_sha256": "d2f48831d9f7ba8f06a3350cdfc6cdfd3e5e43f34cbd5d9b48589778ea261ccd",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
-      "id": "SDL-005/verifier/2",
+      "id": "SDL-005/verifier/5",
       "check_id": "SDL-005",
       "cited_by": "verifier",
       "kind": "snippet",
@@ -2547,56 +2757,7 @@
       "start_line": 22,
       "end_line": 22,
       "snippet_sha256": "54e18e90f60344d620a68d1f9a902752cf6fc100081fbb894b7723f9f1fc8ad5",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "SDL-005/verifier/3",
-      "check_id": "SDL-005",
-      "cited_by": "verifier",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "src/server.js",
-      "start_line": 8,
-      "end_line": 8,
-      "snippet_sha256": "3f4d96040783a07c9cec290bab3a362cf328d9144a051edf8338c206b20c8f3b",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "SDL-005/verifier/4",
-      "check_id": "SDL-005",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "src/routes/**/*.js",
-        "src/middleware/**/*.js",
-        "src/app.js",
-        "src/server.js",
-        "test/**/*.js"
-      ],
-      "regex": "(pool|client)\\.(query|connect)\\(|\\.raw\\(|\\.execute\\(|util\\.format|\\.concat\\(|\\.replace\\(",
-      "files_searched": 8
-    },
-    {
-      "id": "SDL-005/verifier/5",
-      "check_id": "SDL-005",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "src/**/*.js"
-      ],
-      "regex": "require\\('(knex|sequelize|mysql2?|sqlite3|better-sqlite3|typeorm|@prisma/client|pg-format|mongodb|mongoose)'\\)",
-      "files_searched": 8
-    },
-    {
-      "id": "SDL-005/verifier/6",
-      "check_id": "SDL-005",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "src/routes/**/*.js"
-      ],
-      "regex": "req\\.(query|params)\\b",
-      "files_searched": 4
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-001/reviewer/1",
@@ -2608,7 +2769,7 @@
       "start_line": 5,
       "end_line": 8,
       "snippet_sha256": "adafb933b8450e150420bdcf9caceb44cb7d91c6a913e9236b612ec6b55c9313",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-001/reviewer/2",
@@ -2620,7 +2781,7 @@
       "start_line": 12,
       "end_line": 12,
       "snippet_sha256": "9901e2cd7d431f78d5d9675fc5f7fbbf4dab1b0d3451f58cc70f6974229afc99",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-001/reviewer/3",
@@ -2632,7 +2793,7 @@
       "start_line": 36,
       "end_line": 37,
       "snippet_sha256": "c69b7a105c0609c4930285237fdd1f484fef6ffbcc46595a86d6d5d404224493",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-001/reviewer/4",
@@ -2644,7 +2805,7 @@
       "start_line": 19,
       "end_line": 19,
       "snippet_sha256": "ecf1c03d807fcc376196c94e62bfe5b79d71a59f9941657ed443c718d5e6872f",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-001/reviewer/5",
@@ -2672,17 +2833,31 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "src/**",
-        "test/**",
-        "infra/**",
-        ".github/**",
+        "src/**/*.js",
+        "test/**/*.js",
+        "infra/*.tf",
+        ".github/workflows/*.yml",
         "package.json",
-        "package-lock.json",
-        "README.md",
-        "CODEOWNERS"
+        "README.md"
       ],
-      "regex": "AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{36}|github_pat_|xox[baprs]-|sk_live_|(postgres(ql)?|mysql|mongodb|redis|amqp)://",
-      "files_searched": 15
+      "regex": "AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{36}|github_pat_|xox[baprs]-|sk_live_",
+      "files_searched": 13
+    },
+    {
+      "id": "SEC-001/reviewer/7",
+      "check_id": "SEC-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "src/**/*.js",
+        "test/**/*.js",
+        "infra/*.tf",
+        ".github/workflows/*.yml",
+        "package.json",
+        "README.md"
+      ],
+      "regex": "(postgres(ql)?|mysql|mongodb|redis|amqp)://",
+      "files_searched": 13
     },
     {
       "id": "SEC-001/verifier/1",
@@ -2694,7 +2869,7 @@
       "start_line": 11,
       "end_line": 13,
       "snippet_sha256": "ca47fa27e600c33da18596155d0dfb083e0435d40db8b618f19ae7ecf9c920c7",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-001/verifier/2",
@@ -2706,19 +2881,19 @@
       "start_line": 21,
       "end_line": 22,
       "snippet_sha256": "298c9fdbfb5b9a562321a466d1493174aad6f7f3b15cfdd3e858121bbc299c55",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-001/verifier/3",
       "check_id": "SEC-001",
       "cited_by": "verifier",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "src/server.js",
-      "start_line": 5,
-      "end_line": 5,
-      "snippet_sha256": "3c60b0aab99d2853cd3bc86e9c2665b79cd08087119747c989fd15754c335cfb",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "kind": "absence",
+      "globs": [
+        "**/*",
+        ".github/**/*"
+      ],
+      "regex": "(password|passwd|secret|api[_-]?key|access_key|_authToken)\\s*[:=]\\s*[\"'][^\"']+[\"']",
+      "files_searched": 15
     },
     {
       "id": "SEC-001/verifier/4",
@@ -2726,9 +2901,10 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "**/*"
+        "**/*",
+        ".github/**/*"
       ],
-      "regex": "(password|passwd|secret|api[_-]?key|access[_-]?key|token)\\s*[:=]\\s*[\"'][^\"']+[\"']",
+      "regex": "://[^/\\s:@]+:[^/\\s@]+@",
       "files_searched": 15
     },
     {
@@ -2737,9 +2913,10 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "**/*"
+        "**/*",
+        ".github/**/*"
       ],
-      "regex": "[A-Za-z0-9+/=]{32,}|_authToken|://[^/\\s:@]+:[^/\\s@]+@",
+      "regex": "AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}\\.|secrets\\.",
       "files_searched": 15
     },
     {
@@ -2749,10 +2926,10 @@
       "kind": "snippet",
       "source": "repo",
       "path": "src/db.js",
-      "start_line": 6,
-      "end_line": 6,
-      "snippet_sha256": "1b2a4b2804c14360044891f0097b4516c3ace17ab63ec6eca50e2d38df28ccfd",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 5,
+      "end_line": 8,
+      "snippet_sha256": "adafb933b8450e150420bdcf9caceb44cb7d91c6a913e9236b612ec6b55c9313",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-002/reviewer/2",
@@ -2764,7 +2941,7 @@
       "start_line": 12,
       "end_line": 12,
       "snippet_sha256": "9901e2cd7d431f78d5d9675fc5f7fbbf4dab1b0d3451f58cc70f6974229afc99",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-002/reviewer/3",
@@ -2776,7 +2953,7 @@
       "start_line": 36,
       "end_line": 37,
       "snippet_sha256": "c69b7a105c0609c4930285237fdd1f484fef6ffbcc46595a86d6d5d404224493",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-002/reviewer/4",
@@ -2788,7 +2965,7 @@
       "start_line": 11,
       "end_line": 11,
       "snippet_sha256": "5a61b962594a813e2ebcb9aa51cd76dbda6c4a170da9986daa240a4b09f7dbcb",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-002/reviewer/5",
@@ -2796,9 +2973,9 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "infra/**"
+        "infra/**/*.tf"
       ],
-      "regex": "aws_ecs|aws_lambda|aws_instance|aws_apprunner|aws_secretsmanager|aws_ssm_parameter|secretKeyRef|valueFrom|DATABASE_URL|JWT_PUBLIC_KEY",
+      "regex": "aws_ecs|aws_lambda|aws_instance|aws_apprunner|aws_secretsmanager|aws_ssm_parameter|kubernetes",
       "files_searched": 1
     },
     {
@@ -2807,15 +2984,14 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        "**/Dockerfile",
+        "**/Dockerfile*",
         "**/docker-compose*.{yml,yaml}",
-        "**/Procfile",
-        "**/*.tfvars",
+        "**/k8s/**",
+        "**/helm/**",
         "**/.env",
         "**/.env.*",
-        "k8s/**",
-        "deploy/**",
-        "helm/**"
+        "**/*.tfvars",
+        "**/secrets.{yml,yaml,json}"
       ],
       "regex": null,
       "files_searched": 15
@@ -2827,10 +3003,10 @@
       "kind": "snippet",
       "source": "repo",
       "path": ".github/workflows/ci.yml",
-      "start_line": 15,
+      "start_line": 12,
       "end_line": 22,
-      "snippet_sha256": "a821bfa6fde4348dfd14a6e75e07c7025ded18adca132c1a295e2c4d7720de9a",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "snippet_sha256": "7d21ac5730d31435dfb68439409bbfc013d9fb7c6ce15750b15cff8751dcb6d8",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-003/reviewer/2",
@@ -2842,7 +3018,7 @@
       "start_line": 7,
       "end_line": 10,
       "snippet_sha256": "a47e68959876c59ba34ca856f2a67ebed5b01808d1543eabd0c9bfd7438a95e4",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-003/reviewer/3",
@@ -2850,16 +3026,14 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        ".github/**",
+        ".github/workflows/*.{yml,yaml}",
         "package.json",
         "README.md",
         "CODEOWNERS",
-        "infra/**",
-        "src/**",
-        "test/**"
+        "infra/**/*.tf"
       ],
-      "regex": "gitleaks|trufflehog|detect-secrets|ggshield|gitguardian|git-secrets|secretlint|secret.scanning|push.protection",
-      "files_searched": 14
+      "regex": "gitleaks|trufflehog|detect-secrets|ggshield|gitguardian|git-secrets|secretlint|secret.scanning|push protection",
+      "files_searched": 5
     },
     {
       "id": "SEC-003/reviewer/4",
@@ -2877,8 +3051,19 @@
         "lefthook.{yml,yaml}",
         ".gitlab-ci.yml",
         ".circleci/config.yml",
-        "Jenkinsfile",
-        ".gitignore"
+        "Jenkinsfile"
+      ],
+      "regex": null,
+      "files_searched": 15
+    },
+    {
+      "id": "SEC-003/reviewer/5",
+      "check_id": "SEC-003",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".gitignore",
+        "**/.gitignore"
       ],
       "regex": null,
       "files_searched": 15
@@ -2887,13 +3072,14 @@
       "id": "SEC-003/verifier/1",
       "check_id": "SEC-003",
       "cited_by": "verifier",
-      "kind": "snippet",
-      "source": "repo",
-      "path": ".github/workflows/ci.yml",
-      "start_line": 12,
-      "end_line": 22,
-      "snippet_sha256": "7d21ac5730d31435dfb68439409bbfc013d9fb7c6ce15750b15cff8751dcb6d8",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "kind": "absence",
+      "globs": [
+        "**/*",
+        ".github/**/*",
+        ".*"
+      ],
+      "regex": "gitleaks|trufflehog|detect-secrets|ggshield|gitguardian|git-secrets|secretlint|secret.?scan|push protection|pre-commit|husky|lefthook",
+      "files_searched": 15
     },
     {
       "id": "SEC-003/verifier/2",
@@ -2901,11 +3087,11 @@
       "cited_by": "verifier",
       "kind": "snippet",
       "source": "repo",
-      "path": "package.json",
-      "start_line": 11,
-      "end_line": 18,
-      "snippet_sha256": "0b86a50de63d102905970521377b03ce8ec341d74505c0783611f2173a24e5ef",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "path": ".github/workflows/ci.yml",
+      "start_line": 3,
+      "end_line": 7,
+      "snippet_sha256": "ea6da06f7bc6fdaac8adb22e1b9b7b754b299d5bc1f10a2580bcb727aabdcda4",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-003/verifier/3",
@@ -2913,27 +3099,11 @@
       "cited_by": "verifier",
       "kind": "snippet",
       "source": "repo",
-      "path": "README.md",
-      "start_line": 11,
-      "end_line": 11,
-      "snippet_sha256": "5a61b962594a813e2ebcb9aa51cd76dbda6c4a170da9986daa240a4b09f7dbcb",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "SEC-003/verifier/4",
-      "check_id": "SEC-003",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "**/*",
-        ".github/**",
-        "package.json",
-        "package-lock.json",
-        "README.md",
-        "CODEOWNERS"
-      ],
-      "regex": "gitleaks|trufflehog|detect-secrets|ggshield|gitguardian|git-secrets|secretlint|talisman|whispers|semgrep|codeql|trivy|snyk|sonar|husky|lefthook|pre-commit|push.protection|secret.scan|advanced.security",
-      "files_searched": 15
+      "path": ".github/workflows/ci.yml",
+      "start_line": 21,
+      "end_line": 22,
+      "snippet_sha256": "298c9fdbfb5b9a562321a466d1493174aad6f7f3b15cfdd3e858121bbc299c55",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-004/reviewer/1",
@@ -2943,9 +3113,9 @@
       "source": "repo",
       "path": ".github/workflows/ci.yml",
       "start_line": 3,
-      "end_line": 22,
-      "snippet_sha256": "62581828984eeaf79aa9459f420802b1eb743d7085253bb2c769509964244f16",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "end_line": 10,
+      "snippet_sha256": "9472b6acfe636da50917b5027bca8931f2933fcc272556d369cf492bc20f6b5c",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-004/reviewer/2",
@@ -2953,11 +3123,11 @@
       "cited_by": "reviewer",
       "kind": "snippet",
       "source": "repo",
-      "path": "infra/main.tf",
-      "start_line": 11,
+      "path": ".github/workflows/ci.yml",
+      "start_line": 15,
       "end_line": 22,
-      "snippet_sha256": "b76c2199412f9cb7396d6a26446a98314acdc950ff51976e9fe0d57b09c749a1",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "snippet_sha256": "a821bfa6fde4348dfd14a6e75e07c7025ded18adca132c1a295e2c4d7720de9a",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-004/reviewer/3",
@@ -2966,21 +3136,22 @@
       "kind": "snippet",
       "source": "repo",
       "path": "infra/main.tf",
-      "start_line": 36,
-      "end_line": 37,
-      "snippet_sha256": "c69b7a105c0609c4930285237fdd1f484fef6ffbcc46595a86d6d5d404224493",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 11,
+      "end_line": 22,
+      "snippet_sha256": "b76c2199412f9cb7396d6a26446a98314acdc950ff51976e9fe0d57b09c749a1",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-004/reviewer/4",
       "check_id": "SEC-004",
       "cited_by": "reviewer",
-      "kind": "absence",
-      "globs": [
-        "infra/**"
-      ],
-      "regex": "access_key|secret_key|[^_]password\\s*=|token\\s*=",
-      "files_searched": 1
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 36,
+      "end_line": 37,
+      "snippet_sha256": "c69b7a105c0609c4930285237fdd1f484fef6ffbcc46595a86d6d5d404224493",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-004/reviewer/5",
@@ -2988,10 +3159,34 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        ".github/**"
+        ".github/workflows/*.{yml,yaml}"
       ],
-      "regex": "pull_request_target|secrets\\.|password:|token:|AWS_SECRET_ACCESS_KEY|echo ",
+      "regex": "secrets\\.|pull_request_target|password:|token:|api[_-]?key:|AWS_SECRET_ACCESS_KEY|workflow_call|uses:\\s*\\S+/\\.github/workflows/",
       "files_searched": 1
+    },
+    {
+      "id": "SEC-004/reviewer/6",
+      "check_id": "SEC-004",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "access_key|secret_key|\\btoken\\s*=|\\bsecret\\s*=|^\\s*password\\s*=",
+      "files_searched": 1
+    },
+    {
+      "id": "SEC-004/reviewer/7",
+      "check_id": "SEC-004",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tfvars",
+        "**/*.tfvars.json",
+        "**/*.auto.tfvars"
+      ],
+      "regex": null,
+      "files_searched": 15
     },
     {
       "id": "SEC-004/verifier/1",
@@ -3003,7 +3198,7 @@
       "start_line": 7,
       "end_line": 10,
       "snippet_sha256": "a47e68959876c59ba34ca856f2a67ebed5b01808d1543eabd0c9bfd7438a95e4",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-004/verifier/2",
@@ -3015,7 +3210,7 @@
       "start_line": 11,
       "end_line": 13,
       "snippet_sha256": "ca47fa27e600c33da18596155d0dfb083e0435d40db8b618f19ae7ecf9c920c7",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "SEC-004/verifier/3",
@@ -3023,9 +3218,9 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        ".github/**"
+        "**/*.tf"
       ],
-      "regex": "^\\s*(env|secrets)\\s*:|\\$\\{\\{|workflow_call|uses:\\s*\\S+/\\.github/workflows/|uses:\\s*\\./",
+      "regex": "sensitive\\s*=|variable\\s+\"[^\"]*(password|secret|token|key)[^\"]*\"",
       "files_searched": 1
     },
     {
@@ -3034,10 +3229,11 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "infra/**"
+        "**/*.{yml,yaml,tf,json,js,md,sh,env}",
+        "**/.env*"
       ],
-      "regex": "variable\\s+\"[^\"]*(password|secret|token|key|credential)",
-      "files_searched": 1
+      "regex": "AKIA[0-9A-Z]{16}|postgres(ql)?://[^\\s:]+:[^\\s@]+@|BEGIN [A-Z ]*PRIVATE KEY",
+      "files_searched": 14
     },
     {
       "id": "SEC-004/verifier/5",
@@ -3045,23 +3241,10 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "infra/**"
+        ".github/workflows/*.{yml,yaml}"
       ],
-      "regex": "(access_key|secret_key|token|profile|shared_credentials_files?|assume_role)\\s*[={]|[^_]password\\s*=",
+      "regex": "^\\s*env:|\\$\\{\\{\\s*(secrets|vars)\\.|pull_request_target|workflow_run|curl |\\.sh\\b",
       "files_searched": 1
-    },
-    {
-      "id": "SEC-004/verifier/6",
-      "check_id": "SEC-004",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        ".github/**",
-        "infra/**",
-        "package.json"
-      ],
-      "regex": "AKIA[0-9A-Z]{16}|-----BEGIN|ghp_[A-Za-z0-9]{20,}|xox[abp]-",
-      "files_searched": 3
     },
     {
       "id": "VUL-001/reviewer/1",
@@ -3069,7 +3252,8 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        ".github/dependabot.{yml,yaml}",
+        ".github/dependabot.yml",
+        ".github/dependabot.yaml",
         "renovate.json",
         "renovate.json5",
         ".renovaterc",
@@ -3087,10 +3271,11 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        ".github/workflows/*.{yml,yaml}",
+        ".github/workflows/*.yml",
+        ".github/workflows/*.yaml",
         ".gitlab-ci.yml"
       ],
-      "regex": "npm audit|pnpm audit|yarn audit|osv-scanner|trivy|snyk|grype|schedule:",
+      "regex": "npm audit|pnpm audit|yarn audit|osv-scanner|trivy|snyk|grype|schedule:|cron",
       "files_searched": 1
     },
     {
@@ -3099,6 +3284,7 @@
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
+        ".terraform.lock.hcl",
         "**/.terraform.lock.hcl"
       ],
       "regex": null,
@@ -3108,13 +3294,15 @@
       "id": "VUL-001/reviewer/4",
       "check_id": "VUL-001",
       "cited_by": "reviewer",
-      "kind": "snippet",
-      "source": "repo",
-      "path": ".github/workflows/ci.yml",
-      "start_line": 3,
-      "end_line": 7,
-      "snippet_sha256": "ea6da06f7bc6fdaac8adb22e1b9b7b754b299d5bc1f10a2580bcb727aabdcda4",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "kind": "absence",
+      "globs": [
+        "README.md",
+        "CODEOWNERS",
+        "package.json",
+        ".github/**"
+      ],
+      "regex": "renovate|dependabot",
+      "files_searched": 4
     },
     {
       "id": "VUL-001/reviewer/5",
@@ -3123,13 +3311,25 @@
       "kind": "snippet",
       "source": "repo",
       "path": ".github/workflows/ci.yml",
-      "start_line": 21,
-      "end_line": 22,
-      "snippet_sha256": "298c9fdbfb5b9a562321a466d1493174aad6f7f3b15cfdd3e858121bbc299c55",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "start_line": 3,
+      "end_line": 7,
+      "snippet_sha256": "ea6da06f7bc6fdaac8adb22e1b9b7b754b299d5bc1f10a2580bcb727aabdcda4",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "VUL-001/reviewer/6",
+      "check_id": "VUL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/ci.yml",
+      "start_line": 21,
+      "end_line": 22,
+      "snippet_sha256": "298c9fdbfb5b9a562321a466d1493174aad6f7f3b15cfdd3e858121bbc299c55",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "VUL-001/reviewer/7",
       "check_id": "VUL-001",
       "cited_by": "reviewer",
       "kind": "snippet",
@@ -3138,19 +3338,7 @@
       "start_line": 3,
       "end_line": 8,
       "snippet_sha256": "a7f92026211eb7da655c68582f92ff3cb95a52c69a4728fd35f4039e3e229b4a",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "VUL-001/reviewer/7",
-      "check_id": "VUL-001",
-      "cited_by": "reviewer",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "package.json",
-      "start_line": 7,
-      "end_line": 10,
-      "snippet_sha256": "a47e68959876c59ba34ca856f2a67ebed5b01808d1543eabd0c9bfd7438a95e4",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "VUL-001/verifier/1",
@@ -3158,16 +3346,10 @@
       "cited_by": "verifier",
       "kind": "absence",
       "globs": [
-        "README.md",
-        "CODEOWNERS",
-        "package.json",
-        ".github/**",
-        "infra/**",
-        "src/**",
-        "test/**"
+        "**/*"
       ],
-      "regex": "renovate|dependabot|npm audit|osv-scanner|snyk|trivy|grype",
-      "files_searched": 14
+      "regex": "renovate|dependabot|npm audit|osv-scanner|snyk|trivy|grype|schedule:|cron",
+      "files_searched": 15
     },
     {
       "id": "VUL-001/verifier/2",
@@ -3176,9 +3358,9 @@
       "kind": "absence",
       "globs": [
         "**/.terraform.lock.hcl",
-        "**/renovate.json*",
-        "**/.renovaterc*",
-        "**/dependabot.{yml,yaml}"
+        "**/dependabot.{yml,yaml}",
+        "**/renovate.{json,json5}",
+        "**/.renovaterc*"
       ],
       "regex": null,
       "files_searched": 15
@@ -3187,12 +3369,13 @@
       "id": "VUL-001/verifier/3",
       "check_id": "VUL-001",
       "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        ".github/workflows/*.{yml,yaml}"
-      ],
-      "regex": "schedule:|cron:|workflow_call|audit",
-      "files_searched": 1
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/ci.yml",
+      "start_line": 12,
+      "end_line": 22,
+      "snippet_sha256": "7d21ac5730d31435dfb68439409bbfc013d9fb7c6ce15750b15cff8751dcb6d8",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "VUL-001/verifier/4",
@@ -3200,43 +3383,20 @@
       "cited_by": "verifier",
       "kind": "snippet",
       "source": "repo",
-      "path": ".github/workflows/ci.yml",
-      "start_line": 16,
-      "end_line": 22,
-      "snippet_sha256": "175abcf7e0a660ff0b47366e051abedda85feb26d57ad1403a2c8f399af31452",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "path": "infra/main.tf",
+      "start_line": 1,
+      "end_line": 9,
+      "snippet_sha256": "5d6a1433ef67a76bfec5e3796b71aecc20bde73a0633a8a5b126cf73e028de19",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "VUL-003/reviewer/1",
       "check_id": "VUL-003",
       "cited_by": "reviewer",
-      "kind": "snippet",
-      "source": "repo",
-      "path": "infra/main.tf",
-      "start_line": 29,
-      "end_line": 31,
-      "snippet_sha256": "bc73d52ada6b61750ee20b12cca42074ccff65ff14f15e07286d2c29e014910d",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "VUL-003/reviewer/2",
-      "check_id": "VUL-003",
-      "cited_by": "reviewer",
-      "kind": "snippet",
-      "source": "repo",
-      "path": ".github/workflows/ci.yml",
-      "start_line": 12,
-      "end_line": 22,
-      "snippet_sha256": "7d21ac5730d31435dfb68439409bbfc013d9fb7c6ce15750b15cff8751dcb6d8",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
-    },
-    {
-      "id": "VUL-003/reviewer/3",
-      "check_id": "VUL-003",
-      "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        ".github/workflows/*.{yml,yaml}",
+        ".github/workflows/*.yml",
+        ".github/workflows/*.yaml",
         ".gitlab-ci.yml",
         ".circleci/config.yml",
         "Jenkinsfile",
@@ -3248,62 +3408,62 @@
       "files_searched": 1
     },
     {
-      "id": "VUL-003/reviewer/4",
+      "id": "VUL-003/reviewer/2",
       "check_id": "VUL-003",
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        ".gitlab-ci.yml",
-        ".circleci/config.yml",
-        "Jenkinsfile",
-        "azure-pipelines.yml",
-        "bitbucket-pipelines.yml",
+        ".tfsec/**",
+        ".checkov.yml",
+        ".checkov.yaml",
+        ".tflint.hcl",
+        "**/*.rego",
+        ".trivyignore",
         ".pre-commit-config.yaml"
       ],
       "regex": null,
       "files_searched": 15
     },
     {
-      "id": "VUL-003/reviewer/5",
+      "id": "VUL-003/reviewer/3",
       "check_id": "VUL-003",
       "cited_by": "reviewer",
       "kind": "absence",
       "globs": [
-        ".tfsec/**",
-        ".checkov.{yml,yaml}",
-        ".tflint.hcl",
-        "**/*.rego",
-        ".trivyignore"
+        "README.md",
+        "CODEOWNERS",
+        "package.json",
+        "infra/**"
       ],
-      "regex": null,
-      "files_searched": 15
+      "regex": "tfsec|checkov|trivy|terrascan|kics|sentinel|terraform cloud|app\\.terraform\\.io|spacelift|atlantis",
+      "files_searched": 4
+    },
+    {
+      "id": "VUL-003/reviewer/4",
+      "check_id": "VUL-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/ci.yml",
+      "start_line": 12,
+      "end_line": 22,
+      "snippet_sha256": "7d21ac5730d31435dfb68439409bbfc013d9fb7c6ce15750b15cff8751dcb6d8",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "VUL-003/reviewer/5",
+      "check_id": "VUL-003",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 29,
+      "end_line": 31,
+      "snippet_sha256": "bc73d52ada6b61750ee20b12cca42074ccff65ff14f15e07286d2c29e014910d",
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
       "id": "VUL-003/verifier/1",
-      "check_id": "VUL-003",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "**/*",
-        ".github/**/*",
-        ".*"
-      ],
-      "regex": "tfsec|checkov|trivy|terrascan|kics|tflint|conftest|sentinel|snyk|app\\.terraform\\.io|spacelift|atlantis|env0|scalr",
-      "files_searched": 15
-    },
-    {
-      "id": "VUL-003/verifier/2",
-      "check_id": "VUL-003",
-      "cited_by": "verifier",
-      "kind": "absence",
-      "globs": [
-        "**/*.tf"
-      ],
-      "regex": "^\\s*(cloud|backend)\\b",
-      "files_searched": 1
-    },
-    {
-      "id": "VUL-003/verifier/3",
       "check_id": "VUL-003",
       "cited_by": "verifier",
       "kind": "snippet",
@@ -3312,10 +3472,10 @@
       "start_line": 7,
       "end_line": 10,
       "snippet_sha256": "a47e68959876c59ba34ca856f2a67ebed5b01808d1543eabd0c9bfd7438a95e4",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
     },
     {
-      "id": "VUL-003/verifier/4",
+      "id": "VUL-003/verifier/2",
       "check_id": "VUL-003",
       "cited_by": "verifier",
       "kind": "snippet",
@@ -3324,7 +3484,29 @@
       "start_line": 11,
       "end_line": 11,
       "snippet_sha256": "5a61b962594a813e2ebcb9aa51cd76dbda6c4a170da9986daa240a4b09f7dbcb",
-      "commit": "5078952dd1fa4f9cf57500d8805a75403a6c3a6f"
+      "commit": "f184955ff3df2d8ec498dc60551c20c70b30bceb"
+    },
+    {
+      "id": "VUL-003/verifier/3",
+      "check_id": "VUL-003",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*"
+      ],
+      "regex": "tfsec|checkov|trivy|terrascan|kics|tflint|conftest|sentinel|snyk|sarif|semgrep|app\\.terraform\\.io|terraform cloud|spacelift|atlantis|scalr|env0",
+      "files_searched": 15
+    },
+    {
+      "id": "VUL-003/verifier/4",
+      "check_id": "VUL-003",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "infra/**"
+      ],
+      "regex": "^\\s*(cloud|backend)\\s",
+      "files_searched": 1
     }
   ]
 }

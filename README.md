@@ -1,10 +1,10 @@
 # compliance-audit
 
-A coding-agent skill that audits a repository against SOC 2 and ISO/IEC 27001:2022 and reports, control by control, what the code itself proves. Every verdict cites files and lines. A script checks each citation against the working tree, and a second agent that took no part in the review tries to disprove the verdict before it reaches the report.
+A coding-agent skill that audits a repository against SOC 2 and ISO/IEC 27001:2022, and on request the FedRAMP 20x Key Security Indicators, and reports, control by control, what the code itself proves. Every verdict cites files and lines. A script checks each citation against the working tree, and a second agent that took no part in the review tries to disprove the verdict before it reaches the report.
 
 > **The report is a readiness signal. It is not an audit opinion, an attestation, or a certification.** Only an independent auditor can conclude that a control is met.
 
-**Status: early.** The pipeline runs end to end with 40 checks and one benchmark fixture. The benchmark numbers and the CI mode are not done yet. See [Roadmap](#roadmap).
+**Status: early.** The pipeline runs end to end with 40 checks and is measured on three benchmark fixtures. The CI mode is not done yet. See [Roadmap](#roadmap).
 
 ## What you get
 
@@ -134,9 +134,20 @@ Each check file states, per mapped control, why the check is evidence for it (`m
 
 The framework files hold control identifiers and original descriptions only. They do not reproduce the text of the AICPA Trust Services Criteria or of ISO/IEC 27001.
 
+FedRAMP 20x is reported only when asked for (`--frameworks soc2,iso27001_2022,fedramp_20x`). It covers the 46 Key Security Indicators of the FedRAMP Consolidated Rules for 2026, taken from FedRAMP's machine-readable rules file. It does not cover FedRAMP's process rules, and a report is not a statement about FedRAMP authorization.
+
 ## Benchmark
 
-[`bench/`](bench) holds fixture repositories with planted gaps and a ground-truth file per fixture, and a script that scores a run on recall of planted failures, false-verified rate, and agreement between two runs. There is one fixture so far, which is too few to publish rates from. Numbers will be published here with the method, including any target that is missed.
+[`bench/`](bench) holds three fixture repositories (Node.js, Python and Go, each with Terraform) with 12 planted gaps each, a ground-truth file per fixture, and a script that scores a run. Each fixture was audited twice from scratch:
+
+| Measure | Result | Target for v1 |
+|---|---|---|
+| Recall of planted failures | 71 of 72 (98.6%) | 75% or more |
+| False-verified rate | 0 of 96 `verified` verdicts | under 5% |
+| Agreement between two runs | 114 of 120 checks (95%) | 85% or more |
+| Fabricated citations rejected | 100% (unit test) | 100% |
+
+The fixtures are small and were written by the authors of the checks, so read these as an upper bound. The method, every verdict that differed from the expected one, and the limits are in [`bench/README.md`](bench/README.md).
 
 ## Tests
 
@@ -149,7 +160,6 @@ The tests run the scripts end to end with hand-written reviewer and verifier fil
 
 ## Roadmap
 
-- Python and Go fixtures, and published benchmark numbers.
 - Diff review for GitHub Actions and GitLab CI: one agent, no prompts.
 - Optional use of Semgrep, Trivy, and gitleaks output as evidence candidates when they are installed.
 

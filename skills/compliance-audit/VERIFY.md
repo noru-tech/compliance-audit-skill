@@ -44,7 +44,7 @@ Citations use the same two forms as the reviewer's, and a script checks them the
 { "kind": "absence", "globs": ["**/*.tf"], "regex": "storage_encrypted\\s*=\\s*false" }
 ```
 
-Quote lines exactly as they are in the file, after reading the file. A snippet spans at most 80 lines. Globs support `**`, `*`, `?` and `{a,b}`; a regex is a JavaScript regular expression of at most 300 characters, matched case-insensitively against each line. `refuted` needs at least one citation. For `upheld`, cite what you checked beyond the reviewer's evidence when you can.
+Quote lines exactly as they are in the file, after reading the file. A snippet spans at most 80 lines. Globs support `**`, `*`, `?` and `{a,b}`; a regex is a JavaScript regular expression of at most 300 characters, matched case-insensitively against each line. If an absence search finds something, your whole result is thrown away, so run it yourself first and keep patterns plain: a negative lookahead after `\s*` (as in `uses:\s*(?!actions/)`) backtracks and matches the lines it was meant to skip. `refuted` needs at least one citation. For `upheld`, cite what you checked beyond the reviewer's evidence when you can.
 
 ## Output
 
