@@ -64,7 +64,11 @@ function decide(check, planned, review, run) {
   };
   if (!planned.applicable) {
     finding.rationale = planned.reason;
-    finding.notes.push('Not sent to a reviewer: the check does not apply to the detected stack.');
+    finding.notes.push(
+      planned.not_selected
+        ? 'Not sent to a reviewer: the domain of this check was not selected for this run.'
+        : 'Not sent to a reviewer: the check does not apply to the detected stack.',
+    );
     return { finding, incomplete: [] };
   }
   if (review.status !== 'ok') {
@@ -263,6 +267,7 @@ function main() {
       frameworks: plan.frameworks,
       stack: plan.stack,
       file_count: plan.file_count,
+      ...(plan.domains ? { domains: plan.domains } : {}),
       collectors,
       complete: incomplete.length === 0,
       incomplete,

@@ -142,6 +142,7 @@ function renderMarkdown(report) {
     `| Run | ${run.id}, ${run.created_at.slice(0, 10)}, compliance-audit ${report.tool.version} |`,
     `| Detected stack | ${run.stack.join(', ') || 'nothing recognised'} (${run.file_count} files) |`,
     `| Checks | ${findings.length} |`,
+    ...(run.domains ? [`| Domains reviewed | ${run.domains.join(', ')} only (a partial run) |`] : []),
     `| Evidence sources | Repository files${run.collectors.github_api.used ? ', GitHub API (repository settings)' : ''} |`,
     '',
   );
@@ -171,6 +172,11 @@ function renderMarkdown(report) {
   if (unconfirmed.length > 0) {
     push(
       `- **Some control mappings are not fully confirmed.** For ${unconfirmed.map((fw) => scope[fw].label).join(' and ')}, the mapping from checks to controls was confirmed against the control identifiers and titles, not against the full published text.`,
+    );
+  }
+  if (run.domains) {
+    push(
+      `- **This is a partial run.** Only the checks of ${run.domains.join(', ')} were reviewed. The checks of every other domain are reported as inconclusive, and so are the controls that depend on them.`,
     );
   }
   if (!run.complete) {
@@ -319,6 +325,9 @@ function renderSummary(report) {
       ` · ${run.id}, ${run.created_at.slice(0, 10)} · compliance-audit ${report.tool.version}`,
     '',
   );
+  if (run.domains) {
+    push(`**This is a partial run.** Only the checks of ${run.domains.join(', ')} were reviewed; the checks of every other domain are reported as inconclusive.`, '');
+  }
   if (!run.complete) push(`**This run is incomplete.** ${run.incomplete.join('; ')}. The affected checks are reported as inconclusive.`, '');
 
   push(`**${findings.length} checks: ${verified.length} verified, ${failed.length} failed, ${inconclusive.length} inconclusive.**`, '');

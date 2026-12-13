@@ -13,6 +13,38 @@ A coding-agent skill that audits a repository against SOC 2 and ISO/IEC 27001:20
 
 **Status: early.** The pipeline runs end to end with 40 checks, is measured on three benchmark fixtures, and has been run once on a real open source repository. The CI mode is not done yet. See [Roadmap](#roadmap).
 
+## What a result looks like
+
+From a run on [healthchecks/healthchecks](https://github.com/healthchecks/healthchecks), the code of a real monitoring service (1,283 files, 5 minutes, 27 USD). These lines are copied from its [`SUMMARY.md`](docs/real-run/healthchecks/SUMMARY.md); two of the ten failed checks are shown. [How to read this run](docs/real-run/healthchecks/README.md).
+
+<!-- example:start -->
+> **40 checks: 8 verified, 10 failed, 22 inconclusive.**
+>
+> | Framework | Controls | Assessed from code | Verified | Failed | Inconclusive | Outside the repository | No check yet |
+> |---|---:|---:|---:|---:|---:|---:|---:|
+> | SOC 2 (Trust Services Criteria) | 33 | 7 | 0 | 5 | 2 | 26 | 0 |
+> | ISO/IEC 27001:2022 (Annex A) | 93 | 24 | 1 | 10 | 13 | 68 | 1 |
+> | FedRAMP 20x (Key Security Indicators) | 46 | 18 | 1 | 6 | 11 | 21 | 7 |
+>
+> ### [CRY-003](docs/real-run/healthchecks/REPORT.md#cry-003) · Connections to data stores and services verify TLS
+>
+> hc/settings.py configures the PostgreSQL connection with sslmode taken from DB_SSLMODE and an explicit code default of "prefer", and docker/.env.example ships DB_SSLMODE=prefer. In libpq, "prefer" does not require TLS (it falls back to plain text) and never verifies the server certificate, so the tree's configured database connection does not use TLS with certificate verification. […]
+>
+> - Evidence: [`hc/settings.py:221-239`](https://github.com/healthchecks/healthchecks/blob/e668112d968ab10a3c53a79d5bf87fd1b9fe1c05/hc/settings.py#L221-L239), [`hc/settings.py:242-253`](https://github.com/healthchecks/healthchecks/blob/e668112d968ab10a3c53a79d5bf87fd1b9fe1c05/hc/settings.py#L242-L253), [`docker/.env.example:17-25`](https://github.com/healthchecks/healthchecks/blob/e668112d968ab10a3c53a79d5bf87fd1b9fe1c05/docker/.env.example#L17-L25), 1 search that found nothing
+> - Fix: In hc/settings.py change the PostgreSQL default to os.getenv("DB_SSLMODE", "verify-full") (with an sslrootcert option, e.g. from DB_SSLROOTCERT), set DB_SSLMODE=verify-full in docker/.env.example, and add equivalent "ssl_mode": "VERIFY_IDENTITY" / ssl ca OPTIONS to the MySQL branch.
+> - Controls: SOC 2: CC6.7 · ISO 27001: A.8.24 · FedRAMP 20x: KSI-SVC-SIN, KSI-SVC-VCM
+>
+> ### [VUL-001](docs/real-run/healthchecks/REPORT.md#vul-001) · Dependency updates are automated and versions are locked
+>
+> The repository uses three ecosystems: Python (requirements.txt, requirements-dev.txt), Docker (docker/Dockerfile, docker/docker-compose.yml) and GitHub Actions (.github/workflows). No Dependabot or Renovate configuration exists in the tree, and none of the four workflows has a schedule trigger or runs a dependency audit tool, so no ecosystem is covered by an automated update or advisory mechanism. […]
+>
+> - Evidence: [`requirements-dev.txt:8-10`](https://github.com/healthchecks/healthchecks/blob/e668112d968ab10a3c53a79d5bf87fd1b9fe1c05/requirements-dev.txt#L8-L10), [`docker/Dockerfile:15`](https://github.com/healthchecks/healthchecks/blob/e668112d968ab10a3c53a79d5bf87fd1b9fe1c05/docker/Dockerfile#L15), [`.github/workflows/tests.yml:3-7`](https://github.com/healthchecks/healthchecks/blob/e668112d968ab10a3c53a79d5bf87fd1b9fe1c05/.github/workflows/tests.yml#L3-L7), 3 searches that found nothing
+> - Fix: Add .github/dependabot.yml with entries for the pip, docker (directory /docker) and github-actions ecosystems, and commit a lockfile for the Python dependencies (for example pip-compile --generate-hashes output or uv.lock covering requirements.txt, requirements-dev.txt and the extra packages installed in […]
+> - Controls: SOC 2: CC7.1 · ISO 27001: A.8.8 · FedRAMP 20x: KSI-SCR-MON
+<!-- example:end -->
+
+Every evidence link points at the cited lines at the audited commit. A script compared each quote with the tree, and a second agent tried to disprove each verdict before it was reported.
+
 ## What you get
 
 Ask your coding agent, in or pointed at the repository:
@@ -37,6 +69,25 @@ The agent runs the skill's scripts, starts a reviewer per check domain and a ver
 Two runs are in the repository: one on a real open source project, [`docs/real-run/healthchecks/`](docs/real-run/healthchecks/README.md) (start with its [`SUMMARY.md`](docs/real-run/healthchecks/SUMMARY.md)), and one on a benchmark fixture, [`docs/sample-run/`](docs/sample-run/README.md).
 
 Nothing is written into the audited repository. The skill needs no account, sends no telemetry, and calls the network only if you ask it to read repository settings with `gh`.
+
+## Cost
+
+A full audit starts one reviewer agent per check domain and one verifier agent per verified or failed verdict, so it is not free:
+
+| Run | Agents | Cost |
+|---|---|---|
+| A real repository of 1,283 files ([healthchecks](docs/real-run/healthchecks/README.md)) | 8 reviewers, 18 verifiers | 27 USD, 5 minutes |
+| One check domain of the same repository, estimated from the same rates | 1 reviewer, up to 5 verifiers | up to about 5 USD |
+
+The rates are 2.06 USD per reviewer and 0.58 USD per verifier, as the Claude Code CLI reported them for that run. They depend on the model and on the size of the repository. `plan.cjs` prints an upper estimate before any agent starts.
+
+To try the skill for a few dollars, ask for one domain:
+
+```
+run a compliance audit of the access-control checks only
+```
+
+That is `plan.cjs --domains access-control`. The domains are `access-control`, `backup-recovery`, `change-management`, `cryptography`, `data-lifecycle`, `infrastructure`, `logging-monitoring`, `secrets`, `secure-development` and `vulnerability-management`. A run on some domains is a partial run: the report says so, and the checks of the other domains are reported as inconclusive.
 
 ## Four verdicts
 
@@ -73,6 +124,8 @@ Needs Node.js 18 or later, git, and a coding agent that can start sub-agents. Th
 ```bash
 npx skills add https://github.com/noru-tech/compliance-audit-skill --skill compliance-audit
 ```
+
+Both install commands on this page were run against this repository at version 0.1.0 (skills CLI 1.10.1, Claude Code plugin install).
 
 Or as a Claude Code plugin:
 

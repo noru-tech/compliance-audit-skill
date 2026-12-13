@@ -107,3 +107,13 @@ test('the README citation matches CITATION.cff', { skip: !inSourceRepo }, () => 
   assert.ok(readme.includes(`doi     = {${doi}}`), 'doi in the BibTeX entry');
   assert.ok(readme.includes(`https://doi.org/${doi}`), 'doi link');
 });
+
+test('the result shown in the README is copied from the committed run', { skip: !inSourceRepo }, () => {
+  const readme = read('README.md');
+  const example = (readme.match(/<!-- example:start -->\n([\s\S]+?)\n<!-- example:end -->/) || [])[1];
+  assert.ok(example, 'README.md has an example block');
+  const summary = new Set(read('docs/real-run/healthchecks/SUMMARY.md').split('\n'));
+  const lines = example.split('\n').map((l) => l.replace(/^> ?/, '').replace(/\]\(docs\/real-run\/healthchecks\/REPORT\.md/g, '](REPORT.md')).filter(Boolean);
+  assert.ok(lines.length > 10);
+  for (const line of lines) assert.ok(summary.has(line), `not in SUMMARY.md: ${line.slice(0, 80)}`);
+});

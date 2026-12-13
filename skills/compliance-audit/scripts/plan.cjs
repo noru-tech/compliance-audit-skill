@@ -97,12 +97,16 @@ function nextRunDir(base) {
   return dir;
 }
 
+// Measured in the run in docs/real-run/healthchecks (USD per agent, as reported by the CLI).
+const COST = { reviewer: 2.06, verifier: 0.58 };
+
 function main() {
   const args = util.parseArgs(process.argv.slice(2), {
     repo: 'string',
     out: 'string',
     frameworks: 'string',
     'soc2-categories': 'string',
+    domains: 'string',
     github: 'string',
     'allow-in-repo': 'boolean',
   });
@@ -145,7 +149,28 @@ function main() {
     github = { requested: true, repo: /** @type {string} */ (slug) };
   }
 
-  const checks = util.loadChecks().map((check) => {
+  const catalog = util.loadChecks();
+  const knownDomains = [...new Set(catalog.map((c) => c.domain))].sort();
+  /** @type {string[] | null} */
+  let domains = null;
+  if (args.domains) {
+    domains = [...new Set(args.domains.split(',').map((s) => s.trim()).filter(Boolean))];
+    if (domains.length === 0) util.fail(`--domains needs at least one of: ${knownDomains.join(', ')}`);
+    for (const d of domains) if (!knownDomains.includes(d)) util.fail(`unknown domain "${d}"; known: ${knownDomains.join(', ')}`);
+    if (domains.length === knownDomains.length) domains = null;
+  }
+  const selected = domains;
+
+  const checks = catalog.map((check) => {
+    if (selected && !selected.includes(check.domain)) {
+      return /** @type {PlannedCheck} */ ({
+        id: check.id,
+        domain: check.domain,
+        applicable: false,
+        reason: `Not reviewed in this run: it covered only the ${selected.join(', ')} checks (plan.cjs --domains).`,
+        not_selected: true,
+      });
+    }
     const needs = check.applies_when && check.applies_when.any;
     const applicable = !needs || needs.some((tag) => stack.includes(tag));
     // The reason is null exactly when the check applies, which is what PlannedCheck says.
@@ -179,6 +204,7 @@ function main() {
     stack,
     file_count: files.length,
     github,
+    ...(selected ? { domains: selected } : {}),
     checks,
     groups,
     estimate: { reviewer_agents: groups.length, verifier_agents_max: applicable },
@@ -193,14 +219,19 @@ function main() {
     `frameworks:    ${frameworks
       .map((id) => `${id} (${frameworkControls(util.loadFramework(id), categories[id]).length} controls in scope)`)
       .join(', ')}`,
-    `checks:        ${applicable} of ${checks.length} apply`,
-    ...checks.filter((c) => !c.applicable).map((c) => `  skipped ${c.id}: ${c.reason}`),
+    ...(selected ? [`domains:       ${selected.join(', ')} only. This is a partial run: the checks of the other domains are reported as inconclusive`] : []),
+    `checks:        ${applicable} of ${checks.length} ${selected ? 'are reviewed' : 'apply'}`,
+    ...checks.filter((c) => !c.applicable && !c.not_selected).map((c) => `  skipped ${c.id}: ${c.reason}`),
     `github api:    ${github.requested ? `will query ${github.repo} with gh` : 'not requested; checks that need repository settings may end inconclusive'}`,
     '',
     'estimate:',
     `  ${groups.length} reviewer agent(s), one per check domain`,
     `  up to ${applicable} verifier agent(s), one per verified or failed verdict`,
-    '  each agent reads a few files; expect a few minutes per agent. Measured cost: see "Cost" in bench/README.md.',
+    '  each agent reads a few files; expect a few minutes per agent',
+    `  cost: up to about ${Math.ceil(groups.length * COST.reviewer + applicable * COST.verifier)} USD at the rates measured on a repository of 1,283 files`,
+    `        (${COST.reviewer} USD per reviewer, ${COST.verifier} USD per verifier; docs/real-run/healthchecks). It depends on the model and the size of`,
+    '        the repository, and a check that ends inconclusive starts no verifier.',
+    ...(selected ? [] : [`  to try it for less: --domains <one of ${knownDomains.join(', ')}>`]),
     '',
     `next: node ${path.join(__dirname, 'collect.cjs')} --run ${runDir}`,
   ];

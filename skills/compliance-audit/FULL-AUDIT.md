@@ -13,6 +13,7 @@ Options:
 - `--out <dir>`: where run directories are created. Default `~/compliance-audit/<repo-name>/`. It must be outside the repository.
 - `--frameworks soc2,iso27001_2022,fedramp_20x`: default `soc2,iso27001_2022`. Add `fedramp_20x` only when the user asks for FedRAMP.
 - `--soc2-categories security,availability,confidentiality,processing_integrity,privacy`: default `security` only (the common criteria).
+- `--domains access-control,secrets`: review only these check domains. Use it only when the user asks for part of the audit or for a cheaper run. The report then says it is a partial run, and the checks of the other domains are `inconclusive`. Tell the user that too.
 - `--github owner/name` or `--github auto`: also read branch protection and rulesets with `gh api`. This is the one step that calls the network. Ask the user before you add it. Without it, checks that depend on repository settings end `inconclusive`.
 
 The script prints the run directory, the detected stack, the selected checks, and how many agents the run starts.

@@ -67,6 +67,6 @@ From [bench/README.md](./bench/README.md), "Limits of these numbers":
   in every published run.
 - **Agents other than Claude Code** are untested. The skill needs an agent that can start
   sub-agents.
-- **`npx skills add`** has not been tested against this repository.
-- **Cost** is not small: a full audit starts about 10 reviewers and one verifier per verdict. See
-  "Cost" in [bench/README.md](./bench/README.md).
+- **Cost** is not small: a full audit starts about 10 reviewers and one verifier per verdict, 27 USD
+  for the one real repository measured. See "Cost" in [README.md](./README.md). `--domains` runs
+  part of the audit for less, and the report of such a run covers only those domains.

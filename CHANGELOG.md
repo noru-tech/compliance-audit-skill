@@ -6,6 +6,12 @@ All notable changes to this project are documented here. This project adheres to
 
 ## Unreleased
 
+- `plan.cjs --domains <list>` reviews only the chosen check domains, for a cheaper first run. The
+  report says it is a partial run, and the other checks are reported as inconclusive.
+- `plan.cjs` prints a cost estimate from the rates measured on a real repository.
+- The README shows a result and the cost up front. Both install commands were tested against the
+  public repository.
+- The pipeline tests are skipped in an installed copy of the skill, which has no fixtures.
 - The Zenodo DOI is in `CITATION.cff` and the README.
 
 ## 0.1.0 — 2026-12-13

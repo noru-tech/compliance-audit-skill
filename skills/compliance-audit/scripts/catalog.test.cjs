@@ -122,8 +122,10 @@ test('globs', () => {
   assert.ok(!m('renovate.json', 'renovate_json'));
 });
 
-test('the README lists every check with its current mappings', () => {
-  const readme = fs.readFileSync(path.join(util.SKILL_DIR, '..', '..', 'README.md'), 'utf8');
+const README = path.join(util.SKILL_DIR, '..', '..', 'README.md');
+// An installed copy of the skill has no README of the repository.
+test('the README lists every check with its current mappings', { skip: !fs.existsSync(path.join(util.SKILL_DIR, '..', '..', 'CITATION.cff')) }, () => {
+  const readme = fs.readFileSync(README, 'utf8');
   const table = readme.slice(readme.indexOf('<!-- checks:start -->'), readme.indexOf('<!-- checks:end -->'));
   for (const check of util.loadChecks()) {
     const row = `| ${check.id} | ${check.title} | ${check.mappings.soc2.join(', ') || '-'} | ${check.mappings.iso27001_2022.join(', ') || '-'} | ${check.mappings.fedramp_20x.join(', ') || '-'} |`;

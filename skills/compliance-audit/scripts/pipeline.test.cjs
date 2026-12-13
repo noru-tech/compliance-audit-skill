@@ -1,7 +1,7 @@
 'use strict';
 // End-to-end tests of the scripts, with hand-written reviewer and verifier
 // files standing in for the agents.
-const test = require('node:test');
+const nodeTest = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -14,6 +14,9 @@ const { validateEvidence } = require('./lib/evidence.cjs');
 /** @typedef {{ run: any, findings: any[], controls: Record<string, any[]> }} LooseReport */
 
 const FIXTURE = path.resolve(__dirname, '..', '..', '..', 'bench', 'fixtures', 'node-express');
+// An installed copy of the skill has the scripts and no fixtures: there, every test here is skipped.
+const inSourceRepo = fs.existsSync(FIXTURE);
+const test = /** @type {typeof nodeTest} */ (inSourceRepo ? nodeTest : nodeTest.skip);
 
 /**
  * @param {string} name
@@ -471,4 +474,43 @@ test('the committed runs are what report.cjs renders from their findings.json', 
     assert.strictEqual(fs.readFileSync(path.join(dir, 'SUMMARY.md'), 'utf8'), renderSummary(report), `${dir}/SUMMARY.md`);
     assert.strictEqual(fs.readFileSync(path.join(dir, 'REPORT.md'), 'utf8'), renderMarkdown(report), `${dir}/REPORT.md`);
   }
+});
+
+test('--domains reviews only the chosen domains and the report says the run is partial', () => {
+  const bad = script('plan.cjs', ['--repo', FIXTURE, '--out', fs.mkdtempSync(path.join(os.tmpdir(), 'compliance-audit-test-')), '--domains', 'nonsense']);
+  assert.notStrictEqual(bad.code, 0);
+  assert.match(bad.err, /unknown domain "nonsense"; known: access-control/);
+
+  const runDir = newRun(['--domains', 'access-control,secrets']);
+  const plan = /** @type {any} */ (util.readJson(path.join(runDir, 'plan.json')));
+  assert.deepStrictEqual(plan.domains, ['access-control', 'secrets']);
+  assert.deepStrictEqual(plan.groups.map((/** @type {any} */ g) => g.id).sort(), ['access-control', 'secrets']);
+  assert.deepStrictEqual(fs.readdirSync(path.join(runDir, 'packets')).sort(), ['access-control.json', 'secrets.json']);
+
+  writeReviews(runDir, honestReviews());
+  assert.strictEqual(script('verify-plan.cjs', ['--run', runDir]).code, 0);
+  // Only verdicts of the chosen domains reach a verifier.
+  assert.deepStrictEqual(fs.readdirSync(path.join(runDir, 'verify', 'packets')), ['ACC-001.json']);
+  writeVerifications(runDir, {});
+  const merge = script('merge.cjs', ['--run', runDir]);
+  assert.strictEqual(merge.code, 0, merge.err);
+
+  const report = /** @type {LooseReport} */ (util.readJson(path.join(runDir, 'findings.json')));
+  assert.deepStrictEqual(report.run.domains, ['access-control', 'secrets']);
+  assert.strictEqual(report.run.complete, true);
+  assert.ok(report.findings.length >= 40, 'every check is still listed');
+  for (const f of report.findings) {
+    if (f.domain === 'access-control' || f.domain === 'secrets') continue;
+    assert.strictEqual(f.verdict, 'inconclusive', f.check_id);
+    assert.match(f.rationale, /Not reviewed in this run/, f.check_id);
+  }
+  assert.strictEqual(report.findings.find((f) => f.check_id === 'ACC-001').verdict, 'failed');
+  for (const file of ['REPORT.md', 'SUMMARY.md']) assert.match(fs.readFileSync(path.join(runDir, file), 'utf8'), /\*\*This is a partial run\.\*\*/, file);
+  assert.strictEqual(script('validate.cjs', ['--findings', path.join(runDir, 'findings.json'), '--repo', FIXTURE]).code, 0);
+
+  // A full run says nothing about domains, and naming every domain is a full run.
+  const full = /** @type {any} */ (util.readJson(path.join(newRun(), 'plan.json')));
+  assert.ok(!('domains' in full));
+  const all = [...new Set(full.checks.map((/** @type {any} */ c) => c.domain))].join(',');
+  assert.ok(!('domains' in /** @type {any} */ (util.readJson(path.join(newRun(['--domains', all]), 'plan.json')))));
 });

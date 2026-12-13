@@ -128,7 +128,7 @@ export interface GitInfo {
 /** A check that does not apply always carries the reason. */
 export type PlannedCheck =
   | { id: string; domain: string; applicable: true; reason: null }
-  | { id: string; domain: string; applicable: false; reason: string };
+  | { id: string; domain: string; applicable: false; reason: string; /** Left out by --domains, not by the stack. */ not_selected?: true };
 
 export interface PlanGroup {
   id: string;
@@ -155,6 +155,8 @@ export interface Plan {
   stack: string[];
   file_count: number;
   github: { requested: boolean; repo: string | null };
+  /** The check domains chosen with --domains; absent when every domain is reviewed. */
+  domains?: string[];
   checks: PlannedCheck[];
   groups: PlanGroup[];
   estimate: { reviewer_agents: number; verifier_agents_max: number };
@@ -371,6 +373,8 @@ export interface Report {
     frameworks: string[];
     stack: string[];
     file_count: number;
+    /** Present on a partial run: the only check domains that were reviewed. */
+    domains?: string[];
     collectors: CollectorsUsed;
     complete: boolean;
     incomplete: string[];
