@@ -1,0 +1,5 @@
+# The benchmark fixtures are small applications with gaps planted on purpose (an injectable query,
+# a disabled certificate check, committed look-alike credentials). They are test data for the
+# skill, nothing runs them, and their findings would bury a real one.
+paths-ignore:
+  - bench/fixtures

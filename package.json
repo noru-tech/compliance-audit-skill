@@ -2,7 +2,7 @@
   "name": "compliance-audit-skill",
   "version": "0.1.0",
   "private": true,
-  "description": "A coding-agent skill that reports what a repository's code proves about SOC 2 and ISO/IEC 27001:2022 controls",
+  "description": "A coding-agent skill that reports what a repository's code proves about SOC 2, ISO/IEC 27001:2022 and FedRAMP 20x controls",
   "license": "MIT",
   "engines": {
     "node": ">=18"

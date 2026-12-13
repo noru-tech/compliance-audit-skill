@@ -2,6 +2,12 @@
 
 A coding-agent skill that audits a repository against SOC 2 and ISO/IEC 27001:2022, and on request the FedRAMP 20x Key Security Indicators, and reports, control by control, what the code itself proves. Every verdict cites files and lines. A script checks each citation against the working tree, and a second agent that took no part in the review tries to disprove the verdict before it reaches the report.
 
+[![CI](https://github.com/noru-tech/compliance-audit-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/noru-tech/compliance-audit-skill/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/noru-tech/compliance-audit-skill/badge)](https://scorecard.dev/viewer/?uri=github.com/noru-tech/compliance-audit-skill)
+[![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](./LICENSE)
+[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-agentskills.io-111827.svg)](https://agentskills.io/specification)
+[![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-plugin-da7756.svg)](#install)
+
 > **The report is a readiness signal. It is not an audit opinion, an attestation, or a certification.** Only an independent auditor can conclude that a control is met.
 
 **Status: early.** The pipeline runs end to end with 40 checks and is measured on three benchmark fixtures. The CI mode is not done yet. See [Roadmap](#roadmap).
@@ -62,6 +68,13 @@ Needs Node.js 18 or later, git, and a coding agent that can start sub-agents. Th
 
 ```bash
 npx skills add https://github.com/noru-tech/compliance-audit-skill --skill compliance-audit
+```
+
+Or as a Claude Code plugin:
+
+```text
+/plugin marketplace add noru-tech/compliance-audit-skill
+/plugin install compliance-audit@compliance-audit
 ```
 
 Or copy the skill directory into the skills directory of your agent:
@@ -162,6 +175,30 @@ The tests run the scripts end to end with hand-written reviewer and verifier fil
 
 - Diff review for GitHub Actions and GitLab CI: one agent, no prompts.
 - Optional use of Semgrep, Trivy, and gitleaks output as evidence candidates when they are installed.
+
+## Limitations
+
+[`KNOWN-LIMITATIONS.md`](KNOWN-LIMITATIONS.md) lists what the skill does not do or does not yet prove: what a report is and is not, how far each framework's mappings are confirmed, the limits of the benchmark, and what is untested.
+
+## Contributing and security
+
+Corrections to a control mapping, new checks and benchmark fixtures are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Changes are listed in [`CHANGELOG.md`](CHANGELOG.md). Report a vulnerability privately as [`SECURITY.md`](SECURITY.md) describes; it also holds the threat model.
+
+## Citing
+
+If you use or reference the skill, its check catalog or its benchmark, cite it with the metadata in [`CITATION.cff`](CITATION.cff) (GitHub shows it under "Cite this repository"):
+
+```bibtex
+@software{noru_compliance_audit,
+  author  = {{Noru}},
+  title   = {compliance-audit: an agent skill that reports what a repository's code proves about SOC 2, ISO/IEC 27001:2022 and FedRAMP 20x controls},
+  version = {0.1.0},
+  date    = {2026-12-13},
+  url     = {https://github.com/noru-tech/compliance-audit-skill}
+}
+```
+
+Cite the version you used: the checks, the mappings and the benchmark results change between versions.
 
 ## License
 

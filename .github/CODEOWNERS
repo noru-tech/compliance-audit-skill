@@ -1,0 +1,9 @@
+# Review ownership. The scripts decide which verdicts count, the checks and frameworks carry the
+# control mappings, and the workflows run with repository credentials.
+*                                   @bipthelin
+/skills/compliance-audit/scripts/   @bipthelin
+/skills/compliance-audit/checks/    @bipthelin
+/skills/compliance-audit/frameworks/ @bipthelin
+/bench/ground-truth/                @bipthelin
+/.github/                           @bipthelin
+/SECURITY.md                        @bipthelin

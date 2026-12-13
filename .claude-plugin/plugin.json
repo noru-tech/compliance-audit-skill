@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "compliance-audit",
+  "version": "0.1.0",
+  "description": "Audits a repository against SOC 2, ISO/IEC 27001:2022 and FedRAMP 20x and reports what the code proves, with file and line evidence. A readiness signal, not an audit opinion.",
+  "author": {
+    "name": "Noru",
+    "email": "support@noru.tech"
+  },
+  "homepage": "https://github.com/noru-tech/compliance-audit-skill",
+  "repository": "https://github.com/noru-tech/compliance-audit-skill",
+  "license": "MIT",
+  "keywords": ["compliance", "soc2", "iso27001", "fedramp", "audit", "evidence", "grc"]
+}
