@@ -25,3 +25,8 @@ updates:
       interval: monthly
     commit-message:
       prefix: chore
+    # @types/node stays on the major of the oldest Node.js the scripts support (18), so that the
+    # type check fails when a script uses an API that version does not have.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
