@@ -15,6 +15,13 @@ authors:
 repository-code: https://github.com/noru-tech/compliance-audit-skill
 url: https://github.com/noru-tech/compliance-audit-skill
 license: MIT
+# The DOI of the Zenodo record of this software. Zenodo gives every release its own version DOI
+# and the project one DOI for all versions; both are listed on the record.
+doi: 10.5281/zenodo.25165043
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25165043
+    description: Zenodo record of compliance-audit-skill.
 version: "0.1.0"
 date-released: "2026-12-13"
 keywords:

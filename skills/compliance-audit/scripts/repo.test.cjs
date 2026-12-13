@@ -101,4 +101,9 @@ test('the README citation matches CITATION.cff', { skip: !inSourceRepo }, () => 
   assert.ok(readme.includes(`title   = {${title}}`), 'title');
   assert.ok(readme.includes(`version = {${util.SKILL_VERSION}}`), 'version');
   assert.ok(readme.includes(`date    = {${(citation.match(/^date-released: "(.+)"$/m) || [])[1]}}`), 'date');
+  const doi = (citation.match(/^doi: (10\.5281\/zenodo\.\d+)$/m) || [])[1];
+  assert.ok(doi, 'CITATION.cff doi');
+  assert.ok(citation.includes(`value: ${doi}`), 'CITATION.cff identifiers');
+  assert.ok(readme.includes(`doi     = {${doi}}`), 'doi in the BibTeX entry');
+  assert.ok(readme.includes(`https://doi.org/${doi}`), 'doi link');
 });

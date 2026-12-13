@@ -4,6 +4,7 @@ A coding-agent skill that audits a repository against SOC 2 and ISO/IEC 27001:20
 
 [![CI](https://github.com/noru-tech/compliance-audit-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/noru-tech/compliance-audit-skill/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/noru-tech/compliance-audit-skill/badge)](https://scorecard.dev/viewer/?uri=github.com/noru-tech/compliance-audit-skill)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25165043.svg)](https://doi.org/10.5281/zenodo.25165043)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](./LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-agentskills.io-111827.svg)](https://agentskills.io/specification)
 [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-plugin-da7756.svg)](#install)
@@ -197,11 +198,12 @@ If you use or reference the skill, its check catalog or its benchmark, cite it w
   title   = {compliance-audit: an agent skill that reports what a repository's code proves about SOC 2, ISO/IEC 27001:2022 and FedRAMP 20x controls},
   version = {0.1.0},
   date    = {2026-12-13},
+  doi     = {10.5281/zenodo.25165043},
   url     = {https://github.com/noru-tech/compliance-audit-skill}
 }
 ```
 
-Cite the version you used: the checks, the mappings and the benchmark results change between versions.
+Releases are archived on Zenodo: [10.5281/zenodo.25165043](https://doi.org/10.5281/zenodo.25165043). Cite the version you used: the checks, the mappings and the benchmark results change between versions. Each release has its own DOI on the Zenodo record.
 
 ## License
 

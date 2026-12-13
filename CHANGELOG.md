@@ -6,6 +6,8 @@ All notable changes to this project are documented here. This project adheres to
 
 ## Unreleased
 
+- The Zenodo DOI is in `CITATION.cff` and the README.
+
 ## 0.1.0 — 2026-12-13
 
 First version.
