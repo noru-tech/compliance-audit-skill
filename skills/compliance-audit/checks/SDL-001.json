@@ -1,0 +1,25 @@
+{
+  "id": "SDL-001",
+  "title": "Automated tests run in CI on every proposed change",
+  "domain": "secure-development",
+  "provable_from": ["repo"],
+  "signals": [
+    "A CI workflow is triggered by pull requests or merge requests to the default branch",
+    "That workflow runs the project's test command",
+    "The test command runs real tests: test files exist and the command is not a placeholder"
+  ],
+  "pass_criteria": "A CI workflow triggered for changes proposed to the default branch runs the project's test suite, the step is not allowed to fail silently (no continue-on-error, no '|| true'), and the repository contains tests that the command runs. Whether the result blocks the merge is judged by CHG-001, not here.",
+  "fail_criteria": "No CI configuration exists, or no workflow triggered by proposed changes runs tests, or the test step cannot fail the job, or the test command is a placeholder that runs nothing.",
+  "inconclusive_when": "CI delegates to a script or reusable workflow that is not in the repository, so what it runs cannot be read.",
+  "applies_when": { "any": ["node", "python", "go"] },
+  "when_not_applicable": "No supported application stack (Node.js, Python, Go) was detected, so this check has no test command to look for.",
+  "collectors": [
+    { "id": "ci_config", "type": "files", "globs": [".github/workflows/*.{yml,yaml}", ".gitlab-ci.yml", ".circleci/config.yml", "Jenkinsfile", "azure-pipelines.yml", "bitbucket-pipelines.yml"] },
+    { "id": "test_commands", "type": "grep", "globs": [".github/workflows/*.{yml,yaml}", ".gitlab-ci.yml", ".circleci/config.yml", "package.json", "Makefile", "pyproject.toml", "tox.ini"], "regex": "\\b(npm|pnpm|yarn|bun) (run )?test|\\bpytest\\b|\\bgo test\\b|\\bvitest\\b|\\bjest\\b|continue-on-error|\\|\\| true" },
+    { "id": "test_files", "type": "files", "globs": ["**/*.{test,spec}.{js,cjs,mjs,ts,tsx,jsx}", "**/test_*.py", "**/*_test.py", "**/*_test.go", "test/**", "tests/**", "__tests__/**"] }
+  ],
+  "mappings": { "soc2": ["CC8.1"], "iso27001_2022": ["A.8.29", "A.8.25"] },
+  "mappings_confirmed": false,
+  "auditor_note": "An auditor typically asks for the CI configuration and for the test results attached to a sample of merged changes.",
+  "remediation_hint": "Add a CI workflow that runs the test suite for every pull request to the default branch, and let a failing test fail the job."
+}

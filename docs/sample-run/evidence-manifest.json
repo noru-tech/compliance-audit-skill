@@ -1,0 +1,646 @@
+{
+  "schema_version": "0.1",
+  "repository": {
+    "name": "ledgerly-api",
+    "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce",
+    "uncommitted_changes": false
+  },
+  "hash": "snippet_sha256 is the SHA-256 of the cited lines, joined with \"\\n\", as read from the working tree at the time of the run.",
+  "entries": [
+    {
+      "id": "ACC-001/reviewer/1",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/app.js",
+      "start_line": 15,
+      "end_line": 18,
+      "snippet_sha256": "66a7a9038f21e817c257922e341a2458fb21b6edd8c61f2ac93beb1898a455d5",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "ACC-001/reviewer/2",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/routes/admin-reports.js",
+      "start_line": 20,
+      "end_line": 23,
+      "snippet_sha256": "76dd3fb3e8d67c399cd367d1f12557e2bc0ad320d6458135fae0fba0871bd2fd",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "ACC-001/reviewer/3",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/routes/admin-reports.js",
+      "start_line": 8,
+      "end_line": 14,
+      "snippet_sha256": "8eb2796ed84ee8ae41f0569fad63fe6ce81baacd353b14ed2f5dd3ca60839b34",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "ACC-001/reviewer/4",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "src/routes/admin-reports.js"
+      ],
+      "regex": "requireAuth|requireRole|authorization|req\\.user|jwt",
+      "files_searched": 1
+    },
+    {
+      "id": "ACC-001/reviewer/5",
+      "check_id": "ACC-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/server.js",
+      "start_line": 7,
+      "end_line": 7,
+      "snippet_sha256": "43d1a61ea5e5a8f7e835fe263c54ff648d978db2b428a199ebc22b55f7f1efaf",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "ACC-001/verifier/1",
+      "check_id": "ACC-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/app.js",
+      "start_line": 13,
+      "end_line": 18,
+      "snippet_sha256": "e7f0ce4adc95f0a1ff85091856cc7bd05857d5ce4dd95e54744217187766ace9",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "ACC-001/verifier/2",
+      "check_id": "ACC-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "src/**/*.js"
+      ],
+      "regex": "router\\.use\\(|app\\.all\\(|app\\.use\\(\\s*requireAuth",
+      "files_searched": 8
+    },
+    {
+      "id": "ACC-001/verifier/3",
+      "check_id": "ACC-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "src/app.js",
+        "src/server.js",
+        "src/routes/**/*.js"
+      ],
+      "regex": "requireRole",
+      "files_searched": 6
+    },
+    {
+      "id": "ACC-001/verifier/4",
+      "check_id": "ACC-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "infra/**/*.tf",
+        ".github/**/*.yml"
+      ],
+      "regex": "api_gateway|apigateway|aws_lb|aws_alb|authorizer|cognito|oidc|authenticate|waf",
+      "files_searched": 2
+    },
+    {
+      "id": "CHG-001/reviewer/1",
+      "check_id": "CHG-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "CODEOWNERS",
+      "start_line": 1,
+      "end_line": 3,
+      "snippet_sha256": "f26f7fa3187e7bab364791e736af6dbae355f9f6ec2d8594538fa7de60b2c1b7",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "CHG-001/reviewer/2",
+      "check_id": "CHG-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 3,
+      "end_line": 8,
+      "snippet_sha256": "a7f92026211eb7da655c68582f92ff3cb95a52c69a4728fd35f4039e3e229b4a",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "CHG-001/reviewer/3",
+      "check_id": "CHG-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf",
+        "**/*.tf.json"
+      ],
+      "regex": "github_branch_protection|github_repository_ruleset|required_approving_review_count|required_pull_request_reviews",
+      "files_searched": 1
+    },
+    {
+      "id": "CHG-001/reviewer/4",
+      "check_id": "CHG-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/ci.yml",
+      "start_line": 9,
+      "end_line": 10,
+      "snippet_sha256": "893e619df25e8e991d1fccf5091944563f0dc5b2b977e71116e5b9fc02acbdc8",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "CHG-001/reviewer/5",
+      "check_id": "CHG-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.yml",
+        ".github/workflows/*.yaml"
+      ],
+      "regex": "git push|contents:\\s*write",
+      "files_searched": 1
+    },
+    {
+      "id": "CRY-001/reviewer/1",
+      "check_id": "CRY-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 24,
+      "end_line": 27,
+      "snippet_sha256": "45a867c2f7ec85b6e0158cafe60e35c46b8f57c4bd8b1576036fb6c7aead3277",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "CRY-001/reviewer/2",
+      "check_id": "CRY-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 29,
+      "end_line": 29,
+      "snippet_sha256": "0e843f930d0f7e64af568fe6db79e44cc6b7db2375dc6c0239e31bd40569dd49",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "CRY-001/reviewer/3",
+      "check_id": "CRY-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 37,
+      "end_line": 39,
+      "snippet_sha256": "e6658f7adb1dbdc8a3146bcb621b06eea4c24b2830d2df08dcd07c1b3809782b",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "CRY-001/reviewer/4",
+      "check_id": "CRY-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 46,
+      "end_line": 48,
+      "snippet_sha256": "01f9c2f65ddff93cd9ff040d2cdc8a61e7ec504b30f239c9ce3dddae5b5907c2",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "CRY-001/reviewer/5",
+      "check_id": "CRY-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 50,
+      "end_line": 59,
+      "snippet_sha256": "6ca62b989c6afada3f2fd9b9af397c9ab9fe282980d02f0b942f78493f6c28a6",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "CRY-001/reviewer/6",
+      "check_id": "CRY-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "^\\s*module\\s+\"",
+      "files_searched": 1
+    },
+    {
+      "id": "CRY-001/reviewer/7",
+      "check_id": "CRY-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "storage_encrypted\\s*=\\s*false|sse_algorithm\\s*=\\s*\"none\"",
+      "files_searched": 1
+    },
+    {
+      "id": "CRY-001/reviewer/8",
+      "check_id": "CRY-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "resource\\s+\"(aws_rds_cluster|aws_ebs_volume|aws_dynamodb_table|aws_efs_file_system|aws_elasticache|aws_sqs_queue|aws_sns_topic|aws_redshift_cluster|aws_instance|aws_launch_template|aws_opensearch_domain|aws_kinesis|aws_docdb|aws_neptune|aws_msk|aws_cloudwatch_log_group)",
+      "files_searched": 1
+    },
+    {
+      "id": "CRY-001/reviewer/9",
+      "check_id": "CRY-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf.json",
+        "**/*.tfvars",
+        "**/*.hcl",
+        "**/*.bicep",
+        "**/docker-compose*.{yml,yaml}",
+        "**/Pulumi.{yml,yaml}",
+        "**/cdk.json",
+        "**/serverless.{yml,yaml}",
+        "**/template.{yml,yaml,json}",
+        "**/*.template.{yml,yaml,json}"
+      ],
+      "regex": null,
+      "files_searched": 15
+    },
+    {
+      "id": "CRY-001/reviewer/10",
+      "check_id": "CRY-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "**/*.{yml,yaml,json}"
+      ],
+      "regex": "AWSTemplateFormatVersion|AWS::(S3|RDS|DynamoDB|SQS|EFS)::|kind:\\s*(PersistentVolume|StatefulSet)",
+      "files_searched": 3
+    },
+    {
+      "id": "CRY-001/verifier/1",
+      "check_id": "CRY-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "^\\s*resource\\s+\"(?!aws_kms_key\"|aws_db_instance\"|aws_s3_bucket\"|aws_s3_bucket_server_side_encryption_configuration\"|aws_s3_bucket_public_access_block\")",
+      "files_searched": 1
+    },
+    {
+      "id": "CRY-001/verifier/2",
+      "check_id": "CRY-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "^\\s*(module|data)\\s+\"",
+      "files_searched": 1
+    },
+    {
+      "id": "CRY-001/verifier/3",
+      "check_id": "CRY-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 38,
+      "end_line": 39,
+      "snippet_sha256": "0f688a2fbf78d49927ae384ceb68e9e8f820488fbc054e65a206a218bdeff8eb",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "CRY-001/verifier/4",
+      "check_id": "CRY-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 51,
+      "end_line": 51,
+      "snippet_sha256": "d926d86daa3a9694fc58787d3290f7ad2464e0c2c4a0cc095cbb4d86e3850d6f",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "CRY-001/verifier/5",
+      "check_id": "CRY-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "^\\s*(password|secret_key|access_key)\\s*=",
+      "files_searched": 1
+    },
+    {
+      "id": "SDL-001/reviewer/1",
+      "check_id": "SDL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/ci.yml",
+      "start_line": 3,
+      "end_line": 7,
+      "snippet_sha256": "ea6da06f7bc6fdaac8adb22e1b9b7b754b299d5bc1f10a2580bcb727aabdcda4",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "SDL-001/reviewer/2",
+      "check_id": "SDL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/ci.yml",
+      "start_line": 12,
+      "end_line": 22,
+      "snippet_sha256": "7d21ac5730d31435dfb68439409bbfc013d9fb7c6ce15750b15cff8751dcb6d8",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "SDL-001/reviewer/3",
+      "check_id": "SDL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "package.json",
+      "start_line": 7,
+      "end_line": 10,
+      "snippet_sha256": "a47e68959876c59ba34ca856f2a67ebed5b01808d1543eabd0c9bfd7438a95e4",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "SDL-001/reviewer/4",
+      "check_id": "SDL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "test/auth.test.js",
+      "start_line": 13,
+      "end_line": 16,
+      "snippet_sha256": "c4977e1dce5bc8bcfac823294e7131cc75bd89fb8fac8f93f278ac63c2b41fa5",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "SDL-001/reviewer/5",
+      "check_id": "SDL-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.{yml,yaml}",
+        "package.json"
+      ],
+      "regex": "continue-on-error|\\|\\| true|\\|\\| exit 0",
+      "files_searched": 2
+    },
+    {
+      "id": "SDL-001/reviewer/6",
+      "check_id": "SDL-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.{yml,yaml}"
+      ],
+      "regex": "^\\s*if:|paths(-ignore)?:|workflow_call|uses:\\s*\\./",
+      "files_searched": 1
+    },
+    {
+      "id": "SDL-001/verifier/1",
+      "check_id": "SDL-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/ci.yml",
+      "start_line": 21,
+      "end_line": 22,
+      "snippet_sha256": "298c9fdbfb5b9a562321a466d1493174aad6f7f3b15cfdd3e858121bbc299c55",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "SDL-001/verifier/2",
+      "check_id": "SDL-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "test/auth.test.js",
+      "start_line": 18,
+      "end_line": 21,
+      "snippet_sha256": "2b0a4e0d67adf1493da254b508737fb6ec058977ca7f3b6b90fd80a8bbcb921a",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "SDL-001/verifier/3",
+      "check_id": "SDL-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "src/app.js",
+      "start_line": 28,
+      "end_line": 28,
+      "snippet_sha256": "f816ea9066185298b7aa78ac5b5cd0a6d335aef3e2524224bb91f58dad612bbe",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "SDL-001/verifier/4",
+      "check_id": "SDL-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "test/**/*.js"
+      ],
+      "regex": "\\.skip\\(|\\.todo\\(|\\.only\\(|skip:\\s*true|todo:\\s*true",
+      "files_searched": 1
+    },
+    {
+      "id": "SDL-001/verifier/5",
+      "check_id": "SDL-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "package.json"
+      ],
+      "regex": "\"(pretest|posttest)\"\\s*:",
+      "files_searched": 1
+    },
+    {
+      "id": "SDL-001/verifier/6",
+      "check_id": "SDL-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.{yml,yaml}"
+      ],
+      "regex": "shell:|working-directory:|branches-ignore|pull_request_target|set \\+e",
+      "files_searched": 1
+    },
+    {
+      "id": "VUL-001/reviewer/1",
+      "check_id": "VUL-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/dependabot.yml",
+        ".github/dependabot.yaml",
+        "renovate.json",
+        "renovate.json5",
+        ".renovaterc",
+        ".renovaterc.json",
+        ".github/renovate.json",
+        ".github/renovate.json5",
+        ".gitlab/renovate.json"
+      ],
+      "regex": null,
+      "files_searched": 15
+    },
+    {
+      "id": "VUL-001/reviewer/2",
+      "check_id": "VUL-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".github/workflows/*.yml",
+        ".github/workflows/*.yaml",
+        ".gitlab-ci.yml"
+      ],
+      "regex": "npm audit|pnpm audit|yarn audit|osv-scanner|trivy|snyk|grype|schedule:|cron",
+      "files_searched": 1
+    },
+    {
+      "id": "VUL-001/reviewer/3",
+      "check_id": "VUL-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        ".terraform.lock.hcl",
+        "**/.terraform.lock.hcl"
+      ],
+      "regex": null,
+      "files_searched": 15
+    },
+    {
+      "id": "VUL-001/reviewer/4",
+      "check_id": "VUL-001",
+      "cited_by": "reviewer",
+      "kind": "absence",
+      "globs": [
+        "README.md",
+        "CODEOWNERS",
+        "package.json",
+        ".github/**/*",
+        "infra/**/*"
+      ],
+      "regex": "renovate|dependabot",
+      "files_searched": 5
+    },
+    {
+      "id": "VUL-001/reviewer/5",
+      "check_id": "VUL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/ci.yml",
+      "start_line": 3,
+      "end_line": 7,
+      "snippet_sha256": "ea6da06f7bc6fdaac8adb22e1b9b7b754b299d5bc1f10a2580bcb727aabdcda4",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "VUL-001/reviewer/6",
+      "check_id": "VUL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/ci.yml",
+      "start_line": 21,
+      "end_line": 22,
+      "snippet_sha256": "298c9fdbfb5b9a562321a466d1493174aad6f7f3b15cfdd3e858121bbc299c55",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "VUL-001/reviewer/7",
+      "check_id": "VUL-001",
+      "cited_by": "reviewer",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 3,
+      "end_line": 8,
+      "snippet_sha256": "a7f92026211eb7da655c68582f92ff3cb95a52c69a4728fd35f4039e3e229b4a",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "VUL-001/verifier/1",
+      "check_id": "VUL-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/*",
+        ".github/**/*"
+      ],
+      "regex": "renovate|dependabot|npm audit|osv-scanner|snyk|trivy|grype|schedule:|cron",
+      "files_searched": 15
+    },
+    {
+      "id": "VUL-001/verifier/2",
+      "check_id": "VUL-001",
+      "cited_by": "verifier",
+      "kind": "absence",
+      "globs": [
+        "**/.terraform.lock.hcl",
+        ".terraform.lock.hcl",
+        "**/renovate.json*",
+        ".github/dependabot.y*ml",
+        ".github/workflows/*audit*",
+        ".github/workflows/*schedul*"
+      ],
+      "regex": null,
+      "files_searched": 15
+    },
+    {
+      "id": "VUL-001/verifier/3",
+      "check_id": "VUL-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": ".github/workflows/ci.yml",
+      "start_line": 21,
+      "end_line": 22,
+      "snippet_sha256": "298c9fdbfb5b9a562321a466d1493174aad6f7f3b15cfdd3e858121bbc299c55",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    },
+    {
+      "id": "VUL-001/verifier/4",
+      "check_id": "VUL-001",
+      "cited_by": "verifier",
+      "kind": "snippet",
+      "source": "repo",
+      "path": "infra/main.tf",
+      "start_line": 6,
+      "end_line": 6,
+      "snippet_sha256": "49387943e2f7433a51de876c538b23a28ba02b034fa6d1c362c610c33175b5d0",
+      "commit": "d4a70d1b81484a0bac448d500ce457bce0f4f0ce"
+    }
+  ]
+}

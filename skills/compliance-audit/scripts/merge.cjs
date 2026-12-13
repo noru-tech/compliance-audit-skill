@@ -1,0 +1,247 @@
+#!/usr/bin/env node
+'use strict';
+// merge: decide the final verdict of every planned check from the reviewer
+// and verifier files, roll the verdicts up to framework controls, and write
+// findings.json, evidence-manifest.json and the reports.
+//
+//   node merge.cjs --run <run-dir> [--allow-incomplete]
+//
+// Rules (the script applies them; no agent can override them):
+//   - A verdict stands only when its citations match the working tree.
+//   - "verified" and "failed" stand only when an independent verifier upheld
+//     them. Refuted or unsettled verdicts are reported as inconclusive.
+//   - Every planned check must have a result. Without --allow-incomplete a
+//     missing or rejected file stops the merge; with it, the check is reported
+//     as inconclusive and the report says why.
+
+const path = require('node:path');
+const util = require('./lib/util.cjs');
+const { validate } = require('./lib/schema.cjs');
+const { loadRun, evaluateReviews, evaluateVerification, frameworkControls } = require('./lib/run.cjs');
+const { writeReports } = require('./report.cjs');
+
+function decide(check, planned, review, run) {
+  const finding = {
+    verdict: 'inconclusive',
+    decided_by: 'script',
+    rationale: '',
+    evidence: [],
+    reviewer_verdict: null,
+    verifier_verdict: null,
+    verifier_rationale: null,
+    verifier_evidence: [],
+    remediation: null,
+    gaps_considered: [],
+    notes: [],
+  };
+  if (!planned.applicable) {
+    finding.rationale = planned.reason;
+    finding.notes.push('Not sent to a reviewer: the check does not apply to the detected stack.');
+    return { finding, incomplete: [] };
+  }
+  if (review.status !== 'ok') {
+    finding.rationale =
+      review.status === 'missing'
+        ? 'No reviewer result was produced for this check.'
+        : 'The reviewer result was rejected by the validator, so no verdict is reported.';
+    finding.notes.push(...review.errors.map((e) => `Validator: ${e}`));
+    if (review.claimed_verdict) finding.notes.push(`The rejected result claimed "${review.claimed_verdict}".`);
+    return { finding, incomplete: [`${check.id}: review ${review.status}`] };
+  }
+
+  finding.decided_by = 'reviewer';
+  finding.reviewer_verdict = review.verdict;
+  finding.rationale = review.rationale;
+  finding.evidence = review.evidence;
+  finding.gaps_considered = review.gaps_considered;
+  if (review.verdict === 'inconclusive') return { finding, incomplete: [] };
+
+  const verification = evaluateVerification(run, check.id, review);
+  if (verification.status !== 'ok') {
+    finding.notes.push(
+      `The reviewer said "${review.verdict}". No valid independent verification exists, so the verdict is reported as inconclusive.`,
+      ...verification.errors.map((e) => `Validator: ${e}`),
+    );
+    return { finding, incomplete: [`${check.id}: verification ${verification.status}`] };
+  }
+  finding.decided_by = 'reviewer+verifier';
+  finding.verifier_verdict = verification.verdict;
+  finding.verifier_rationale = verification.rationale;
+  finding.verifier_evidence = verification.evidence;
+  if (verification.verdict === 'upheld') {
+    finding.verdict = review.verdict;
+    if (review.verdict === 'failed') finding.remediation = review.remediation || check.remediation_hint || null;
+  } else {
+    finding.notes.push(
+      `The reviewer said "${review.verdict}". The independent verifier ${
+        verification.verdict === 'refuted' ? 'refuted it' : 'could not settle it'
+      }, so the verdict is reported as inconclusive.`,
+    );
+  }
+  return { finding, incomplete: [] };
+}
+
+function rollUp(statuses) {
+  if (statuses.includes('failed')) return 'failed';
+  if (statuses.includes('inconclusive')) return 'inconclusive';
+  return 'verified';
+}
+
+function buildControls(plan, findings) {
+  const controls = {};
+  const scope = {};
+  for (const id of plan.frameworks) {
+    const fw = util.loadFramework(id);
+    const rows = frameworkControls(fw, plan.categories[id]).map((control) => {
+      const mapped = findings.filter((f) => (f.mappings[id] || []).includes(control.id));
+      const outside = fw.outside_repo[control.id];
+      let status = 'not_covered';
+      if (mapped.length > 0) status = rollUp(mapped.map((f) => f.verdict));
+      else if (outside) status = 'outside_repo';
+      return {
+        id: control.id,
+        category: control.category,
+        topic: (outside && outside.topic) || fw.topics[control.id] || null,
+        status,
+        checks: mapped.map((f) => f.check_id),
+        evidence_requested: status === 'outside_repo' ? outside.evidence : null,
+      };
+    });
+    controls[id] = rows;
+    const count = (s) => rows.filter((r) => r.status === s).length;
+    scope[id] = {
+      label: fw.label,
+      controls_in_scope: rows.length,
+      assessed_from_code: rows.length - count('outside_repo') - count('not_covered'),
+      verified: count('verified'),
+      failed: count('failed'),
+      inconclusive: count('inconclusive'),
+      outside_repo: count('outside_repo'),
+      not_covered: count('not_covered'),
+      categories: plan.categories[id],
+    };
+  }
+  return { controls, scope };
+}
+
+function buildManifest(plan, findings) {
+  const entries = [];
+  for (const f of findings) {
+    const add = (list, role) =>
+      list.forEach((ev, i) => {
+        const { snippet, ...rest } = ev;
+        entries.push({ id: `${f.check_id}/${role}/${i + 1}`, check_id: f.check_id, cited_by: role, ...rest });
+      });
+    add(f.evidence, 'reviewer');
+    add(f.verifier_evidence, 'verifier');
+  }
+  return {
+    schema_version: '0.1',
+    repository: { name: plan.repo.name, commit: plan.repo.commit, uncommitted_changes: plan.repo.dirty },
+    hash: 'snippet_sha256 is the SHA-256 of the cited lines, joined with "\\n", as read from the working tree at the time of the run.',
+    entries,
+  };
+}
+
+function main() {
+  const args = util.parseArgs(process.argv.slice(2), { run: 'string', 'allow-incomplete': 'boolean' });
+  if (!args.run) util.fail('--run <run-dir> is required');
+  const runDir = path.resolve(args.run);
+  const run = loadRun(runDir);
+  const { plan } = run;
+  const reviews = evaluateReviews(run);
+
+  const findings = [];
+  const incomplete = [];
+  for (const planned of plan.checks) {
+    const check = run.checks.get(planned.id);
+    if (!check) util.fail(`check ${planned.id} is in the plan but not in the catalog`);
+    const decided = decide(check, planned, reviews.get(planned.id), run);
+    incomplete.push(...decided.incomplete);
+    const mappings = {};
+    for (const id of plan.frameworks) mappings[id] = check.mappings[id] || [];
+    findings.push({
+      check_id: check.id,
+      title: check.title,
+      domain: check.domain,
+      mappings,
+      mappings_confirmed: check.mappings_confirmed === true,
+      ...decided.finding,
+      auditor_note: check.auditor_note,
+    });
+  }
+
+  if (incomplete.length > 0 && !args['allow-incomplete']) {
+    process.stderr.write(
+      `the run is incomplete:\n${incomplete.map((l) => `  ${l}`).join('\n')}\n` +
+        'Produce the missing results, or pass --allow-incomplete to report these checks as inconclusive.\n',
+    );
+    process.exit(2);
+  }
+
+  const { controls, scope } = buildControls(plan, findings);
+  let collectors = { built_in: ['files', 'grep'], github_api: { requested: false, used: false, reason: null }, external_scanners: [] };
+  try {
+    collectors = util.readJson(path.join(runDir, 'collected', 'collectors.json'));
+  } catch {
+    // collect.cjs did not run: the review-missing errors above already say so
+  }
+  const report = {
+    schema_version: '0.1',
+    tool: { name: 'compliance-audit', version: util.SKILL_VERSION },
+    disclaimer:
+      'Readiness signal from source code. Not an audit opinion, attestation, or certification.',
+    run: {
+      id: plan.run_id,
+      created_at: plan.created_at,
+      merged_at: new Date().toISOString(),
+      repository: {
+        name: plan.repo.name,
+        commit: plan.repo.commit,
+        uncommitted_changes: plan.repo.dirty,
+        git_prefix: plan.repo.git_prefix || '',
+        remote: plan.repo.remote,
+      },
+      frameworks: plan.frameworks,
+      stack: plan.stack,
+      file_count: plan.file_count,
+      collectors,
+      complete: incomplete.length === 0,
+      incomplete,
+    },
+    scope,
+    findings,
+    controls,
+  };
+
+  const schema = util.readJson(path.join(util.SKILL_DIR, 'report-schema.json'));
+  const errors = validate(schema, report);
+  if (errors.length > 0) util.fail(`findings do not match report-schema.json:\n  ${errors.join('\n  ')}`);
+
+  util.writeJson(path.join(runDir, 'findings.json'), report);
+  util.writeJson(path.join(runDir, 'evidence-manifest.json'), buildManifest(plan, findings));
+  const written = writeReports(report, runDir);
+
+  const tally = (v) => findings.filter((f) => f.verdict === v).length;
+  process.stdout.write(
+    [
+      `checks: ${tally('verified')} verified, ${tally('failed')} failed, ${tally('inconclusive')} inconclusive`,
+      ...findings.map((f) => `  ${f.check_id}  ${f.verdict.padEnd(12)} ${f.title}`),
+      incomplete.length ? `incomplete (reported as inconclusive): ${incomplete.join('; ')}` : 'run complete: every planned check has a result',
+      '',
+      'wrote:',
+      ...['findings.json', 'evidence-manifest.json', ...written].map((f) => `  ${path.join(runDir, f)}`),
+      '',
+    ].join('\n'),
+  );
+}
+
+if (require.main === module) {
+  try {
+    main();
+  } catch (err) {
+    util.fail(err.message);
+  }
+}
+
+module.exports = { decide, rollUp };

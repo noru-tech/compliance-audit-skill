@@ -1,0 +1,300 @@
+#!/usr/bin/env node
+'use strict';
+// report: render findings.json as REPORT.md, coverage.csv and results.sarif.
+// Pure rendering: it makes no decision about any verdict.
+//
+//   node report.cjs --run <run-dir>
+
+const fs = require('node:fs');
+const path = require('node:path');
+const util = require('./lib/util.cjs');
+
+const VERDICT_LABEL = {
+  verified: 'Verified',
+  failed: 'Failed',
+  inconclusive: 'Inconclusive',
+  outside_repo: 'Outside the repository',
+  not_covered: 'No check yet',
+};
+const SHORT_NAME = { soc2: 'SOC 2', iso27001_2022: 'ISO 27001' };
+const VERDICT_ORDER = ['failed', 'inconclusive', 'verified'];
+const LANG = { js: 'js', cjs: 'js', mjs: 'js', ts: 'ts', tsx: 'tsx', py: 'python', go: 'go', tf: 'hcl', yml: 'yaml', yaml: 'yaml', json: 'json', sh: 'bash' };
+
+function pct(part, whole) {
+  return whole === 0 ? '0%' : `${Math.round((part / whole) * 100)}%`;
+}
+
+function cell(text) {
+  return String(text ?? '').replace(/\|/g, '\\|').replace(/\n+/g, ' ');
+}
+
+function evidenceRef(ev, repository) {
+  const range = ev.start_line === ev.end_line ? `${ev.start_line}` : `${ev.start_line}-${ev.end_line}`;
+  const label = `${ev.path}:${range}`;
+  const { remote, commit, uncommitted_changes: dirty, git_prefix: prefix } = repository;
+  if (ev.source === 'repo' && remote && commit && !dirty) {
+    const anchor = ev.start_line === ev.end_line ? `L${ev.start_line}` : `L${ev.start_line}-L${ev.end_line}`;
+    const file = `${prefix || ''}${ev.path}`.split('/').map(encodeURIComponent).join('/');
+    return `[\`${label}\`](https://github.com/${remote.owner}/${remote.name}/blob/${commit}/${file}#${anchor})`;
+  }
+  return `\`${label}\``;
+}
+
+function renderEvidence(list, repository) {
+  const out = [];
+  list.forEach((ev, i) => {
+    if (ev.kind === 'absence') {
+      const where = ev.globs.map((g) => `\`${g}\``).join(', ');
+      out.push(
+        ev.regex
+          ? `${i + 1}. Searched and found nothing: no line matches \`/${ev.regex}/i\` in ${where} (${ev.files_searched} file(s) searched by the validator).`
+          : `${i + 1}. Searched and found nothing: no file matches ${where} (${ev.files_searched} file(s) in the repository, checked by the validator).`,
+        '',
+      );
+      return;
+    }
+    const ext = ev.path.split('.').pop();
+    const origin = ev.source === 'collected' ? ' · collected from the GitHub API during this run' : '';
+    out.push(
+      `${i + 1}. ${evidenceRef(ev, repository)} · sha256 \`${ev.snippet_sha256.slice(0, 12)}\`${origin}`,
+      '',
+      `   \`\`\`\`${LANG[ext] || ''}`,
+      ...ev.snippet.split('\n').map((l) => `   ${l}`),
+      '   ````',
+      '',
+    );
+  });
+  return out;
+}
+
+function controlList(finding, scope) {
+  return Object.entries(finding.mappings)
+    .filter(([, ids]) => ids.length > 0)
+    .map(([fw, ids]) => `${SHORT_NAME[fw] || scope[fw].label}: ${ids.join(', ')}`)
+    .join(' · ');
+}
+
+function renderMarkdown(report) {
+  const { run, scope, findings, controls } = report;
+  const repo = run.repository;
+  const md = [];
+  const push = (...lines) => md.push(...lines);
+  const anchor = (id) => id.toLowerCase();
+  const link = (id) => `[${id}](#${anchor(id)})`;
+
+  push(`# Compliance readiness report: ${repo.name}`, '');
+  push(
+    '> **This is a readiness signal. It is not an audit opinion, an attestation, or a certification.**',
+    '> It reports what the source code of one repository proves about a fixed list of checks.',
+    '> Only an independent auditor can conclude that a control is met.',
+    '',
+  );
+
+  push('## Scope', '');
+  push(
+    '| | |',
+    '|---|---|',
+    `| Repository | \`${repo.name}\`${repo.commit ? ` at commit \`${repo.commit.slice(0, 12)}\`` : ' (not a git checkout)'}${repo.uncommitted_changes ? ', **with uncommitted changes**' : ''} |`,
+    `| Run | ${run.id}, ${run.created_at.slice(0, 10)}, compliance-audit ${report.tool.version} |`,
+    `| Detected stack | ${run.stack.join(', ') || 'nothing recognised'} (${run.file_count} files) |`,
+    `| Checks | ${findings.length} |`,
+    `| Evidence sources | Repository files${run.collectors.github_api.used ? ', GitHub API (repository settings)' : ''} |`,
+    '',
+  );
+  push('How much of each framework a repository can show:', '');
+  push(
+    '| Framework | Controls in scope | Assessed from code in this run | Outside the repository | No check yet |',
+    '|---|---:|---:|---:|---:|',
+    ...Object.values(scope).map(
+      (s) =>
+        `| ${s.label} | ${s.controls_in_scope} | ${s.assessed_from_code} (${pct(s.assessed_from_code, s.controls_in_scope)}) | ${s.outside_repo} (${pct(s.outside_repo, s.controls_in_scope)}) | ${s.not_covered} (${pct(s.not_covered, s.controls_in_scope)}) |`,
+    ),
+    '',
+  );
+  push('Read the results with these limits in mind:', '');
+  push(
+    '- **A verdict covers what its check looks at, and nothing more.** A control marked verified means every check mapped to it found proof in the code. The control can still have requirements that no check covers, or that only evidence outside the repository can show.',
+    '- **Outside the repository** means the control cannot be proven from source (training, hiring, physical security, vendor reviews). These controls are listed with the evidence an auditor would ask for. They do not count as failures.',
+    '- **No check yet** means this version of the catalog has no check for the control. It says nothing about the control.',
+    '- **Inconclusive** means the evidence was partial, or the two agents did not agree. It needs a person to look.',
+  );
+  if (!run.collectors.github_api.used) {
+    push(
+      `- **Repository settings were not read.** ${run.collectors.github_api.reason || 'The GitHub API collector was not used.'} Checks that depend on settings such as branch protection can only be inconclusive without it.`,
+    );
+  }
+  if (findings.some((f) => !f.mappings_confirmed)) {
+    push(
+      '- **Control mappings are provisional.** The mapping from checks to control identifiers has not yet been confirmed against the published frameworks.',
+    );
+  }
+  if (!run.complete) {
+    push(`- **This run is incomplete.** ${run.incomplete.join('; ')}. The affected checks are reported as inconclusive.`);
+  }
+  push('');
+
+  push('## Summary', '');
+  push(
+    '| Framework | Verified | Failed | Inconclusive | Outside the repository | No check yet |',
+    '|---|---:|---:|---:|---:|---:|',
+    ...Object.values(scope).map((s) => `| ${s.label} | ${s.verified} | ${s.failed} | ${s.inconclusive} | ${s.outside_repo} | ${s.not_covered} |`),
+    '',
+  );
+  const sorted = [...findings].sort((a, b) => VERDICT_ORDER.indexOf(a.verdict) - VERDICT_ORDER.indexOf(b.verdict) || a.check_id.localeCompare(b.check_id));
+  push(
+    '| Check | What it checks | Verdict | Independent verifier | Controls |',
+    '|---|---|---|---|---|',
+    ...sorted.map(
+      (f) =>
+        `| ${link(f.check_id)} | ${cell(f.title)} | **${VERDICT_LABEL[f.verdict]}** | ${f.verifier_verdict || 'not run'} | ${cell(controlList(f, scope))} |`,
+    ),
+    '',
+  );
+
+  push('## Checks', '');
+  for (const f of sorted) {
+    push(`<a id="${anchor(f.check_id)}"></a>`, `### ${f.check_id} · ${f.title}`, '');
+    push(
+      `**${VERDICT_LABEL[f.verdict]}** · reviewer: ${f.reviewer_verdict || 'not run'} · independent verifier: ${f.verifier_verdict || 'not run'}  `,
+      `Controls: ${controlList(f, scope) || 'none in the selected frameworks'}`,
+      '',
+    );
+    push(`**Finding.** ${f.rationale}`, '');
+    for (const note of f.notes) push(`> ${note}`, '');
+    if (f.evidence.length > 0) push('**Evidence**', '', ...renderEvidence(f.evidence, repo));
+    if (f.gaps_considered.length > 0) {
+      push('**Looked for and not found, or ruled out**', '', ...f.gaps_considered.map((g) => `- ${g}`), '');
+    }
+    if (f.verifier_rationale) {
+      push(`**Independent verification (${f.verifier_verdict}).** ${f.verifier_rationale}`, '');
+      if (f.verifier_evidence.length > 0) push(...renderEvidence(f.verifier_evidence, repo));
+    }
+    if (f.remediation) push(`**Remediation.** ${f.remediation}`, '');
+    push(`**What an auditor samples.** ${f.auditor_note}`, '');
+  }
+
+  push('## Control matrix', '');
+  push('Controls that at least one check maps to. A control takes the weakest verdict of its checks.', '');
+  for (const [fw, rows] of Object.entries(controls)) {
+    const assessed = rows.filter((r) => r.checks.length > 0);
+    push(`### ${scope[fw].label}`, '');
+    if (assessed.length === 0) {
+      push('No control of this framework was assessed in this run.', '');
+      continue;
+    }
+    push(
+      '| Control | Topic | Code evidence | Checks |',
+      '|---|---|---|---|',
+      ...assessed.map((r) => `| ${r.id} | ${cell(r.topic)} | **${VERDICT_LABEL[r.status]}** | ${r.checks.map(link).join(', ')} |`),
+      '',
+    );
+  }
+
+  push('## Outside the repository', '');
+  push('These controls cannot be proven from source code. They are not failures. An auditor would ask for the evidence listed.', '');
+  for (const [fw, rows] of Object.entries(controls)) {
+    const outside = rows.filter((r) => r.status === 'outside_repo');
+    if (outside.length === 0) continue;
+    push(
+      `### ${scope[fw].label}`,
+      '',
+      '| Control | Topic | Evidence an auditor would ask for |',
+      '|---|---|---|',
+      ...outside.map((r) => `| ${r.id} | ${cell(r.topic)} | ${cell(r.evidence_requested)} |`),
+      '',
+    );
+  }
+
+  push('## No check yet', '');
+  push('The catalog has no check for these controls yet, and they are not yet classified as outside the repository. `coverage.csv` lists every control.', '');
+  for (const [fw, rows] of Object.entries(controls)) {
+    const none = rows.filter((r) => r.status === 'not_covered');
+    if (none.length > 0) push(`- **${scope[fw].label}** (${none.length}): ${none.map((r) => r.id).join(', ')}`);
+  }
+  push('');
+
+  push('## How this report was produced', '');
+  push(
+    '1. A script inventoried the repository, detected the stack, and selected the checks. No agent chose what to cover.',
+    '2. Scripts collected evidence candidates for each check with file and pattern searches.',
+    '3. One reviewer agent per check domain read the code and gave each check a verdict with citations.',
+    '4. A script compared every citation with the working tree. A quote that does not match the cited file is rejected, and so is a "nothing found" claim that the script can disprove by running the search.',
+    '5. A second agent, which took no part in the review, received each verified or failed verdict and tried to disprove it. Only verdicts it upheld are reported as verified or failed; the rest are inconclusive.',
+    '6. A script merged the results and wrote this report. `evidence-manifest.json` holds the SHA-256 of every cited snippet.',
+    '',
+  );
+  return `${md.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
+}
+
+function csvField(value) {
+  const text = String(value ?? '');
+  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+function renderCsv(report) {
+  const rows = [['framework', 'control', 'category', 'topic', 'status', 'checks', 'evidence_an_auditor_would_ask_for']];
+  for (const [fw, controls] of Object.entries(report.controls)) {
+    for (const c of controls) rows.push([fw, c.id, c.category, c.topic, c.status, c.checks.join(' '), c.evidence_requested]);
+  }
+  return `${rows.map((r) => r.map(csvField).join(',')).join('\n')}\n`;
+}
+
+function renderSarif(report) {
+  const failed = report.findings.filter((f) => f.verdict === 'failed');
+  const prefix = report.run.repository.git_prefix || '';
+  return {
+    $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
+    version: '2.1.0',
+    runs: [
+      {
+        tool: {
+          driver: {
+            name: 'compliance-audit',
+            version: report.tool.version,
+            rules: failed.map((f) => ({
+              id: f.check_id,
+              name: f.check_id,
+              shortDescription: { text: f.title },
+              help: { text: f.remediation || f.title },
+              properties: { tags: Object.values(f.mappings).flat() },
+            })),
+          },
+        },
+        results: failed.map((f) => ({
+          ruleId: f.check_id,
+          level: 'warning',
+          message: { text: `${f.title}: ${f.rationale}` },
+          locations: f.evidence
+            .filter((ev) => ev.kind === 'snippet' && ev.source === 'repo')
+            .map((ev) => ({
+              physicalLocation: {
+                artifactLocation: { uri: `${prefix}${ev.path}` },
+                region: { startLine: ev.start_line, endLine: ev.end_line },
+              },
+            })),
+        })),
+      },
+    ],
+  };
+}
+
+function writeReports(report, runDir) {
+  fs.writeFileSync(path.join(runDir, 'REPORT.md'), renderMarkdown(report));
+  fs.writeFileSync(path.join(runDir, 'coverage.csv'), renderCsv(report));
+  util.writeJson(path.join(runDir, 'results.sarif'), renderSarif(report));
+  return ['REPORT.md', 'coverage.csv', 'results.sarif'];
+}
+
+if (require.main === module) {
+  try {
+    const args = util.parseArgs(process.argv.slice(2), { run: 'string' });
+    if (!args.run) util.fail('--run <run-dir> is required');
+    const runDir = path.resolve(args.run);
+    const written = writeReports(util.readJson(path.join(runDir, 'findings.json')), runDir);
+    process.stdout.write(`${written.map((f) => path.join(runDir, f)).join('\n')}\n`);
+  } catch (err) {
+    util.fail(err.message);
+  }
+}
+
+module.exports = { writeReports, renderMarkdown, renderCsv, renderSarif };

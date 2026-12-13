@@ -1,0 +1,119 @@
+# compliance-audit
+
+A coding-agent skill that audits a repository against SOC 2 and ISO/IEC 27001:2022 and reports, control by control, what the code itself proves. Every verdict cites files and lines. A script checks each citation against the working tree, and a second agent that took no part in the review tries to disprove the verdict before it reaches the report.
+
+> **The report is a readiness signal. It is not an audit opinion, an attestation, or a certification.** Only an independent auditor can conclude that a control is met.
+
+**Status: early.** The pipeline runs end to end with 5 checks and one benchmark fixture. The catalog (about 40 checks), the benchmark numbers, and the CI mode are not done yet. See [Roadmap](#roadmap).
+
+## What you get
+
+Ask your coding agent, in or pointed at the repository:
+
+```
+run a compliance audit of this repository
+```
+
+The agent runs the skill's scripts, starts a reviewer per check domain and a verifier per verdict, and writes to `~/compliance-audit/<repo>/run-<N>/`:
+
+| File | Content |
+|---|---|
+| `REPORT.md` | Scope statement, summary per framework, one section per check with evidence, control matrix |
+| `findings.json` | The same results, machine-readable, valid against `report-schema.json` |
+| `coverage.csv` | Every control of each framework with its status, for a tracker |
+| `evidence-manifest.json` | Every cited snippet with path, line range, commit, and SHA-256 |
+| `results.sarif` | Failed checks only, for the GitHub Security tab |
+
+A sample report from the benchmark fixture is in [`docs/sample-run/REPORT.md`](docs/sample-run/REPORT.md).
+
+Nothing is written into the audited repository. The skill needs no account, sends no telemetry, and calls the network only if you ask it to read repository settings with `gh`.
+
+## Four verdicts
+
+| Verdict | Meaning |
+|---|---|
+| `verified` | The code proves what the check asks for. The citations match the tree and an independent verifier upheld the verdict |
+| `failed` | The code shows the control is missing or broken, under the same two conditions |
+| `inconclusive` | The evidence is partial, a source was unavailable, or the two agents did not agree. A person needs to look |
+| `outside_repo` | The control cannot be proven from source (training, hiring, physical security, vendor reviews). It is listed with the evidence an auditor would ask for, and never counts as a failure |
+
+There are no scores and no grades. The skill never asks you to attest to anything: if the code does not show it, the verdict is `inconclusive`.
+
+## How it works
+
+```
+plan      script   inventory files, detect the stack, select the checks
+collect   script   gather evidence candidates per check
+review    agents   one reviewer per check domain judges and cites
+validate  script   reject every citation that does not match the working tree
+verify    agents   a new agent per verdict tries to disprove it
+merge     script   decide final verdicts, write the outputs
+```
+
+Three rules are enforced by code, and no agent can override them:
+
+1. **Scripts own the process.** The plan script decides which checks run. The merge script decides whether the run is complete. The model reads code and judges one check at a time.
+2. **No uncited verdicts.** A quoted snippet must be in the cited file. A "nothing found" claim is a search that the script runs again. A verdict with a citation that fails is thrown away.
+3. **A verdict needs two agents.** `verified` and `failed` are reported only when the verifier upheld them. This applies to passes as much as to failures, because a false pass is the most damaging error a compliance report can make.
+
+## Install
+
+Needs Node.js 18 or later, git, and a coding agent that can start sub-agents. The scripts have no dependencies.
+
+```bash
+npx skills add https://github.com/noru-tech/compliance-audit-skill --skill compliance-audit
+```
+
+Or copy the skill directory into the skills directory of your agent:
+
+```bash
+git clone https://github.com/noru-tech/compliance-audit-skill.git
+cp -rL compliance-audit-skill/skills/compliance-audit ~/.claude/skills/compliance-audit
+```
+
+| Agent | Skills directory |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| Codex | `~/.codex/skills/` |
+| OpenCode | `~/.config/opencode/skills/` |
+
+The skill follows the [Agent Skills](https://agentskills.io/specification) format.
+
+## Checks
+
+A check is one JSON file in [`skills/compliance-audit/checks/`](skills/compliance-audit/checks). It states the signals to look for, what counts as a pass and as a failure, which collectors gather candidates, and which controls it maps to. Adding a check does not touch the scripts.
+
+| Check | What it checks | SOC 2 | ISO/IEC 27001:2022 |
+|---|---|---|---|
+| CHG-001 | Changes to the default branch require review before merge | CC8.1 | A.8.32, A.8.4 |
+| SDL-001 | Automated tests run in CI on every proposed change | CC8.1 | A.8.29, A.8.25 |
+| ACC-001 | Every non-public route requires authentication | CC6.1 | A.8.5, A.5.15, A.8.3 |
+| VUL-001 | Dependency updates are automated and versions are locked | CC7.1 | A.8.8 |
+| CRY-001 | Data stores defined in infrastructure code are encrypted at rest | CC6.1 | A.8.24 |
+
+The control mappings are provisional until they have been confirmed against the published frameworks. Each check file carries `mappings_confirmed`, and the report says so while any is `false`.
+
+The framework files hold control identifiers and original descriptions only. They do not reproduce the text of the AICPA Trust Services Criteria or of ISO/IEC 27001.
+
+## Benchmark
+
+[`bench/`](bench) holds fixture repositories with planted gaps and a ground-truth file per fixture, and a script that scores a run on recall of planted failures, false-verified rate, and agreement between two runs. There is one fixture so far, which is too few to publish rates from. Numbers will be published here with the method, including any target that is missed.
+
+## Tests
+
+```bash
+npm test
+```
+
+The tests run the scripts end to end with hand-written reviewer and verifier files, and include a negative test in which every fabricated citation must be rejected.
+
+## Roadmap
+
+- Catalog of about 40 checks across ten domains, and a complete outside-the-repository list for both frameworks.
+- Python and Go fixtures, and published benchmark numbers.
+- Diff review for GitHub Actions and GitLab CI: one agent, no prompts.
+- Optional use of Semgrep, Trivy, and gitleaks output as evidence candidates when they are installed.
+
+## License
+
+MIT. Built by [Noru](https://noru.tech).

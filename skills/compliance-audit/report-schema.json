@@ -1,0 +1,125 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "compliance-audit findings",
+  "type": "object",
+  "required": ["schema_version", "tool", "disclaimer", "run", "scope", "findings", "controls"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": { "name": { "const": "compliance-audit" }, "version": { "type": "string" } }
+    },
+    "disclaimer": { "type": "string", "minLength": 1 },
+    "run": {
+      "type": "object",
+      "required": ["id", "created_at", "repository", "frameworks", "stack", "collectors", "complete", "incomplete"],
+      "properties": {
+        "id": { "type": "string" },
+        "created_at": { "type": "string" },
+        "merged_at": { "type": "string" },
+        "repository": {
+          "type": "object",
+          "required": ["name", "commit", "uncommitted_changes"],
+          "properties": {
+            "name": { "type": "string" },
+            "commit": { "type": ["string", "null"] },
+            "uncommitted_changes": { "type": ["boolean", "null"] },
+            "git_prefix": { "type": "string" },
+            "remote": { "type": ["object", "null"] }
+          }
+        },
+        "frameworks": { "type": "array", "minItems": 1, "items": { "enum": ["soc2", "iso27001_2022"] } },
+        "stack": { "type": "array", "items": { "type": "string" } },
+        "file_count": { "type": "integer" },
+        "collectors": { "type": "object" },
+        "complete": { "type": "boolean" },
+        "incomplete": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["label", "controls_in_scope", "assessed_from_code", "verified", "failed", "inconclusive", "outside_repo", "not_covered"],
+        "properties": {
+          "label": { "type": "string" },
+          "controls_in_scope": { "type": "integer" },
+          "assessed_from_code": { "type": "integer" },
+          "verified": { "type": "integer" },
+          "failed": { "type": "integer" },
+          "inconclusive": { "type": "integer" },
+          "outside_repo": { "type": "integer" },
+          "not_covered": { "type": "integer" }
+        }
+      }
+    },
+    "findings": { "type": "array", "items": { "$ref": "#/definitions/finding" } },
+    "controls": {
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "$ref": "#/definitions/control" } }
+    }
+  },
+  "definitions": {
+    "finding": {
+      "type": "object",
+      "required": [
+        "check_id", "title", "domain", "verdict", "decided_by", "mappings", "evidence", "rationale",
+        "reviewer_verdict", "verifier_verdict", "verifier_rationale", "verifier_evidence",
+        "remediation", "auditor_note", "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "check_id": { "type": "string", "pattern": "^[A-Z]{3}-[0-9]{3}$" },
+        "title": { "type": "string", "minLength": 1 },
+        "domain": { "type": "string" },
+        "verdict": { "enum": ["verified", "failed", "inconclusive"] },
+        "decided_by": { "enum": ["script", "reviewer", "reviewer+verifier"] },
+        "mappings": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } },
+        "mappings_confirmed": { "type": "boolean" },
+        "evidence": { "type": "array", "items": { "$ref": "#/definitions/evidence" } },
+        "rationale": { "type": "string", "minLength": 1 },
+        "reviewer_verdict": { "enum": ["verified", "failed", "inconclusive", null] },
+        "verifier_verdict": { "enum": ["upheld", "refuted", "inconclusive", null] },
+        "verifier_rationale": { "type": ["string", "null"] },
+        "verifier_evidence": { "type": "array", "items": { "$ref": "#/definitions/evidence" } },
+        "remediation": { "type": ["string", "null"] },
+        "gaps_considered": { "type": "array", "items": { "type": "string" } },
+        "auditor_note": { "type": "string" },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["snippet", "absence"] },
+        "source": { "enum": ["repo", "collected"] },
+        "path": { "type": "string", "minLength": 1 },
+        "start_line": { "type": "integer" },
+        "end_line": { "type": "integer" },
+        "snippet": { "type": "string" },
+        "snippet_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "commit": { "type": ["string", "null"] },
+        "globs": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "regex": { "type": ["string", "null"] },
+        "files_searched": { "type": "integer" }
+      }
+    },
+    "control": {
+      "type": "object",
+      "required": ["id", "category", "status", "checks"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "type": "string" },
+        "topic": { "type": ["string", "null"] },
+        "status": { "enum": ["verified", "failed", "inconclusive", "outside_repo", "not_covered"] },
+        "checks": { "type": "array", "items": { "type": "string" } },
+        "evidence_requested": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

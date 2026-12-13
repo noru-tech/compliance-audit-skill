@@ -1,0 +1,19 @@
+{
+  "name": "ledgerly-api",
+  "version": "1.4.2",
+  "private": true,
+  "description": "Invoicing API for the Ledgerly web app",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "4.21.2",
+    "jsonwebtoken": "9.0.2",
+    "pg": "8.13.1"
+  },
+  "devDependencies": {
+    "supertest": "7.0.0"
+  }
+}
