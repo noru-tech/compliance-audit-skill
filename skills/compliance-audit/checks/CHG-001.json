@@ -2,7 +2,10 @@
   "id": "CHG-001",
   "title": "Changes to the default branch require review before merge",
   "domain": "change-management",
-  "provable_from": ["repo", "github_api"],
+  "provable_from": [
+    "repo",
+    "github_api"
+  ],
   "signals": [
     "A CODEOWNERS file exists and its patterns cover the application and infrastructure paths",
     "Branch protection or a ruleset on the default branch requires at least one approving review (GitHub API, or a repository-settings resource in IaC)",
@@ -12,12 +15,51 @@
   "fail_criteria": "Evidence shows that review is not required: the GitHub API reports no protection and no ruleset on the default branch, or an IaC resource sets the required approving review count to zero, or CI configuration pushes directly to the default branch outside a release flow.",
   "inconclusive_when": "The repository holds only supporting signals (CODEOWNERS, pull request templates) and the branch settings are not available from the GitHub API or from IaC.",
   "collectors": [
-    { "id": "codeowners", "type": "files", "globs": ["CODEOWNERS", ".github/CODEOWNERS", "docs/CODEOWNERS"] },
-    { "id": "repo_settings_iac", "type": "grep", "globs": ["**/*.tf"], "regex": "github_branch_protection|github_repository_ruleset|required_approving_review_count" },
-    { "id": "branch_protection", "type": "github_api", "name": "branch_protection" }
+    {
+      "id": "codeowners",
+      "type": "files",
+      "globs": [
+        "CODEOWNERS",
+        ".github/CODEOWNERS",
+        "docs/CODEOWNERS"
+      ]
+    },
+    {
+      "id": "repo_settings_iac",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "github_branch_protection|github_repository_ruleset|required_approving_review_count"
+    },
+    {
+      "id": "branch_protection",
+      "type": "github_api",
+      "name": "branch_protection"
+    }
   ],
-  "mappings": { "soc2": ["CC8.1"], "iso27001_2022": ["A.8.32", "A.8.4"] },
-  "mappings_confirmed": false,
+  "mappings": {
+    "soc2": [
+      "CC8.1"
+    ],
+    "iso27001_2022": [
+      "A.8.32",
+      "A.8.4"
+    ]
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC8.1": "The criterion covers authorizing and approving changes before they are implemented; a required review on the default branch is an approval step for every change."
+    },
+    "iso27001_2022": {
+      "A.8.32": "Change management: changes follow a controlled procedure that includes approval.",
+      "A.8.4": "Access to source code: write access to the default branch is restricted, so that code changes only by a reviewed merge."
+    }
+  },
   "auditor_note": "An auditor typically takes a sample of merged changes from the audit period and asks for the pull request, the approval by someone other than the author, and the passing checks for each. A screenshot or export of the branch protection settings supports the sample.",
   "remediation_hint": "Require at least one approving review on the default branch through branch protection or a ruleset, and keep that setting in code where possible."
 }

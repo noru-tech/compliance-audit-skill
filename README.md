@@ -86,12 +86,12 @@ A check is one JSON file in [`skills/compliance-audit/checks/`](skills/complianc
 | Check | What it checks | SOC 2 | ISO/IEC 27001:2022 |
 |---|---|---|---|
 | CHG-001 | Changes to the default branch require review before merge | CC8.1 | A.8.32, A.8.4 |
-| SDL-001 | Automated tests run in CI on every proposed change | CC8.1 | A.8.29, A.8.25 |
-| ACC-001 | Every non-public route requires authentication | CC6.1 | A.8.5, A.5.15, A.8.3 |
+| SDL-001 | Automated tests run in CI on every proposed change | CC8.1 | A.8.25, A.8.32 |
+| ACC-001 | Every non-public route requires authentication | CC6.1 | A.8.5, A.8.3 |
 | VUL-001 | Dependency updates are automated and versions are locked | CC7.1 | A.8.8 |
 | CRY-001 | Data stores defined in infrastructure code are encrypted at rest | CC6.1 | A.8.24 |
 
-The control mappings are provisional until they have been confirmed against the published frameworks. Each check file carries `mappings_confirmed`, and the report says so while any is `false`.
+Each check file states, per mapped control, why the check is evidence for it (`mapping_basis`). How the control identifiers and mappings were verified, and what has not been verified, is in [`docs/framework-sources.md`](docs/framework-sources.md).
 
 The framework files hold control identifiers and original descriptions only. They do not reproduce the text of the AICPA Trust Services Criteria or of ISO/IEC 27001.
 

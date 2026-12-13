@@ -2,7 +2,9 @@
   "id": "VUL-001",
   "title": "Dependency updates are automated and versions are locked",
   "domain": "vulnerability-management",
-  "provable_from": ["repo"],
+  "provable_from": [
+    "repo"
+  ],
   "signals": [
     "A Dependabot or Renovate configuration exists and covers every package ecosystem the repository uses",
     "A lockfile is committed for every dependency manifest",
@@ -11,16 +13,90 @@
   "pass_criteria": "Each package ecosystem in the repository has a committed lockfile and is covered by an automated update or advisory mechanism that is configured in the tree: Dependabot, Renovate, or a scheduled CI job that runs a dependency audit and can fail.",
   "fail_criteria": "No automated update or advisory mechanism is configured in the tree for at least one package ecosystem in use, or a dependency manifest has no committed lockfile.",
   "inconclusive_when": "The tree has no such configuration but refers to a mechanism that is configured elsewhere, for example Renovate through an organization-wide preset or Dependabot security updates enabled only in repository settings.",
-  "applies_when": { "any": ["node", "python", "go", "docker", "terraform"] },
+  "applies_when": {
+    "any": [
+      "node",
+      "python",
+      "go",
+      "docker",
+      "terraform"
+    ]
+  },
   "when_not_applicable": "No dependency manifest was detected.",
   "collectors": [
-    { "id": "update_config", "type": "files", "globs": [".github/dependabot.{yml,yaml}", "renovate.json", "renovate.json5", ".renovaterc", ".renovaterc.json", ".github/renovate.json", ".github/renovate.json5", ".gitlab/renovate.json"] },
-    { "id": "manifests", "type": "files", "globs": ["**/package.json", "**/requirements*.txt", "**/pyproject.toml", "**/go.mod", "**/Dockerfile", "**/*.tf"] },
-    { "id": "lockfiles", "type": "files", "globs": ["**/package-lock.json", "**/npm-shrinkwrap.json", "**/yarn.lock", "**/pnpm-lock.yaml", "**/bun.lock", "**/bun.lockb", "**/poetry.lock", "**/uv.lock", "**/Pipfile.lock", "**/go.sum", "**/.terraform.lock.hcl"] },
-    { "id": "audit_in_ci", "type": "grep", "globs": [".github/workflows/*.{yml,yaml}", ".gitlab-ci.yml"], "regex": "npm audit|pnpm audit|yarn audit|pip-audit|govulncheck|osv-scanner|trivy|snyk|grype|schedule:" }
+    {
+      "id": "update_config",
+      "type": "files",
+      "globs": [
+        ".github/dependabot.{yml,yaml}",
+        "renovate.json",
+        "renovate.json5",
+        ".renovaterc",
+        ".renovaterc.json",
+        ".github/renovate.json",
+        ".github/renovate.json5",
+        ".gitlab/renovate.json"
+      ]
+    },
+    {
+      "id": "manifests",
+      "type": "files",
+      "globs": [
+        "**/package.json",
+        "**/requirements*.txt",
+        "**/pyproject.toml",
+        "**/go.mod",
+        "**/Dockerfile",
+        "**/*.tf"
+      ]
+    },
+    {
+      "id": "lockfiles",
+      "type": "files",
+      "globs": [
+        "**/package-lock.json",
+        "**/npm-shrinkwrap.json",
+        "**/yarn.lock",
+        "**/pnpm-lock.yaml",
+        "**/bun.lock",
+        "**/bun.lockb",
+        "**/poetry.lock",
+        "**/uv.lock",
+        "**/Pipfile.lock",
+        "**/go.sum",
+        "**/.terraform.lock.hcl"
+      ]
+    },
+    {
+      "id": "audit_in_ci",
+      "type": "grep",
+      "globs": [
+        ".github/workflows/*.{yml,yaml}",
+        ".gitlab-ci.yml"
+      ],
+      "regex": "npm audit|pnpm audit|yarn audit|pip-audit|govulncheck|osv-scanner|trivy|snyk|grype|schedule:"
+    }
   ],
-  "mappings": { "soc2": ["CC7.1"], "iso27001_2022": ["A.8.8"] },
-  "mappings_confirmed": false,
+  "mappings": {
+    "soc2": [
+      "CC7.1"
+    ],
+    "iso27001_2022": [
+      "A.8.8"
+    ]
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC7.1": "The criterion covers procedures that identify susceptibility to newly discovered vulnerabilities."
+    },
+    "iso27001_2022": {
+      "A.8.8": "Management of technical vulnerabilities: information about vulnerabilities in components is obtained and acted on."
+    }
+  },
   "auditor_note": "An auditor typically asks how vulnerabilities in third-party components are identified and within what time they are fixed, then samples dependency alerts and the changes that closed them.",
   "remediation_hint": "Add a Dependabot or Renovate configuration that covers every ecosystem in the repository, and commit a lockfile for each manifest."
 }

@@ -3,46 +3,147 @@
   "name": "ISO/IEC 27001:2022",
   "label": "ISO/IEC 27001:2022 (Annex A)",
   "source_note": "Control identifiers follow Annex A of ISO/IEC 27001:2022. Topics and evidence notes are original wording and are not the text of the standard. The management system clauses 4 to 10 are outside the repository as a whole and are not listed per clause.",
-  "review_status": "Identifiers, classifications and notes are a first draft and are not yet confirmed against the published standard.",
   "categories": [
-    { "id": "organizational", "name": "Organizational controls (A.5)", "default": true, "range": { "prefix": "A.5.", "count": 37 } },
-    { "id": "people", "name": "People controls (A.6)", "default": true, "range": { "prefix": "A.6.", "count": 8 } },
-    { "id": "physical", "name": "Physical controls (A.7)", "default": true, "range": { "prefix": "A.7.", "count": 14 } },
-    { "id": "technological", "name": "Technological controls (A.8)", "default": true, "range": { "prefix": "A.8.", "count": 34 } }
+    {
+      "id": "organizational",
+      "name": "Organizational controls (A.5)",
+      "default": true,
+      "range": {
+        "prefix": "A.5.",
+        "count": 37
+      }
+    },
+    {
+      "id": "people",
+      "name": "People controls (A.6)",
+      "default": true,
+      "range": {
+        "prefix": "A.6.",
+        "count": 8
+      }
+    },
+    {
+      "id": "physical",
+      "name": "Physical controls (A.7)",
+      "default": true,
+      "range": {
+        "prefix": "A.7.",
+        "count": 14
+      }
+    },
+    {
+      "id": "technological",
+      "name": "Technological controls (A.8)",
+      "default": true,
+      "range": {
+        "prefix": "A.8.",
+        "count": 34
+      }
+    }
   ],
   "topics": {
-    "A.5.15": "Access control rules",
     "A.8.3": "Restricting access to information",
     "A.8.4": "Access to source code",
     "A.8.5": "Secure authentication",
     "A.8.8": "Managing technical vulnerabilities",
     "A.8.24": "Use of cryptography",
     "A.8.25": "Secure development life cycle",
-    "A.8.29": "Security testing in development and acceptance",
     "A.8.32": "Change management"
   },
   "outside_repo": {
-    "A.6.1": { "topic": "Screening", "evidence": "Background verification records for a sample of new hires, and the screening policy." },
-    "A.6.2": { "topic": "Terms of employment", "evidence": "Employment contracts or contractor agreements that state information security responsibilities." },
-    "A.6.3": { "topic": "Security awareness and training", "evidence": "Training content, completion records per person, and the schedule for refreshers." },
-    "A.6.4": { "topic": "Disciplinary process", "evidence": "The documented process for handling security policy violations." },
-    "A.6.5": { "topic": "Responsibilities after employment ends or changes", "evidence": "Offboarding checklists and contract clauses that continue after termination." },
-    "A.6.6": { "topic": "Confidentiality agreements", "evidence": "Signed non-disclosure agreements for a sample of staff and contractors." },
-    "A.6.7": { "topic": "Remote working", "evidence": "Remote working policy and device management records showing the required safeguards." },
-    "A.6.8": { "topic": "Reporting security events", "evidence": "The reporting channel, and a sample of events that staff reported through it." },
-    "A.7.1": { "topic": "Physical security perimeters", "evidence": "Site plans, or the data centre or cloud provider's assurance report where facilities are outsourced." },
-    "A.7.2": { "topic": "Physical entry", "evidence": "Entry control records and visitor logs, or the provider's assurance report." },
-    "A.7.3": { "topic": "Securing offices, rooms and facilities", "evidence": "Description of office security measures and inspection records." },
-    "A.7.4": { "topic": "Physical security monitoring", "evidence": "Alarm or camera coverage records, or the provider's assurance report." },
-    "A.7.5": { "topic": "Physical and environmental threats", "evidence": "Site risk assessment covering fire, flood and similar events, and the protections in place." },
-    "A.7.6": { "topic": "Working in secure areas", "evidence": "Rules for secure areas and records that they are applied." },
-    "A.7.7": { "topic": "Clear desk and clear screen", "evidence": "The policy, screen lock settings from device management, and spot check records." },
-    "A.7.8": { "topic": "Equipment siting and protection", "evidence": "Description of where equipment is placed and how it is protected." },
-    "A.7.9": { "topic": "Assets off premises", "evidence": "Policy for devices used off site, and device encryption status from device management." },
-    "A.7.10": { "topic": "Storage media", "evidence": "Media handling procedure, and records of media transport and disposal." },
-    "A.7.11": { "topic": "Supporting utilities", "evidence": "Power and connectivity resilience records, or the provider's assurance report." },
-    "A.7.12": { "topic": "Cabling security", "evidence": "Description of cabling protection, or the provider's assurance report." },
-    "A.7.13": { "topic": "Equipment maintenance", "evidence": "Maintenance records for equipment the organization operates." },
-    "A.7.14": { "topic": "Secure disposal or re-use of equipment", "evidence": "Disposal and wipe records or certificates for retired devices." }
+    "A.6.1": {
+      "topic": "Screening",
+      "evidence": "Background verification records for a sample of new hires, and the screening policy."
+    },
+    "A.6.2": {
+      "topic": "Terms of employment",
+      "evidence": "Employment contracts or contractor agreements that state information security responsibilities."
+    },
+    "A.6.3": {
+      "topic": "Security awareness and training",
+      "evidence": "Training content, completion records per person, and the schedule for refreshers."
+    },
+    "A.6.4": {
+      "topic": "Disciplinary process",
+      "evidence": "The documented process for handling security policy violations."
+    },
+    "A.6.5": {
+      "topic": "Responsibilities after employment ends or changes",
+      "evidence": "Offboarding checklists and contract clauses that continue after termination."
+    },
+    "A.6.6": {
+      "topic": "Confidentiality agreements",
+      "evidence": "Signed non-disclosure agreements for a sample of staff and contractors."
+    },
+    "A.6.7": {
+      "topic": "Remote working",
+      "evidence": "Remote working policy and device management records showing the required safeguards."
+    },
+    "A.6.8": {
+      "topic": "Reporting security events",
+      "evidence": "The reporting channel, and a sample of events that staff reported through it."
+    },
+    "A.7.1": {
+      "topic": "Physical security perimeters",
+      "evidence": "Site plans, or the data centre or cloud provider's assurance report where facilities are outsourced."
+    },
+    "A.7.2": {
+      "topic": "Physical entry",
+      "evidence": "Entry control records and visitor logs, or the provider's assurance report."
+    },
+    "A.7.3": {
+      "topic": "Securing offices, rooms and facilities",
+      "evidence": "Description of office security measures and inspection records."
+    },
+    "A.7.4": {
+      "topic": "Physical security monitoring",
+      "evidence": "Alarm or camera coverage records, or the provider's assurance report."
+    },
+    "A.7.5": {
+      "topic": "Physical and environmental threats",
+      "evidence": "Site risk assessment covering fire, flood and similar events, and the protections in place."
+    },
+    "A.7.6": {
+      "topic": "Working in secure areas",
+      "evidence": "Rules for secure areas and records that they are applied."
+    },
+    "A.7.7": {
+      "topic": "Clear desk and clear screen",
+      "evidence": "The policy, screen lock settings from device management, and spot check records."
+    },
+    "A.7.8": {
+      "topic": "Equipment siting and protection",
+      "evidence": "Description of where equipment is placed and how it is protected."
+    },
+    "A.7.9": {
+      "topic": "Assets off premises",
+      "evidence": "Policy for devices used off site, and device encryption status from device management."
+    },
+    "A.7.10": {
+      "topic": "Storage media",
+      "evidence": "Media handling procedure, and records of media transport and disposal."
+    },
+    "A.7.11": {
+      "topic": "Supporting utilities",
+      "evidence": "Power and connectivity resilience records, or the provider's assurance report."
+    },
+    "A.7.12": {
+      "topic": "Cabling security",
+      "evidence": "Description of cabling protection, or the provider's assurance report."
+    },
+    "A.7.13": {
+      "topic": "Equipment maintenance",
+      "evidence": "Maintenance records for equipment the organization operates."
+    },
+    "A.7.14": {
+      "topic": "Secure disposal or re-use of equipment",
+      "evidence": "Disposal and wipe records or certificates for retired devices."
+    }
+  },
+  "verification": {
+    "date": "2026-12-13",
+    "identifiers": "Confirmed. All 93 Annex A control identifiers and the 37/8/14/34 split match the intuitem/ciso-assistant-community library iso27001-2022.yaml (version 21), and every identifier used in GRCEngClub/claude-grc-engineering exists in this list.",
+    "topics_and_notes": "Confirmed against the control titles in those outlines. The normative control text is sold by ISO and has not been read for this verification.",
+    "mappings_basis": "control_titles"
   }
 }

@@ -123,9 +123,10 @@ function renderMarkdown(report) {
       `- **Repository settings were not read.** ${run.collectors.github_api.reason || 'The GitHub API collector was not used.'} Checks that depend on settings such as branch protection can only be inconclusive without it.`,
     );
   }
-  if (findings.some((f) => !f.mappings_confirmed)) {
+  const unconfirmed = Object.keys(scope).filter((fw) => findings.some((f) => f.mappings[fw].length > 0 && !f.mappings_confirmed[fw]));
+  if (unconfirmed.length > 0) {
     push(
-      '- **Control mappings are provisional.** The mapping from checks to control identifiers has not yet been confirmed against the published frameworks.',
+      `- **Some control mappings are not fully confirmed.** For ${unconfirmed.map((fw) => scope[fw].label).join(' and ')}, the mapping from checks to controls was confirmed against the control identifiers and titles, not against the full published text.`,
     );
   }
   if (!run.complete) {
@@ -159,6 +160,10 @@ function renderMarkdown(report) {
       `Controls: ${controlList(f, scope) || 'none in the selected frameworks'}`,
       '',
     );
+    const basis = Object.entries(f.mapping_basis || {}).flatMap(([fw, byControl]) =>
+      Object.entries(byControl).map(([control, why]) => `- ${SHORT_NAME[fw] || fw} ${control}: ${why}`),
+    );
+    if (basis.length > 0) push('<details><summary>Why these controls</summary>', '', ...basis, '', '</details>', '');
     push(`**Finding.** ${f.rationale}`, '');
     for (const note of f.notes) push(`> ${note}`, '');
     if (f.evidence.length > 0) push('**Evidence**', '', ...renderEvidence(f.evidence, repo));

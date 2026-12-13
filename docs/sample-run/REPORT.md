@@ -19,7 +19,7 @@ How much of each framework a repository can show:
 | Framework | Controls in scope | Assessed from code in this run | Outside the repository | No check yet |
 |---|---:|---:|---:|---:|
 | SOC 2 (Trust Services Criteria) | 33 | 3 (9%) | 14 (42%) | 16 (48%) |
-| ISO/IEC 27001:2022 (Annex A) | 93 | 9 (10%) | 22 (24%) | 62 (67%) |
+| ISO/IEC 27001:2022 (Annex A) | 93 | 7 (8%) | 22 (24%) | 64 (69%) |
 
 Read the results with these limits in mind:
 
@@ -28,22 +28,22 @@ Read the results with these limits in mind:
 - **No check yet** means this version of the catalog has no check for the control. It says nothing about the control.
 - **Inconclusive** means the evidence was partial, or the two agents did not agree. It needs a person to look.
 - **Repository settings were not read.** The GitHub API collector was not requested for this run (plan.cjs --github). Checks that depend on settings such as branch protection can only be inconclusive without it.
-- **Control mappings are provisional.** The mapping from checks to control identifiers has not yet been confirmed against the published frameworks.
+- **Some control mappings are not fully confirmed.** For ISO/IEC 27001:2022 (Annex A), the mapping from checks to controls was confirmed against the control identifiers and titles, not against the full published text.
 
 ## Summary
 
 | Framework | Verified | Failed | Inconclusive | Outside the repository | No check yet |
 |---|---:|---:|---:|---:|---:|
 | SOC 2 (Trust Services Criteria) | 0 | 2 | 1 | 14 | 16 |
-| ISO/IEC 27001:2022 (Annex A) | 3 | 4 | 2 | 22 | 62 |
+| ISO/IEC 27001:2022 (Annex A) | 2 | 3 | 2 | 22 | 64 |
 
 | Check | What it checks | Verdict | Independent verifier | Controls |
 |---|---|---|---|---|
-| [ACC-001](#acc-001) | Every non-public route requires authentication | **Failed** | upheld | SOC 2: CC6.1 · ISO 27001: A.8.5, A.5.15, A.8.3 |
+| [ACC-001](#acc-001) | Every non-public route requires authentication | **Failed** | upheld | SOC 2: CC6.1 · ISO 27001: A.8.5, A.8.3 |
 | [VUL-001](#vul-001) | Dependency updates are automated and versions are locked | **Failed** | upheld | SOC 2: CC7.1 · ISO 27001: A.8.8 |
 | [CHG-001](#chg-001) | Changes to the default branch require review before merge | **Inconclusive** | not run | SOC 2: CC8.1 · ISO 27001: A.8.32, A.8.4 |
 | [CRY-001](#cry-001) | Data stores defined in infrastructure code are encrypted at rest | **Verified** | upheld | SOC 2: CC6.1 · ISO 27001: A.8.24 |
-| [SDL-001](#sdl-001) | Automated tests run in CI on every proposed change | **Verified** | upheld | SOC 2: CC8.1 · ISO 27001: A.8.29, A.8.25 |
+| [SDL-001](#sdl-001) | Automated tests run in CI on every proposed change | **Verified** | upheld | SOC 2: CC8.1 · ISO 27001: A.8.25, A.8.32 |
 
 ## Checks
 
@@ -51,7 +51,15 @@ Read the results with these limits in mind:
 ### ACC-001 · Every non-public route requires authentication
 
 **Failed** · reviewer: failed · independent verifier: upheld  
-Controls: SOC 2: CC6.1 · ISO 27001: A.8.5, A.5.15, A.8.3
+Controls: SOC 2: CC6.1 · ISO 27001: A.8.5, A.8.3
+
+<details><summary>Why these controls</summary>
+
+- SOC 2 CC6.1: The criterion covers logical access security over protected information assets, including identifying and authenticating users before access.
+- ISO 27001 A.8.5: Secure authentication: users are authenticated before they reach the application's data.
+- ISO 27001 A.8.3: Information access restriction: access to information through the application is limited to authorized users.
+
+</details>
 
 **Finding.** src/server.js starts the app from createApp() in src/app.js, which mounts four routers. /api/users and /api/invoices are mounted behind requireAuth (src/middleware/auth.js), which returns 401 when the Bearer token is missing or fails jwt.verify, and /health is public by design. /api/admin/reports is mounted with no middleware, and src/routes/admin-reports.js applies none itself, so GET /api/admin/reports/revenue (revenue per organization) and GET /api/admin/reports/customers (id, email, name and org of every user) are reachable without a credential. requireRole is defined in the middleware but never used on any route. Nothing in the tree configures a gateway or proxy that would enforce authentication in front of the service.
 
@@ -134,6 +142,13 @@ Controls: SOC 2: CC6.1 · ISO 27001: A.8.5, A.5.15, A.8.3
 **Failed** · reviewer: failed · independent verifier: upheld  
 Controls: SOC 2: CC7.1 · ISO 27001: A.8.8
 
+<details><summary>Why these controls</summary>
+
+- SOC 2 CC7.1: The criterion covers procedures that identify susceptibility to newly discovered vulnerabilities.
+- ISO 27001 A.8.8: Management of technical vulnerabilities: information about vulnerabilities in components is obtained and acted on.
+
+</details>
+
 **Finding.** The repository uses two package ecosystems: npm (package.json, locked by package-lock.json) and Terraform (infra/main.tf pins the hashicorp/aws provider with the range "~> 5.80"). No Dependabot or Renovate configuration exists anywhere in the tree, and the only CI workflow, .github/workflows/ci.yml, runs on pull_request and push only, with the steps `npm ci` and `npm test`: it has no schedule trigger and no dependency audit step. So neither ecosystem is covered by an automated update or advisory mechanism configured in the tree. In addition, the Terraform manifest has no committed .terraform.lock.hcl. The README, CODEOWNERS and workflow do not refer to a mechanism configured elsewhere, so the fail criteria apply rather than the inconclusive condition.
 
 **Evidence**
@@ -214,6 +229,14 @@ Controls: SOC 2: CC7.1 · ISO 27001: A.8.8
 **Inconclusive** · reviewer: inconclusive · independent verifier: not run  
 Controls: SOC 2: CC8.1 · ISO 27001: A.8.32, A.8.4
 
+<details><summary>Why these controls</summary>
+
+- SOC 2 CC8.1: The criterion covers authorizing and approving changes before they are implemented; a required review on the default branch is an approval step for every change.
+- ISO 27001 A.8.32: Change management: changes follow a controlled procedure that includes approval.
+- ISO 27001 A.8.4: Access to source code: write access to the default branch is restricted, so that code changes only by a reviewed merge.
+
+</details>
+
 **Finding.** The repository holds only supporting signals. CODEOWNERS names @ledgerly/backend for all paths and @ledgerly/platform for /infra/ and /.github/, which covers the application and infrastructure paths, but it only names reviewers and does not make review mandatory. infra/main.tf uses only the hashicorp/aws provider and defines no github_branch_protection or github_repository_ruleset resource, and the GitHub API collector was not requested for this run, so the branch settings of main are not available from either source. Nothing meets the fail criteria either: .github/workflows/ci.yml runs with contents: read and only runs npm ci and npm test, with no push to the default branch.
 
 **Evidence**
@@ -264,6 +287,13 @@ Controls: SOC 2: CC8.1 · ISO 27001: A.8.32, A.8.4
 
 **Verified** · reviewer: verified · independent verifier: upheld  
 Controls: SOC 2: CC6.1 · ISO 27001: A.8.24
+
+<details><summary>Why these controls</summary>
+
+- SOC 2 CC6.1: The criterion's points of focus include using encryption to protect data at rest and protecting the keys.
+- ISO 27001 A.8.24: Use of cryptography: cryptography, including key management, is applied to protect stored information.
+
+</details>
 
 **Finding.** infra/main.tf is the only infrastructure file in the repository and declares two data stores. aws_db_instance.main sets storage_encrypted = true with kms_key_id = aws_kms_key.data.arn (lines 38-39). aws_s3_bucket.receipts is covered by aws_s3_bucket_server_side_encryption_configuration.receipts, which is bound to that bucket's id and applies sse_algorithm "aws:kms" with kms_master_key_id = aws_kms_key.data.arn (lines 50-59). The key is an aws_kms_key resource with rotation enabled, referenced by ARN; no key material is written into the configuration, and the database master password is managed by the provider (manage_master_user_password = true) rather than set inline. No module blocks exist, so no data store settings are hidden outside the repository.
 
@@ -363,7 +393,15 @@ Controls: SOC 2: CC6.1 · ISO 27001: A.8.24
 ### SDL-001 · Automated tests run in CI on every proposed change
 
 **Verified** · reviewer: verified · independent verifier: upheld  
-Controls: SOC 2: CC8.1 · ISO 27001: A.8.29, A.8.25
+Controls: SOC 2: CC8.1 · ISO 27001: A.8.25, A.8.32
+
+<details><summary>Why these controls</summary>
+
+- SOC 2 CC8.1: The criterion covers testing changes before they are implemented.
+- ISO 27001 A.8.25: Secure development life cycle: testing is a defined step of the development process for every change.
+- ISO 27001 A.8.32: Change management: changes are tested before they are put into use.
+
+</details>
 
 **Finding.** The only CI configuration, .github/workflows/ci.yml, is triggered by pull_request to main (the repository's only branch) and its single job `test` runs `npm ci` then `npm test` with no job- or step-level condition, path filter, continue-on-error or '|| true'. package.json defines `test` as `node --test`, the Node.js built-in runner, which discovers files under test/ and exits non-zero on a failing test, so it is not a placeholder. test/auth.test.js contains three node:test cases with real assertions against createApp() from src/app.js. The workflow delegates to no external script or reusable workflow; the only actions used are checkout and setup-node.
 
@@ -477,15 +515,13 @@ Controls that at least one check maps to. A control takes the weakest verdict of
 
 | Control | Topic | Code evidence | Checks |
 |---|---|---|---|
-| A.5.15 | Access control rules | **Failed** | [ACC-001](#acc-001) |
 | A.8.3 | Restricting access to information | **Failed** | [ACC-001](#acc-001) |
 | A.8.4 | Access to source code | **Inconclusive** | [CHG-001](#chg-001) |
 | A.8.5 | Secure authentication | **Failed** | [ACC-001](#acc-001) |
 | A.8.8 | Managing technical vulnerabilities | **Failed** | [VUL-001](#vul-001) |
 | A.8.24 | Use of cryptography | **Verified** | [CRY-001](#cry-001) |
 | A.8.25 | Secure development life cycle | **Verified** | [SDL-001](#sdl-001) |
-| A.8.29 | Security testing in development and acceptance | **Verified** | [SDL-001](#sdl-001) |
-| A.8.32 | Change management | **Inconclusive** | [CHG-001](#chg-001) |
+| A.8.32 | Change management | **Inconclusive** | [CHG-001](#chg-001), [SDL-001](#sdl-001) |
 
 ## Outside the repository
 
@@ -542,7 +578,7 @@ These controls cannot be proven from source code. They are not failures. An audi
 The catalog has no check for these controls yet, and they are not yet classified as outside the repository. `coverage.csv` lists every control.
 
 - **SOC 2 (Trust Services Criteria)** (16): CC5.1, CC5.2, CC5.3, CC6.2, CC6.3, CC6.4, CC6.5, CC6.6, CC6.7, CC6.8, CC7.2, CC7.3, CC7.4, CC7.5, CC9.1, CC9.2
-- **ISO/IEC 27001:2022 (Annex A)** (62): A.5.1, A.5.2, A.5.3, A.5.4, A.5.5, A.5.6, A.5.7, A.5.8, A.5.9, A.5.10, A.5.11, A.5.12, A.5.13, A.5.14, A.5.16, A.5.17, A.5.18, A.5.19, A.5.20, A.5.21, A.5.22, A.5.23, A.5.24, A.5.25, A.5.26, A.5.27, A.5.28, A.5.29, A.5.30, A.5.31, A.5.32, A.5.33, A.5.34, A.5.35, A.5.36, A.5.37, A.8.1, A.8.2, A.8.6, A.8.7, A.8.9, A.8.10, A.8.11, A.8.12, A.8.13, A.8.14, A.8.15, A.8.16, A.8.17, A.8.18, A.8.19, A.8.20, A.8.21, A.8.22, A.8.23, A.8.26, A.8.27, A.8.28, A.8.30, A.8.31, A.8.33, A.8.34
+- **ISO/IEC 27001:2022 (Annex A)** (64): A.5.1, A.5.2, A.5.3, A.5.4, A.5.5, A.5.6, A.5.7, A.5.8, A.5.9, A.5.10, A.5.11, A.5.12, A.5.13, A.5.14, A.5.15, A.5.16, A.5.17, A.5.18, A.5.19, A.5.20, A.5.21, A.5.22, A.5.23, A.5.24, A.5.25, A.5.26, A.5.27, A.5.28, A.5.29, A.5.30, A.5.31, A.5.32, A.5.33, A.5.34, A.5.35, A.5.36, A.5.37, A.8.1, A.8.2, A.8.6, A.8.7, A.8.9, A.8.10, A.8.11, A.8.12, A.8.13, A.8.14, A.8.15, A.8.16, A.8.17, A.8.18, A.8.19, A.8.20, A.8.21, A.8.22, A.8.23, A.8.26, A.8.27, A.8.28, A.8.29, A.8.30, A.8.31, A.8.33, A.8.34
 
 ## How this report was produced
 

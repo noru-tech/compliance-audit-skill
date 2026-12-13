@@ -165,7 +165,8 @@ function main() {
       title: check.title,
       domain: check.domain,
       mappings,
-      mappings_confirmed: check.mappings_confirmed === true,
+      mapping_basis: Object.fromEntries(plan.frameworks.map((id) => [id, (check.mapping_basis || {})[id] || {}])),
+      mappings_confirmed: Object.fromEntries(plan.frameworks.map((id) => [id, (check.mappings_confirmed || {})[id] === true])),
       ...decided.finding,
       auditor_note: check.auditor_note,
     });
