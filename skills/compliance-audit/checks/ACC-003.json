@@ -1,0 +1,88 @@
+{
+  "id": "ACC-003",
+  "title": "Passwords are stored with an adaptive hash",
+  "domain": "access-control",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Passwords are hashed with bcrypt, scrypt, Argon2, or PBKDF2 with a work factor",
+    "No password is stored or compared in plain text, or hashed with a fast digest (MD5, SHA-1, SHA-256 without stretching)",
+    "Password comparison uses the library's verify function"
+  ],
+  "pass_criteria": "Wherever the application stores or checks a user password, it uses an adaptive password hashing function (bcrypt, scrypt, Argon2, PBKDF2) with a stated work factor or the library default, and verifies with the library's comparison.",
+  "fail_criteria": "The application stores or compares passwords in plain text or reversible form, or hashes them with a fast digest.",
+  "inconclusive_when": "The application does not handle passwords itself: authentication is delegated to an identity provider, or only tokens issued elsewhere are verified. State which.",
+  "applies_when": {
+    "any": [
+      "web_service"
+    ]
+  },
+  "when_not_applicable": "No web framework was detected in the dependency manifests, so there is no application code for this check to read.",
+  "collectors": [
+    {
+      "id": "password_handling",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "password|passwd|pwd",
+      "max": 200
+    },
+    {
+      "id": "hash_functions",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go",
+        "**/package.json",
+        "**/requirements*.txt",
+        "**/pyproject.toml",
+        "**/go.mod"
+      ],
+      "regex": "bcrypt|argon2|scrypt|pbkdf2|make_password|check_password|passlib|werkzeug\\.security|createHash\\(|hashlib\\.(md5|sha1|sha256)|md5\\(|sha1\\(",
+      "max": 150
+    },
+    {
+      "id": "identity_provider",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go",
+        "**/package.json",
+        "**/requirements*.txt",
+        "**/go.mod"
+      ],
+      "regex": "auth0|okta|cognito|firebase|clerk|supabase|keycloak|next-auth|passport-(saml|oauth|openid)|oidc|openid|jwks",
+      "max": 80
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC6.1"
+    ],
+    "iso27001_2022": [
+      "A.8.5",
+      "A.5.17"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.1": "The criterion's points of focus include managing identification and authentication and protecting credentials."
+    },
+    "iso27001_2022": {
+      "A.8.5": "Secure authentication: authentication information is protected where it is stored and checked.",
+      "A.5.17": "Authentication information: stored passwords are protected."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks how passwords are stored and for the password policy, and may ask to see the hashing configuration.",
+  "remediation_hint": "Hash passwords with Argon2id or bcrypt and verify with the library's comparison function."
+}

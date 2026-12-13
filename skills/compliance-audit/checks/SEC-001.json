@@ -1,0 +1,78 @@
+{
+  "id": "SEC-001",
+  "title": "No credentials are hardcoded in the tree",
+  "domain": "secrets",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "No API key, password, token, or private key appears as a literal in source, configuration, infrastructure code, or CI files",
+    "Values that look like credentials are placeholders, test fixtures, or references to a secret store",
+    "No private key file or populated .env file is committed"
+  ],
+  "pass_criteria": "After reading every candidate and searching beyond them, no live-looking credential is committed: every match is a placeholder, an obviously fake test value, a public value, or a reference to an environment variable or secret store. Cite the lines that show how real credentials are supplied instead.",
+  "fail_criteria": "At least one committed file contains a credential that is not evidently a placeholder or test value: a key, token, password, connection string with a password, or private key. Cite the line but do not copy the secret value into the rationale.",
+  "inconclusive_when": "A value could be real or a placeholder and nothing in the tree settles it. Only the working tree is read: credentials that were committed and later removed remain in git history and are not covered here.",
+  "collectors": [
+    {
+      "id": "credential_patterns",
+      "type": "grep",
+      "globs": [
+        "**/*"
+      ],
+      "regex": "AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY|ghp_[A-Za-z0-9]{36}|github_pat_|xox[baprs]-|sk_live_|AIza[0-9A-Za-z_-]{35}|(password|passwd|secret|api[_-]?key|token|private[_-]?key)\\s*[:=]\\s*[\\\"'][^\\\"'$\\{<]{8,}[\\\"']",
+      "max": 150
+    },
+    {
+      "id": "key_and_env_files",
+      "type": "files",
+      "globs": [
+        "**/.env",
+        "**/.env.*",
+        "**/*.pem",
+        "**/*.key",
+        "**/*.p12",
+        "**/*.pfx",
+        "**/id_rsa",
+        "**/id_ed25519",
+        "**/credentials",
+        "**/credentials.json",
+        "**/*service-account*.json",
+        "**/*.tfvars"
+      ]
+    },
+    {
+      "id": "connection_strings",
+      "type": "grep",
+      "globs": [
+        "**/*"
+      ],
+      "regex": "(postgres(ql)?|mysql|mongodb(\\+srv)?|redis|amqp)://[^\\s\\\"'$\\{:]+:[^\\s\\\"'@$\\{]+@",
+      "max": 60
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC6.1"
+    ],
+    "iso27001_2022": [
+      "A.5.17",
+      "A.8.4"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.1": "The criterion's points of focus include protecting credentials and encryption keys."
+    },
+    "iso27001_2022": {
+      "A.5.17": "Authentication information: secrets are not exposed to people who can read the source.",
+      "A.8.4": "Access to source code: the source does not carry information that grants access to other systems."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks how secrets are kept out of source code and for the output of a secret scanning tool over the repository and its history.",
+  "remediation_hint": "Remove the credential from the tree, rotate it, and load it from a secret store at run time."
+}

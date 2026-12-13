@@ -1,0 +1,62 @@
+{
+  "id": "CRY-005",
+  "title": "Encryption keys are managed and rotated",
+  "domain": "cryptography",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Keys are created in a key management service in infrastructure code",
+    "Automatic rotation is enabled on customer-managed keys",
+    "Key policies do not grant use to everyone"
+  ],
+  "pass_criteria": "Every customer-managed encryption key declared in the infrastructure code has automatic rotation enabled, and no key policy in the tree grants its use to all principals.",
+  "fail_criteria": "A customer-managed key is declared with rotation disabled or unset where the provider's default is off, or a key policy grants use to a wildcard principal.",
+  "inconclusive_when": "The tree declares no customer-managed keys (provider-managed keys are used, or keys are created elsewhere).",
+  "applies_when": {
+    "any": [
+      "terraform"
+    ]
+  },
+  "when_not_applicable": "The repository contains no Terraform, so this setting cannot be read from source. CloudFormation, Pulumi, and Kubernetes manifests are not covered by this check yet.",
+  "collectors": [
+    {
+      "id": "kms_keys",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "aws_kms_key|enable_key_rotation|rotation_period|google_kms_crypto_key|azurerm_key_vault_key|rotation_policy|deletion_window_in_days"
+    },
+    {
+      "id": "key_policies",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "aws_kms_key_policy|policy\\s*=|\\\"kms:\\*\\\"|Principal|identifiers\\s*=\\s*\\[\\\"\\*\\\"\\]"
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC6.1"
+    ],
+    "iso27001_2022": [
+      "A.8.24"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.1": "The criterion's points of focus include protecting encryption keys during generation, storage, use and destruction."
+    },
+    "iso27001_2022": {
+      "A.8.24": "Use of cryptography: key management, including rotation, is defined and applied."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for the key inventory, the rotation settings, and who can administer and use each key.",
+  "remediation_hint": "Enable automatic rotation on every customer-managed key."
+}

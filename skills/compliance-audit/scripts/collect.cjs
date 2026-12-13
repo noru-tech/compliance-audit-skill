@@ -12,19 +12,43 @@ const util = require('./lib/util.cjs');
 const { loadRun } = require('./lib/run.cjs');
 const { COLLECTED_PREFIX } = require('./lib/evidence.cjs');
 
+/** @typedef {import('./lib/types').Candidate} Candidate */
+/** @typedef {import('./lib/types').Check} Check */
+/** @typedef {import('./lib/types').CollectorCache} CollectorCache */
+/** @typedef {import('./lib/types').CollectorsUsed} CollectorsUsed */
+/** @typedef {import('./lib/types').FilesCandidate} FilesCandidate */
+/** @typedef {import('./lib/types').FilesCollector} FilesCollector */
+/** @typedef {import('./lib/types').GhResult} GhResult */
+/** @typedef {import('./lib/types').GithubApiCandidate} GithubApiCandidate */
+/** @typedef {import('./lib/types').GrepCandidate} GrepCandidate */
+/** @typedef {import('./lib/types').GrepCollector} GrepCollector */
+/** @typedef {import('./lib/types').Run} Run */
+/** @typedef {import('./lib/types').TreeContext} TreeContext */
+
 const DEFAULT_MAX = 100;
 const MAX_TEXT = 300;
 
+/**
+ * @param {FilesCollector} collector
+ * @param {TreeContext} ctx
+ * @returns {FilesCandidate}
+ */
 function collectFiles(collector, ctx) {
   const matches = util.matchGlobs(ctx.files, collector.globs);
   const max = collector.max || 200;
   return { type: 'files', globs: collector.globs, matches: matches.slice(0, max), truncated: matches.length > max };
 }
 
+/**
+ * @param {GrepCollector} collector
+ * @param {TreeContext} ctx
+ * @returns {GrepCandidate}
+ */
 function collectGrep(collector, ctx) {
   const re = new RegExp(collector.regex, collector.flags || '');
   const max = collector.max || DEFAULT_MAX;
   const files = util.matchGlobs(ctx.files, collector.globs);
+  /** @type {GrepCandidate['matches']} */
   const matches = [];
   let truncated = false;
   outer: for (const rel of files) {
@@ -42,14 +66,24 @@ function collectGrep(collector, ctx) {
   return { type: 'grep', regex: collector.regex, globs: collector.globs, files_searched: files.length, matches, truncated };
 }
 
+/**
+ * @param {string[]} args
+ * @returns {string}
+ */
 function gh(args) {
   return execFileSync('gh', ['api', ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 30000 });
 }
 
+/**
+ * @param {string} endpoint
+ * @returns {GhResult}
+ */
 function ghJson(endpoint) {
   try {
     return { ok: true, body: JSON.parse(gh([endpoint])) };
-  } catch (err) {
+  } catch (caught) {
+    // What execFileSync throws: an Error with the child's output attached.
+    const err = /** @type {NodeJS.ErrnoException & { stderr?: string, stdout?: string }} */ (caught);
     const text = `${err.stderr || ''}${err.stdout || ''}${err.code === 'ENOENT' ? 'gh is not installed' : ''}`.trim();
     const status = /HTTP (\d{3})/.exec(text);
     return { ok: false, status: status ? Number(status[1]) : null, message: text.split('\n')[0].slice(0, 200) || err.message };
@@ -58,9 +92,15 @@ function ghJson(endpoint) {
 
 // Fetches the branch protection and the active rules of the default branch
 // once per run and stores them as a file the reviewers can cite.
+/**
+ * @param {Run} run
+ * @param {CollectorCache} cache
+ * @returns {GithubApiCandidate}
+ */
 function collectBranchProtection(run, cache) {
   if (cache.branch_protection) return cache.branch_protection;
   const { plan, runDir } = run;
+  /** @type {GithubApiCandidate} */
   let result;
   if (!plan.github.requested) {
     result = { type: 'github_api', available: false, reason: 'The GitHub API collector was not requested for this run (plan.cjs --github).' };
@@ -70,7 +110,7 @@ function collectBranchProtection(run, cache) {
     if (!repo.ok) {
       result = { type: 'github_api', available: false, reason: `The GitHub API could not be read for ${slug}: ${repo.message}` };
     } else {
-      const branch = repo.body.default_branch;
+      const branch = /** @type {{ default_branch: string }} */ (repo.body).default_branch;
       const protection = ghJson(`repos/${slug}/branches/${encodeURIComponent(branch)}/protection`);
       const rules = ghJson(`repos/${slug}/rules/branches/${encodeURIComponent(branch)}`);
       const doc = {
@@ -102,8 +142,10 @@ function collectBranchProtection(run, cache) {
 function main() {
   const args = util.parseArgs(process.argv.slice(2), { run: 'string' });
   if (!args.run) util.fail('--run <run-dir> is required');
-  const runDir = path.resolve(args.run);
+  // util.fail exits, but TypeScript does not narrow after a call made through `util.`.
+  const runDir = path.resolve(/** @type {string} */ (args.run));
   const run = loadRun(runDir);
+  /** @type {CollectorCache} */
   const cache = {};
   const collectorsUsed = { github_api: false };
 
@@ -114,7 +156,11 @@ function main() {
       output_path: path.join(runDir, 'reviews', `${group.id}.json`),
       stack: run.plan.stack,
       checks: group.checks.map((id) => {
-        const check = run.checks.get(id);
+        // Not checked here: a plan that names a check the catalog no longer has
+        // fails below with a TypeError (merge.cjs reports it by name).
+        const check = /** @type {Check} */ (run.checks.get(id));
+        if (!check) throw new Error(`check ${id} is in the plan but not in the catalog: the catalog changed after plan.cjs ran`);
+        /** @type {Record<string, Candidate>} */
         const candidates = {};
         for (const collector of check.collectors || []) {
           if (collector.type === 'files') candidates[collector.id] = collectFiles(collector, run.ctx);
@@ -166,6 +212,6 @@ if (require.main === module) {
   try {
     main();
   } catch (err) {
-    util.fail(err.message);
+    util.fail(/** @type {Error} */ (err).message);
   }
 }

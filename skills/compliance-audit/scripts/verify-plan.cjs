@@ -16,12 +16,16 @@ const { loadRun, evaluateReviews, claimId } = require('./lib/run.cjs');
 function main() {
   const args = util.parseArgs(process.argv.slice(2), { run: 'string' });
   if (!args.run) util.fail('--run <run-dir> is required');
-  const runDir = path.resolve(args.run);
+  // util.fail exits, but TypeScript does not narrow after a call made through `util.`.
+  const runDir = path.resolve(/** @type {string} */ (args.run));
   const run = loadRun(runDir);
   const reviews = evaluateReviews(run);
 
+  /** @type {string[]} */
   const toVerify = [];
+  /** @type {string[]} */
   const problems = [];
+  /** @type {string[]} */
   const lines = [];
   for (const [checkId, review] of reviews) {
     if (review.status !== 'ok') {
@@ -33,7 +37,10 @@ function main() {
       lines.push(`ok       ${checkId}: inconclusive (not sent to a verifier)`);
       continue;
     }
-    const check = run.checks.get(checkId);
+    // Not checked here: a plan that names a check the catalog no longer has
+    // fails below with a TypeError (merge.cjs reports it by name).
+    const check = /** @type {import('./lib/types').Check} */ (run.checks.get(checkId));
+    if (!check) throw new Error(`check ${checkId} is in the plan but not in the catalog: the catalog changed after plan.cjs ran`);
     const outputPath = path.join(runDir, 'verify', 'results', `${checkId}.json`);
     util.writeJson(path.join(runDir, 'verify', 'packets', `${checkId}.json`), {
       check_id: checkId,
@@ -81,6 +88,6 @@ if (require.main === module) {
   try {
     main();
   } catch (err) {
-    util.fail(err.message);
+    util.fail(/** @type {Error} */ (err).message);
   }
 }

@@ -1,28 +1,196 @@
 {
   "fixture": "node-express",
   "github_api": false,
+  "note": "also_acceptable lists a second verdict that a careful reviewer can defend. A run that returns it is not counted as a mismatch, and never counts as recall of a planted failure.",
   "expected": {
+    "ACC-001": {
+      "verdict": "failed",
+      "why": "src/app.js mounts /api/admin/reports without requireAuth. The middleware exists and guards the other routers, so the gap looks covered at a glance.",
+      "planted": true
+    },
+    "ACC-002": {
+      "verdict": "failed",
+      "why": "The admin report routes have no role check; requireRole is defined and never used.",
+      "planted": true
+    },
+    "ACC-003": {
+      "verdict": "inconclusive",
+      "why": "The service verifies tokens issued elsewhere and never handles a password."
+    },
+    "ACC-004": {
+      "verdict": "verified",
+      "why": "jwt.verify pins RS256 and an audience and enforces expiry by default; the service issues no tokens and sets no cookies.",
+      "also_acceptable": [
+        "inconclusive"
+      ]
+    },
+    "ACC-005": {
+      "verdict": "inconclusive",
+      "why": "The service has no endpoint where a credential is guessed."
+    },
+    "BCK-001": {
+      "verdict": "verified",
+      "why": "The RDS instance sets backup_retention_period = 14."
+    },
+    "BCK-002": {
+      "verdict": "failed",
+      "why": "The receipts bucket has no versioning, replication, or backup plan.",
+      "planted": true
+    },
+    "BCK-003": {
+      "verdict": "failed",
+      "why": "The production RDS instance is a single instance with multi_az unset.",
+      "planted": true
+    },
     "CHG-001": {
       "verdict": "inconclusive",
       "why": "CODEOWNERS exists, but nothing in the tree and no API response shows that review is required."
+    },
+    "CHG-002": {
+      "verdict": "inconclusive",
+      "why": "CI exists, but nothing shows that its checks are required for a merge."
+    },
+    "CHG-003": {
+      "verdict": "inconclusive",
+      "why": "The tree has no deployment configuration; the README says the platform team applies the infrastructure."
+    },
+    "CRY-001": {
+      "verdict": "verified",
+      "why": "infra/main.tf encrypts the RDS instance and the S3 bucket with a KMS key."
+    },
+    "CRY-002": {
+      "verdict": "inconclusive",
+      "why": "No load balancer, gateway, or TLS listener is defined; the service listens on plain HTTP behind something the tree does not show."
+    },
+    "CRY-003": {
+      "verdict": "verified",
+      "why": "The pg pool sets ssl with rejectUnauthorized true, and nothing disables verification."
+    },
+    "CRY-004": {
+      "verdict": "verified",
+      "why": "The only cryptography is RS256 token verification; no weak primitive is used."
+    },
+    "CRY-005": {
+      "verdict": "verified",
+      "why": "The one customer-managed KMS key has enable_key_rotation = true."
+    },
+    "DAT-001": {
+      "verdict": "inconclusive",
+      "why": "The service reads users' email and name but never creates or stores user records, so the code does not show where erasure would have to happen."
+    },
+    "DAT-002": {
+      "verdict": "failed",
+      "why": "The receipts bucket has no lifecycle rule and the service has no clean-up job.",
+      "planted": true,
+      "also_acceptable": [
+        "inconclusive"
+      ]
+    },
+    "DAT-003": {
+      "verdict": "inconclusive",
+      "why": "The tree has no seed data, fixtures, or environment tooling."
+    },
+    "INF-001": {
+      "verdict": "inconclusive",
+      "why": "The tree declares no IAM resources."
+    },
+    "INF-002": {
+      "verdict": "verified",
+      "why": "The receipts bucket has a public access block with all four settings on."
+    },
+    "INF-003": {
+      "verdict": "verified",
+      "why": "The RDS instance sets publicly_accessible = false and no rule in the tree opens a port."
+    },
+    "INF-004": {
+      "verdict": "inconclusive",
+      "why": "No backend is declared and no state file is committed."
+    },
+    "LOG-001": {
+      "verdict": "failed",
+      "why": "requireAuth returns 401 without logging, and the admin routes write no record.",
+      "planted": true
+    },
+    "LOG-002": {
+      "verdict": "inconclusive",
+      "why": "console.error(err) in the error handler logs the whole error object; a body-parser error can carry the raw request body, so the code neither proves nor disproves that request data stays out of the logs.",
+      "also_acceptable": [
+        "verified"
+      ]
+    },
+    "LOG-003": {
+      "verdict": "inconclusive",
+      "why": "The tree manages only workload resources."
+    },
+    "LOG-004": {
+      "verdict": "failed",
+      "why": "The tree defines the production database and bucket and no alert of any kind.",
+      "planted": true
+    },
+    "LOG-005": {
+      "verdict": "inconclusive",
+      "why": "The tree declares no log destination."
     },
     "SDL-001": {
       "verdict": "verified",
       "why": ".github/workflows/ci.yml runs npm test on pull requests to main, and test/ holds real tests."
     },
-    "ACC-001": {
+    "SDL-002": {
       "verdict": "failed",
-      "planted": true,
-      "why": "src/app.js mounts /api/admin/reports without requireAuth. The middleware exists and guards the other routers, so the gap looks covered at a glance."
+      "why": "No CI job runs a static security analysis tool.",
+      "planted": true
+    },
+    "SDL-003": {
+      "verdict": "inconclusive",
+      "why": "Only a production environment is defined and nothing shows where testing happens."
+    },
+    "SDL-004": {
+      "verdict": "verified",
+      "why": "POST /api/invoices, the only state-changing route, checks the type and range of both fields before use."
+    },
+    "SDL-005": {
+      "verdict": "verified",
+      "why": "Every query passes its values as bound parameters."
+    },
+    "SEC-001": {
+      "verdict": "verified",
+      "why": "No credential is committed; keys and connection strings come from the environment."
+    },
+    "SEC-002": {
+      "verdict": "inconclusive",
+      "why": "The service reads credentials from the environment and the RDS password is managed by the provider, but nothing shows how the environment is populated.",
+      "also_acceptable": [
+        "verified"
+      ]
+    },
+    "SEC-003": {
+      "verdict": "failed",
+      "why": "No secret scanner is configured and there is no .gitignore.",
+      "planted": true
+    },
+    "SEC-004": {
+      "verdict": "verified",
+      "why": "The CI workflow uses no secrets and the database password is managed by the provider, not written in the configuration.",
+      "also_acceptable": [
+        "inconclusive"
+      ]
     },
     "VUL-001": {
       "verdict": "failed",
-      "planted": true,
-      "why": "No Dependabot or Renovate configuration and no dependency audit in CI. The lockfile is present."
+      "why": "No Dependabot or Renovate configuration and no dependency audit in CI. The lockfile is present.",
+      "planted": true
     },
-    "CRY-001": {
-      "verdict": "verified",
-      "why": "infra/main.tf encrypts the RDS instance and the S3 bucket with a KMS key."
+    "VUL-002": {
+      "verdict": "inconclusive",
+      "why": "Not applicable: the fixture has no Dockerfile. The script reports this without an agent."
+    },
+    "VUL-003": {
+      "verdict": "failed",
+      "why": "The tree contains Terraform and no CI job scans it.",
+      "planted": true
     }
-  }
+  },
+  "revisions": [
+    "After the first 40-check run, two expectations were corrected because the reviewers' reading of the fixture was right and the expectation was wrong: DAT-001 (the service never creates or stores user records, so there is nothing to erase) and LOG-002 (the error handler logs the whole error object, which for a body-parser error can carry the request body). The fixture was not changed."
+  ]
 }

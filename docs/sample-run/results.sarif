@@ -15,7 +15,7 @@
                 "text": "Every non-public route requires authentication"
               },
               "help": {
-                "text": "In src/app.js, import requireRole and mount the router as app.use('/api/admin/reports', requireAuth, requireRole('admin'), adminReports); so both report routes reject unauthenticated (401) and non-admin (403) requests."
+                "text": "In src/app.js, mount the admin router behind authentication: app.use('/api/admin/reports', requireAuth, requireRole('admin'), adminReports); (import requireRole from ./middleware/auth), and add a test that an unauthenticated request to /api/admin/reports/customers gets 401."
               },
               "properties": {
                 "tags": [
@@ -26,17 +26,167 @@
               }
             },
             {
+              "id": "ACC-002",
+              "name": "ACC-002",
+              "shortDescription": {
+                "text": "Privileged routes enforce authorization"
+              },
+              "help": {
+                "text": "In src/app.js, change the mount to app.use('/api/admin/reports', requireAuth, requireRole('admin'), adminReports); so both admin handlers require an authenticated caller whose verified token carries the admin role."
+              },
+              "properties": {
+                "tags": [
+                  "CC6.3",
+                  "CC6.1",
+                  "A.8.3",
+                  "A.8.2"
+                ]
+              }
+            },
+            {
+              "id": "BCK-002",
+              "name": "BCK-002",
+              "shortDescription": {
+                "text": "Stored objects are protected against accidental deletion"
+              },
+              "help": {
+                "text": "Add to infra/main.tf: resource \"aws_s3_bucket_versioning\" \"receipts\" { bucket = aws_s3_bucket.receipts.id  versioning_configuration { status = \"Enabled\" } }."
+              },
+              "properties": {
+                "tags": [
+                  "A1.2",
+                  "A.8.13"
+                ]
+              }
+            },
+            {
+              "id": "BCK-003",
+              "name": "BCK-003",
+              "shortDescription": {
+                "text": "Production data stores are redundant across zones"
+              },
+              "help": {
+                "text": "Add multi_az = true to aws_db_instance.main in infra/main.tf."
+              },
+              "properties": {
+                "tags": [
+                  "A1.2",
+                  "A.8.14"
+                ]
+              }
+            },
+            {
+              "id": "DAT-002",
+              "name": "DAT-002",
+              "shortDescription": {
+                "text": "Retention limits are enforced on stored data"
+              },
+              "help": {
+                "text": "Add an `aws_s3_bucket_lifecycle_configuration` for `aws_s3_bucket.receipts` in `infra/main.tf` with an expiration rule set to the retention period the organization has chosen for receipts (and for noncurrent versions if versioning is turned on)."
+              },
+              "properties": {
+                "tags": [
+                  "C1.2",
+                  "P4.2",
+                  "A.8.10"
+                ]
+              }
+            },
+            {
+              "id": "LOG-001",
+              "name": "LOG-001",
+              "shortDescription": {
+                "text": "Security-relevant actions are recorded in an audit log"
+              },
+              "help": {
+                "text": "In src/middleware/auth.js write a structured log record (time, reason, source address, token subject when it can be decoded) on both 401 branches of requireAuth and on the 403 branch of requireRole; mount /api/admin/reports behind requireAuth and requireRole('admin'), and log the actor (req.user.sub), the action and the object in each handler of src/routes/admin-reports.js."
+              },
+              "properties": {
+                "tags": [
+                  "CC7.2",
+                  "A.8.15"
+                ]
+              }
+            },
+            {
+              "id": "LOG-004",
+              "name": "LOG-004",
+              "shortDescription": {
+                "text": "Alerts are defined for security and availability signals"
+              },
+              "help": {
+                "text": "Add alarms to infra/main.tf with a notification destination: an aws_sns_topic with a subscription to the on-call system, and aws_cloudwatch_metric_alarm resources with alarm_actions pointing at it, covering at least the API's 5xx or availability signal and the ledgerly-prod database (CPU, free storage, connections)."
+              },
+              "properties": {
+                "tags": [
+                  "CC7.2",
+                  "A.8.16"
+                ]
+              }
+            },
+            {
+              "id": "SDL-002",
+              "name": "SDL-002",
+              "shortDescription": {
+                "text": "Static security analysis runs in CI"
+              },
+              "help": {
+                "text": "Add a job to .github/workflows/ci.yml (or a new workflow triggered by pull_request to main) that runs a static analysis tool with security rules for JavaScript, for example github/codeql-action init + analyze with `languages: javascript-typescript` and `security-events: write`, or Semgrep failing on findings, without continue-on-error."
+              },
+              "properties": {
+                "tags": [
+                  "CC8.1",
+                  "A.8.29",
+                  "A.8.28"
+                ]
+              }
+            },
+            {
+              "id": "SEC-003",
+              "name": "SEC-003",
+              "shortDescription": {
+                "text": "Secret scanning guards the repository"
+              },
+              "help": {
+                "text": "Add a secret scanning step to .github/workflows/ci.yml that runs on pull_request and push (for example gitleaks) without continue-on-error, so a finding fails the job; add a .gitignore that excludes .env, key and .tfvars files."
+              },
+              "properties": {
+                "tags": [
+                  "CC6.1",
+                  "A.8.12",
+                  "A.5.17"
+                ]
+              }
+            },
+            {
               "id": "VUL-001",
               "name": "VUL-001",
               "shortDescription": {
                 "text": "Dependency updates are automated and versions are locked"
               },
               "help": {
-                "text": "Add .github/dependabot.yml with update entries for the `npm` ecosystem at `/` and the `terraform` ecosystem at `/infra` (optionally `github-actions` at `/`), and commit infra/.terraform.lock.hcl produced by `terraform init`."
+                "text": "Add .github/dependabot.yml with update entries for the npm ecosystem (directory /) and the terraform ecosystem (directory /infra), and commit infra/.terraform.lock.hcl generated by `terraform init`."
               },
               "properties": {
                 "tags": [
                   "CC7.1",
+                  "A.8.8"
+                ]
+              }
+            },
+            {
+              "id": "VUL-003",
+              "name": "VUL-003",
+              "shortDescription": {
+                "text": "Infrastructure code is scanned for misconfiguration"
+              },
+              "help": {
+                "text": "Add a job to .github/workflows/ci.yml (it already triggers on pull_request to main) that runs a misconfiguration scanner over infra/, for example `trivy config --exit-code 1 infra/` or the Checkov action, without continue-on-error."
+              },
+              "properties": {
+                "tags": [
+                  "CC7.1",
+                  "A.8.9",
                   "A.8.8"
                 ]
               }
@@ -49,7 +199,7 @@
           "ruleId": "ACC-001",
           "level": "warning",
           "message": {
-            "text": "Every non-public route requires authentication: src/server.js starts the app from createApp() in src/app.js, which mounts four routers. /api/users and /api/invoices are mounted behind requireAuth (src/middleware/auth.js), which returns 401 when the Bearer token is missing or fails jwt.verify, and /health is public by design. /api/admin/reports is mounted with no middleware, and src/routes/admin-reports.js applies none itself, so GET /api/admin/reports/revenue (revenue per organization) and GET /api/admin/reports/customers (id, email, name and org of every user) are reachable without a credential. requireRole is defined in the middleware but never used on any route. Nothing in the tree configures a gateway or proxy that would enforce authentication in front of the service."
+            "text": "Every non-public route requires authentication: src/server.js starts the app from createApp() in src/app.js, which mounts four routers. /api/users and /api/invoices are mounted behind requireAuth, which returns 401 when the bearer token is missing or fails jwt.verify, and /health is public by design. /api/admin/reports is mounted with no middleware, and src/routes/admin-reports.js applies none itself, so GET /api/admin/reports/revenue and GET /api/admin/reports/customers return revenue for every organization and every user's email and name to an unauthenticated caller. There is no global app.use(requireAuth) that would cover it."
           },
           "locations": [
             {
@@ -81,6 +231,37 @@
                 },
                 "region": {
                   "startLine": 8,
+                  "endLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ACC-002",
+          "level": "warning",
+          "message": {
+            "text": "Privileged routes enforce authorization: The privileged routes are GET /api/admin/reports/revenue and /customers in src/routes/admin-reports.js: they query invoices and users across all organizations with no org filter. They are mounted in src/app.js with no role, permission or ownership check (and no authentication), so anyone can reach them. The helper requireRole is defined and exported in src/middleware/auth.js but is never applied anywhere. The ordinary routes are correctly scoped from the verified credential (req.user.org in src/routes/invoices.js, req.user.sub in src/routes/users.js), but the criteria fail on the admin routes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/app.js"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 18
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/routes/admin-reports.js"
+                },
+                "region": {
+                  "startLine": 8,
                   "endLine": 14
                 }
               }
@@ -88,11 +269,228 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "src/server.js"
+                  "uri": "src/routes/admin-reports.js"
+                },
+                "region": {
+                  "startLine": 22,
+                  "endLine": 22
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/middleware/auth.js"
+                },
+                "region": {
+                  "startLine": 22,
+                  "endLine": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "BCK-002",
+          "level": "warning",
+          "message": {
+            "text": "Stored objects are protected against accidental deletion: infra/main.tf declares one bucket, aws_s3_bucket.receipts (ledgerly-prod-receipts), and README.md states the service keeps receipts in S3, so it holds application data. The bucket has only an encryption configuration and a public access block attached. There is no aws_s3_bucket_versioning resource or inline versioning block, so versioning is absent, and the tree declares no replication configuration, object lock or AWS Backup plan that would protect its objects."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 46,
+                  "endLine": 48
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "README.md"
+                },
+                "region": {
+                  "startLine": 3,
+                  "endLine": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "BCK-003",
+          "level": "warning",
+          "message": {
+            "text": "Production data stores are redundant across zones: The only database in the tree is aws_db_instance.main in infra/main.tf, whose identifier ledgerly-prod marks it as production. The resource block (lines 29-44) sets no multi_az argument, and for aws_db_instance the default is a single instance in a single availability zone. No read replica, standby, or aws_rds_cluster is declared anywhere, so the production database is not redundant across zones."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 44
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DAT-002",
+          "level": "warning",
+          "message": {
+            "text": "Retention limits are enforced on stored data: `infra/main.tf` declares the bucket `aws_s3_bucket.receipts` (`ledgerly-prod-receipts`), which the README says holds receipts, i.e. uploaded confidential financial documents that accumulate. The only resources attached to that bucket are server-side encryption and a public access block; there is no `aws_s3_bucket_lifecycle_configuration`, expiration or other retention rule. The application has no scheduled clean-up job or time-to-live for the `users` and `invoices` tables it uses, and the workflow has no schedule trigger. The one retention figure in the tree, `backup_retention_period = 14` on `aws_db_instance.main`, limits automated database backups only and removes nothing from the bucket or the tables."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 46,
+                  "endLine": 48
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "README.md"
+                },
+                "region": {
+                  "startLine": 3,
+                  "endLine": 3
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 40,
+                  "endLine": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "LOG-001",
+          "level": "warning",
+          "message": {
+            "text": "Security-relevant actions are recorded in an audit log: The application has exactly two log calls: console.error(err) in the error handler of src/app.js and the startup console.log in src/server.js. requireAuth in src/middleware/auth.js returns 401 on a missing or malformed bearer header and on a failed jwt.verify without writing any record, and requireRole returns 403 the same way. The administrative routes in src/routes/admin-reports.js (GET /revenue and GET /customers, mounted at /api/admin/reports in src/app.js) have no log call on their path; they are also mounted without requireAuth, so no actor is even established for them. Nothing in the tree delegates these events to an identity provider or gateway log, so the fail criteria are met."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/middleware/auth.js"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 18
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/app.js"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 18
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/routes/admin-reports.js"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "LOG-004",
+          "level": "warning",
+          "message": {
+            "text": "Alerts are defined for security and availability signals: The tree holds the production workload (the Express API started by src/server.js) and its production infrastructure (infra/main.tf: RDS instance ledgerly-prod, S3 bucket ledgerly-prod-receipts, KMS key), and it defines no alert of any kind. infra/main.tf has no alarm, notification topic or monitor resource, and the only YAML or JSON files are the CI workflow, package.json and package-lock.json, none of which holds alert rules. The application has no monitoring client in package.json or src/, and nothing in the tree references an external monitoring product, so the inconclusive condition does not apply."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SDL-002",
+          "level": "warning",
+          "message": {
+            "text": "Static security analysis runs in CI: The only CI workflow, .github/workflows/ci.yml, has one job that checks out, sets up Node, and runs `npm ci` and `npm test`; no step runs CodeQL, Semgrep, a security lint plugin, SonarQube or any other static analysis tool, and nothing uploads SARIF. package.json has no lint script and no static analysis dependency, and no SAST configuration file exists in the tree. Nothing in the repository (README, workflow comments) refers to static analysis configured elsewhere, so the inconclusive condition does not apply."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml"
+                },
+                "region": {
+                  "startLine": 12,
+                  "endLine": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SEC-003",
+          "level": "warning",
+          "message": {
+            "text": "Secret scanning guards the repository: No secret scanning tool is configured anywhere in the tree. The only CI workflow, .github/workflows/ci.yml, runs checkout, setup-node, npm ci and npm test; package.json has only start and test scripts and no hook tooling; there is no pre-commit, husky or lefthook configuration and no scanner configuration file. Nothing in the tree refers to a scanner configured elsewhere (README.md and the workflow do not mention GitHub secret scanning or push protection), so the inconclusive condition does not apply. The repository also has no .gitignore."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 22
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
                 },
                 "region": {
                   "startLine": 7,
-                  "endLine": 7
+                  "endLine": 10
                 }
               }
             }
@@ -102,7 +500,7 @@
           "ruleId": "VUL-001",
           "level": "warning",
           "message": {
-            "text": "Dependency updates are automated and versions are locked: The repository uses two package ecosystems: npm (package.json, locked by package-lock.json) and Terraform (infra/main.tf pins the hashicorp/aws provider with the range \"~> 5.80\"). No Dependabot or Renovate configuration exists anywhere in the tree, and the only CI workflow, .github/workflows/ci.yml, runs on pull_request and push only, with the steps `npm ci` and `npm test`: it has no schedule trigger and no dependency audit step. So neither ecosystem is covered by an automated update or advisory mechanism configured in the tree. In addition, the Terraform manifest has no committed .terraform.lock.hcl. The README, CODEOWNERS and workflow do not refer to a mechanism configured elsewhere, so the fail criteria apply rather than the inconclusive condition."
+            "text": "Dependency updates are automated and versions are locked: The repository uses two package ecosystems: npm (package.json, with package-lock.json committed) and Terraform providers (infra/main.tf requires hashicorp/aws ~> 5.80). No Dependabot or Renovate configuration exists anywhere in the tree, and the only workflow, .github/workflows/ci.yml, runs on pull_request and push only (no schedule) and runs just `npm ci` and `npm test`, with no dependency audit step. In addition, infra/main.tf has no committed .terraform.lock.hcl, so the Terraform provider manifest has no lockfile. Nothing in the tree (README.md, CODEOWNERS) refers to an update or advisory mechanism configured elsewhere, so both branches of the fail criteria are met."
           },
           "locations": [
             {
@@ -135,6 +533,48 @@
                 "region": {
                   "startLine": 3,
                   "endLine": 8
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VUL-003",
+          "level": "warning",
+          "message": {
+            "text": "Infrastructure code is scanned for misconfiguration: The tree contains infrastructure code: infra/main.tf defines an RDS instance, a KMS key and an S3 bucket. The only CI workflow, .github/workflows/ci.yml, has a single job `test` whose steps are checkout, setup-node, `npm ci` and `npm test`; no step runs tfsec, Checkov, Trivy, Terrascan, KICS or any other misconfiguration scanner. No other CI system, pre-commit configuration or scanner configuration file exists in the tree, and nothing refers to scanning done by an external platform. This meets the fail criteria."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 31
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml"
+                },
+                "region": {
+                  "startLine": 12,
+                  "endLine": 22
                 }
               }
             }

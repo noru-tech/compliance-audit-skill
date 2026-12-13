@@ -13,62 +13,62 @@ soc2,CC3.3,security,Fraud risk,outside_repo,,"Risk assessment entries that consi
 soc2,CC3.4,security,Changes that affect internal control,outside_repo,,"Records showing that the risk assessment was revisited after significant business, technology or vendor changes."
 soc2,CC4.1,security,Ongoing and separate evaluations,outside_repo,,"Internal audit reports, control testing results, penetration test reports and continuous monitoring output."
 soc2,CC4.2,security,Reporting control deficiencies,outside_repo,,"Tracked deficiencies with owners and remediation dates, and evidence that management reviewed them."
-soc2,CC5.1,security,,not_covered,,
-soc2,CC5.2,security,,not_covered,,
-soc2,CC5.3,security,,not_covered,,
-soc2,CC6.1,security,Logical access to systems and data,failed,ACC-001 CRY-001,
-soc2,CC6.2,security,,not_covered,,
-soc2,CC6.3,security,,not_covered,,
-soc2,CC6.4,security,,not_covered,,
-soc2,CC6.5,security,,not_covered,,
-soc2,CC6.6,security,,not_covered,,
-soc2,CC6.7,security,,not_covered,,
-soc2,CC6.8,security,,not_covered,,
-soc2,CC7.1,security,Detecting vulnerabilities and configuration changes,failed,VUL-001,
-soc2,CC7.2,security,,not_covered,,
-soc2,CC7.3,security,,not_covered,,
-soc2,CC7.4,security,,not_covered,,
-soc2,CC7.5,security,,not_covered,,
-soc2,CC8.1,security,"Authorizing, testing and approving changes",inconclusive,CHG-001 SDL-001,
-soc2,CC9.1,security,,not_covered,,
-soc2,CC9.2,security,,not_covered,,
-iso27001_2022,A.5.1,organizational,,not_covered,,
-iso27001_2022,A.5.2,organizational,,not_covered,,
-iso27001_2022,A.5.3,organizational,,not_covered,,
-iso27001_2022,A.5.4,organizational,,not_covered,,
-iso27001_2022,A.5.5,organizational,,not_covered,,
-iso27001_2022,A.5.6,organizational,,not_covered,,
-iso27001_2022,A.5.7,organizational,,not_covered,,
-iso27001_2022,A.5.8,organizational,,not_covered,,
-iso27001_2022,A.5.9,organizational,,not_covered,,
-iso27001_2022,A.5.10,organizational,,not_covered,,
-iso27001_2022,A.5.11,organizational,,not_covered,,
-iso27001_2022,A.5.12,organizational,,not_covered,,
-iso27001_2022,A.5.13,organizational,,not_covered,,
-iso27001_2022,A.5.14,organizational,,not_covered,,
-iso27001_2022,A.5.15,organizational,,not_covered,,
-iso27001_2022,A.5.16,organizational,,not_covered,,
-iso27001_2022,A.5.17,organizational,,not_covered,,
-iso27001_2022,A.5.18,organizational,,not_covered,,
-iso27001_2022,A.5.19,organizational,,not_covered,,
-iso27001_2022,A.5.20,organizational,,not_covered,,
-iso27001_2022,A.5.21,organizational,,not_covered,,
-iso27001_2022,A.5.22,organizational,,not_covered,,
-iso27001_2022,A.5.23,organizational,,not_covered,,
-iso27001_2022,A.5.24,organizational,,not_covered,,
-iso27001_2022,A.5.25,organizational,,not_covered,,
-iso27001_2022,A.5.26,organizational,,not_covered,,
-iso27001_2022,A.5.27,organizational,,not_covered,,
-iso27001_2022,A.5.28,organizational,,not_covered,,
-iso27001_2022,A.5.29,organizational,,not_covered,,
-iso27001_2022,A.5.30,organizational,,not_covered,,
-iso27001_2022,A.5.31,organizational,,not_covered,,
-iso27001_2022,A.5.32,organizational,,not_covered,,
-iso27001_2022,A.5.33,organizational,,not_covered,,
-iso27001_2022,A.5.34,organizational,,not_covered,,
-iso27001_2022,A.5.35,organizational,,not_covered,,
-iso27001_2022,A.5.36,organizational,,not_covered,,
-iso27001_2022,A.5.37,organizational,,not_covered,,
+soc2,CC5.1,security,Selecting control activities,outside_repo,,The control matrix that links risks to the controls chosen to mitigate them.
+soc2,CC5.2,security,General controls over technology,outside_repo,,"The description of technology general controls (access, change, operations) and who owns each."
+soc2,CC5.3,security,Policies and procedures,outside_repo,,"Approved policies and procedures, their review history, and staff acknowledgements."
+soc2,CC6.1,security,Logical access to systems and data,failed,ACC-001 ACC-002 ACC-003 ACC-004 ACC-005 CRY-001 CRY-004 CRY-005 INF-001 INF-002 INF-003 INF-004 SEC-001 SEC-002 SEC-003 SEC-004,
+soc2,CC6.2,security,Registering and authorizing users,outside_repo,,"Access request and approval records for a sample of new users, and the joiner process."
+soc2,CC6.3,security,Role-based access and least privilege,failed,ACC-002 INF-001,
+soc2,CC6.4,security,Physical access,outside_repo,,"Physical access lists and logs for offices and data centres, or the provider's assurance report."
+soc2,CC6.5,security,Disposal of physical assets,outside_repo,,"Device and media disposal records, including wipe or destruction certificates."
+soc2,CC6.6,security,Protection against threats from outside the system boundary,inconclusive,ACC-005 CRY-002 INF-002 INF-003,
+soc2,CC6.7,security,Protecting information in transmission and movement,inconclusive,CRY-002 CRY-003,
+soc2,CC6.8,security,Unauthorized and malicious software,outside_repo,,Endpoint protection coverage reports and the rules for who may install software on production systems.
+soc2,CC7.1,security,Detecting vulnerabilities and configuration changes,failed,VUL-001 VUL-002 VUL-003,
+soc2,CC7.2,security,Monitoring for anomalies and security events,failed,LOG-001 LOG-003 LOG-004 LOG-005,
+soc2,CC7.3,security,Evaluating security events,outside_repo,,Triage records showing how events were assessed and which became incidents.
+soc2,CC7.4,security,Incident response,outside_repo,,The incident response plan and the records of incidents handled in the period.
+soc2,CC7.5,security,Recovery from incidents,outside_repo,,Post-incident reviews and evidence that recovery actions and improvements were completed.
+soc2,CC8.1,security,"Authorizing, testing and approving changes",failed,CHG-001 CHG-002 CHG-003 DAT-003 SDL-001 SDL-002 SDL-003,
+soc2,CC9.1,security,Mitigating business disruption risk,outside_repo,,"Business continuity plan, risk treatment for disruption scenarios, and insurance where relevant."
+soc2,CC9.2,security,Vendor and partner risk,outside_repo,,"Vendor inventory, due diligence and review records, and security terms in contracts."
+iso27001_2022,A.5.1,organizational,Information security policies,outside_repo,,"The approved policy set, its review dates, and how it is communicated."
+iso27001_2022,A.5.2,organizational,Security roles and responsibilities,outside_repo,,Documented roles and the people assigned to them.
+iso27001_2022,A.5.3,organizational,Segregation of duties,outside_repo,,The analysis of conflicting duties and how they are separated or compensated.
+iso27001_2022,A.5.4,organizational,Management responsibilities,outside_repo,,"Evidence that management requires staff to follow the security policies, such as objectives and communications."
+iso27001_2022,A.5.5,organizational,Contact with authorities,outside_repo,,The list of authorities to contact and who is responsible for doing so.
+iso27001_2022,A.5.6,organizational,Contact with special interest groups,outside_repo,,Memberships and subscriptions to security forums and advisories.
+iso27001_2022,A.5.7,organizational,Threat intelligence,outside_repo,,Threat intelligence sources and records of how the information was used.
+iso27001_2022,A.5.8,organizational,Security in project management,outside_repo,,Project templates or records that show security requirements and risk were considered.
+iso27001_2022,A.5.9,organizational,Inventory of information and assets,outside_repo,,The asset inventory with owners.
+iso27001_2022,A.5.10,organizational,Acceptable use,outside_repo,,The acceptable use policy and staff acknowledgements.
+iso27001_2022,A.5.11,organizational,Return of assets,outside_repo,,Offboarding records showing that assets were returned.
+iso27001_2022,A.5.12,organizational,Classification of information,outside_repo,,The classification scheme and examples of classified information.
+iso27001_2022,A.5.13,organizational,Labelling of information,outside_repo,,The labelling procedure and examples of labelled documents or data.
+iso27001_2022,A.5.14,organizational,Information transfer,outside_repo,,"Transfer rules and agreements, and the approved transfer channels."
+iso27001_2022,A.5.15,organizational,Access control rules,outside_repo,,The access control policy and the rules derived from it.
+iso27001_2022,A.5.16,organizational,Identity management,outside_repo,,"Joiner, mover and leaver records, and the identity provider's user list."
+iso27001_2022,A.5.17,organizational,Authentication information,failed,ACC-003 SEC-001 SEC-002 SEC-003 SEC-004,
+iso27001_2022,A.5.18,organizational,Access rights,outside_repo,,Access provisioning records and periodic access review results.
+iso27001_2022,A.5.19,organizational,Security in supplier relationships,outside_repo,,The supplier security policy and supplier risk assessments.
+iso27001_2022,A.5.20,organizational,Security in supplier agreements,outside_repo,,Contracts with security and data protection clauses for a sample of suppliers.
+iso27001_2022,A.5.21,organizational,Security in the ICT supply chain,outside_repo,,Requirements passed down the supply chain and how critical components are assessed.
+iso27001_2022,A.5.22,organizational,Monitoring and review of supplier services,outside_repo,,"Supplier review records, including assurance reports received."
+iso27001_2022,A.5.23,organizational,Security for use of cloud services,outside_repo,,"The cloud service policy, the shared responsibility analysis, and provider assurance reports."
+iso27001_2022,A.5.24,organizational,Incident management planning,outside_repo,,"The incident response plan, roles, and contact lists."
+iso27001_2022,A.5.25,organizational,Assessment of security events,outside_repo,,Triage criteria and records of how events were classified.
+iso27001_2022,A.5.26,organizational,Response to incidents,outside_repo,,Incident records with timeline and actions.
+iso27001_2022,A.5.27,organizational,Learning from incidents,outside_repo,,Post-incident reviews and the improvements that followed.
+iso27001_2022,A.5.28,organizational,Collection of evidence,outside_repo,,"The procedure for preserving evidence, and examples of its use."
+iso27001_2022,A.5.29,organizational,Security during disruption,outside_repo,,Continuity plans that state how security is maintained during a disruption.
+iso27001_2022,A.5.30,organizational,ICT readiness for business continuity,outside_repo,,"Recovery objectives, continuity plans, and the results of continuity tests."
+iso27001_2022,A.5.31,organizational,"Legal, regulatory and contractual requirements",outside_repo,,The register of applicable requirements and how each is met.
+iso27001_2022,A.5.32,organizational,Intellectual property rights,outside_repo,,Licence inventory and the procedure for use of third-party software and content.
+iso27001_2022,A.5.33,organizational,Protection of records,outside_repo,,The records retention schedule and how records are protected.
+iso27001_2022,A.5.34,organizational,Privacy and protection of personal data,outside_repo,,"The privacy programme: records of processing, impact assessments, and data subject request handling."
+iso27001_2022,A.5.35,organizational,Independent review of information security,outside_repo,,Internal audit or external review reports.
+iso27001_2022,A.5.36,organizational,Compliance with policies and standards,outside_repo,,Results of compliance checks and the follow-up of deviations.
+iso27001_2022,A.5.37,organizational,Documented operating procedures,outside_repo,,Runbooks and operating procedures for the systems in scope.
 iso27001_2022,A.6.1,people,Screening,outside_repo,,"Background verification records for a sample of new hires, and the screening policy."
 iso27001_2022,A.6.2,people,Terms of employment,outside_repo,,Employment contracts or contractor agreements that state information security responsibilities.
 iso27001_2022,A.6.3,people,Security awareness and training,outside_repo,,"Training content, completion records per person, and the schedule for refreshers."
@@ -91,37 +91,37 @@ iso27001_2022,A.7.11,physical,Supporting utilities,outside_repo,,"Power and conn
 iso27001_2022,A.7.12,physical,Cabling security,outside_repo,,"Description of cabling protection, or the provider's assurance report."
 iso27001_2022,A.7.13,physical,Equipment maintenance,outside_repo,,Maintenance records for equipment the organization operates.
 iso27001_2022,A.7.14,physical,Secure disposal or re-use of equipment,outside_repo,,Disposal and wipe records or certificates for retired devices.
-iso27001_2022,A.8.1,technological,,not_covered,,
-iso27001_2022,A.8.2,technological,,not_covered,,
-iso27001_2022,A.8.3,technological,Restricting access to information,failed,ACC-001,
-iso27001_2022,A.8.4,technological,Access to source code,inconclusive,CHG-001,
-iso27001_2022,A.8.5,technological,Secure authentication,failed,ACC-001,
+iso27001_2022,A.8.1,technological,User endpoint devices,outside_repo,,"Device management reports showing encryption, screen lock and patch status of staff devices."
+iso27001_2022,A.8.2,technological,Privileged access rights,failed,ACC-002 INF-001,
+iso27001_2022,A.8.3,technological,Restricting access to information,failed,ACC-001 ACC-002 INF-001 INF-002,
+iso27001_2022,A.8.4,technological,Access to source code,inconclusive,CHG-001 SEC-001,
+iso27001_2022,A.8.5,technological,Secure authentication,failed,ACC-001 ACC-003 ACC-004 ACC-005,
 iso27001_2022,A.8.6,technological,,not_covered,,
-iso27001_2022,A.8.7,technological,,not_covered,,
-iso27001_2022,A.8.8,technological,Managing technical vulnerabilities,failed,VUL-001,
-iso27001_2022,A.8.9,technological,,not_covered,,
-iso27001_2022,A.8.10,technological,,not_covered,,
-iso27001_2022,A.8.11,technological,,not_covered,,
-iso27001_2022,A.8.12,technological,,not_covered,,
-iso27001_2022,A.8.13,technological,,not_covered,,
-iso27001_2022,A.8.14,technological,,not_covered,,
-iso27001_2022,A.8.15,technological,,not_covered,,
-iso27001_2022,A.8.16,technological,,not_covered,,
-iso27001_2022,A.8.17,technological,,not_covered,,
-iso27001_2022,A.8.18,technological,,not_covered,,
-iso27001_2022,A.8.19,technological,,not_covered,,
-iso27001_2022,A.8.20,technological,,not_covered,,
-iso27001_2022,A.8.21,technological,,not_covered,,
-iso27001_2022,A.8.22,technological,,not_covered,,
-iso27001_2022,A.8.23,technological,,not_covered,,
-iso27001_2022,A.8.24,technological,Use of cryptography,verified,CRY-001,
+iso27001_2022,A.8.7,technological,Protection against malware,outside_repo,,Endpoint protection coverage and alert handling records.
+iso27001_2022,A.8.8,technological,Managing technical vulnerabilities,failed,VUL-001 VUL-002 VUL-003,
+iso27001_2022,A.8.9,technological,Configuration management,failed,INF-004 VUL-003,
+iso27001_2022,A.8.10,technological,Information deletion,failed,DAT-001 DAT-002,
+iso27001_2022,A.8.11,technological,Data masking,inconclusive,DAT-003 LOG-002,
+iso27001_2022,A.8.12,technological,Data leakage prevention,failed,SEC-003,
+iso27001_2022,A.8.13,technological,Information backup,failed,BCK-001 BCK-002,
+iso27001_2022,A.8.14,technological,Redundancy of processing facilities,failed,BCK-003,
+iso27001_2022,A.8.15,technological,Logging,failed,LOG-001 LOG-002 LOG-003 LOG-005,
+iso27001_2022,A.8.16,technological,Monitoring activities,failed,LOG-004,
+iso27001_2022,A.8.17,technological,Clock synchronization,outside_repo,,"The time source configuration of systems, or the cloud provider's statement where time is managed."
+iso27001_2022,A.8.18,technological,Use of privileged utility programs,outside_repo,,"The list of privileged utilities, who may use them, and usage logs."
+iso27001_2022,A.8.19,technological,Installation of software on operational systems,outside_repo,,The rules for installing software on production systems and records of who did.
+iso27001_2022,A.8.20,technological,Network security,inconclusive,CRY-002 INF-003,
+iso27001_2022,A.8.21,technological,Security of network services,outside_repo,,Service agreements and security features of the network services in use.
+iso27001_2022,A.8.22,technological,Segregation of networks,verified,INF-003,
+iso27001_2022,A.8.23,technological,Web filtering,outside_repo,,The web filtering configuration applied to staff devices or networks.
+iso27001_2022,A.8.24,technological,Use of cryptography,inconclusive,CRY-001 CRY-002 CRY-003 CRY-004 CRY-005 SEC-002,
 iso27001_2022,A.8.25,technological,Secure development life cycle,verified,SDL-001,
-iso27001_2022,A.8.26,technological,,not_covered,,
-iso27001_2022,A.8.27,technological,,not_covered,,
-iso27001_2022,A.8.28,technological,,not_covered,,
-iso27001_2022,A.8.29,technological,,not_covered,,
-iso27001_2022,A.8.30,technological,,not_covered,,
-iso27001_2022,A.8.31,technological,,not_covered,,
-iso27001_2022,A.8.32,technological,Change management,inconclusive,CHG-001 SDL-001,
-iso27001_2022,A.8.33,technological,,not_covered,,
-iso27001_2022,A.8.34,technological,,not_covered,,
+iso27001_2022,A.8.26,technological,Application security requirements,verified,SDL-004,
+iso27001_2022,A.8.27,technological,Secure architecture and engineering principles,outside_repo,,The documented engineering principles and design reviews that applied them.
+iso27001_2022,A.8.28,technological,Secure coding,failed,SDL-002 SDL-004 SDL-005,
+iso27001_2022,A.8.29,technological,Security testing in development and acceptance,failed,SDL-002,
+iso27001_2022,A.8.30,technological,Outsourced development,outside_repo,,Contracts and oversight records for development done by third parties.
+iso27001_2022,A.8.31,technological,"Separation of development, test and production",inconclusive,SDL-003,
+iso27001_2022,A.8.32,technological,Change management,inconclusive,CHG-001 CHG-002 CHG-003 SDL-001,
+iso27001_2022,A.8.33,technological,Test information,inconclusive,DAT-003,
+iso27001_2022,A.8.34,technological,Protecting systems during audit testing,outside_repo,,Agreements on the scope and timing of audit tests and the access granted for them.

@@ -1,0 +1,82 @@
+{
+  "id": "LOG-002",
+  "title": "Logs do not contain secrets or request credentials",
+  "domain": "logging-monitoring",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Log calls do not write passwords, tokens, authorization headers, or whole request bodies",
+    "The logger is configured to redact sensitive fields",
+    "Error handlers do not log raw request objects that carry credentials"
+  ],
+  "pass_criteria": "No log call in the application writes a credential or a whole request, body, or header set that can carry one; or the logger is configured with redaction that covers those fields. Read every log call that takes a request-derived value.",
+  "fail_criteria": "At least one log call writes a password, token, authorization header, or an entire request body or header object, with no redaction in between.",
+  "inconclusive_when": "Logging goes through a wrapper or middleware that is not in the repository, so what is written cannot be read.",
+  "applies_when": {
+    "any": [
+      "web_service"
+    ]
+  },
+  "when_not_applicable": "No web framework was detected in the dependency manifests, so there is no application code for this check to read.",
+  "collectors": [
+    {
+      "id": "logs_of_request_data",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "(logger|log|logging|console)\\.[A-Za-z]+\\(.*(req\\b|request|body|headers|password|token|authorization|secret|cookie)",
+      "max": 200
+    },
+    {
+      "id": "redaction",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go",
+        "**/package.json"
+      ],
+      "regex": "redact|mask|scrub|sanitize|censor|filter_parameters|SENSITIVE|pino-noir",
+      "max": 100
+    },
+    {
+      "id": "request_loggers",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "morgan|express-winston|pino-http|requestLogger|access_log|LoggingMiddleware",
+      "max": 60
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "C1.1"
+    ],
+    "iso27001_2022": [
+      "A.8.15",
+      "A.8.11"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "C1.1": "The criterion covers identifying and protecting confidential information; logs are a place where it leaks."
+    },
+    "iso27001_2022": {
+      "A.8.15": "Logging: logs are protected and do not expose sensitive information.",
+      "A.8.11": "Data masking: sensitive values are masked where they would otherwise be exposed."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks who can read logs and whether logs contain sensitive data, and may inspect a sample of log entries.",
+  "remediation_hint": "Log identifiers instead of request objects and configure the logger to redact credential fields."
+}

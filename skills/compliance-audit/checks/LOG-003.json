@@ -1,0 +1,70 @@
+{
+  "id": "LOG-003",
+  "title": "Cloud audit logging is enabled in infrastructure code",
+  "domain": "logging-monitoring",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "An account-level audit trail is defined (CloudTrail, cloud audit log configuration, activity log export)",
+    "Data stores and load balancers that support access logs have them enabled",
+    "The log destination is protected from deletion and public access"
+  ],
+  "pass_criteria": "The infrastructure code enables the cloud provider's audit trail for the account or project it manages and stores it in a protected destination.",
+  "fail_criteria": "The infrastructure code manages the account's baseline (it defines other account-level resources) and defines no audit trail, or defines one that is disabled.",
+  "inconclusive_when": "The tree manages only workload resources and no account-level ones, so the account's audit trail would be defined elsewhere and cannot be read here.",
+  "applies_when": {
+    "any": [
+      "terraform"
+    ]
+  },
+  "when_not_applicable": "The repository contains no Terraform, so this setting cannot be read from source. CloudFormation, Pulumi, and Kubernetes manifests are not covered by this check yet.",
+  "collectors": [
+    {
+      "id": "audit_trails",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "aws_cloudtrail|enable_logging|is_multi_region_trail|google_project_iam_audit_config|audit_log_config|azurerm_monitor_diagnostic_setting|azurerm_monitor_log_profile|aws_flow_log|aws_config_configuration_recorder|aws_guardduty"
+    },
+    {
+      "id": "access_logs",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "access_logs|logging\\s*\\{|aws_s3_bucket_logging|enabled_cloudwatch_logs_exports|log_config|pgaudit|log_statement"
+    },
+    {
+      "id": "account_level_resources",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "aws_iam_account|aws_organizations|aws_account|google_project\\b|azurerm_subscription|aws_iam_(user|group)\\b"
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC7.2"
+    ],
+    "iso27001_2022": [
+      "A.8.15"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC7.2": "The criterion covers monitoring infrastructure for anomalies; an audit trail is the record that monitoring reads."
+    },
+    "iso27001_2022": {
+      "A.8.15": "Logging: activity on infrastructure is recorded and the records are protected."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for the audit trail configuration of each cloud account and for evidence that the logs cannot be altered.",
+  "remediation_hint": "Define the account audit trail in infrastructure code with a protected log destination."
+}

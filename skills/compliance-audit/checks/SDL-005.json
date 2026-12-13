@@ -1,0 +1,77 @@
+{
+  "id": "SDL-005",
+  "title": "Database queries are parameterized",
+  "domain": "secure-development",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Queries pass values as parameters or go through an ORM or query builder",
+    "No query string is built by concatenating or interpolating request data",
+    "Dynamic identifiers (table or column names, sort order) come from an allow-list"
+  ],
+  "pass_criteria": "Every database query in the application passes values as bound parameters or through an ORM or query builder, and no query text is assembled from variables that can carry client input. Read every call site, not a sample.",
+  "fail_criteria": "At least one query is built by string concatenation, template interpolation, or formatting with a value that can come from a request.",
+  "inconclusive_when": "Queries are built by a helper or generated code that is not in the repository.",
+  "applies_when": {
+    "any": [
+      "node",
+      "python",
+      "go"
+    ]
+  },
+  "when_not_applicable": "No supported application stack (Node.js, Python, Go) was detected.",
+  "collectors": [
+    {
+      "id": "query_calls",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "\\.(query|execute|exec|raw|queryRow|QueryRow|QueryContext|ExecContext)\\(|\\$queryRaw|text\\(|cursor\\.",
+      "max": 250
+    },
+    {
+      "id": "string_built_sql",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "(SELECT|INSERT|UPDATE|DELETE)\\b.*(\\$\\{|\\\" ?\\+|' ?\\+|%s|\\.format\\(|f\\\"|f'|fmt\\.Sprintf)",
+      "max": 100
+    },
+    {
+      "id": "orm",
+      "type": "grep",
+      "globs": [
+        "**/package.json",
+        "**/requirements*.txt",
+        "**/pyproject.toml",
+        "**/go.mod"
+      ],
+      "regex": "prisma|sequelize|typeorm|drizzle|knex|mongoose|sqlalchemy|django|peewee|gorm|sqlx|sqlc|ent\\b"
+    }
+  ],
+  "mappings": {
+    "soc2": [],
+    "iso27001_2022": [
+      "A.8.28"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {},
+    "iso27001_2022": {
+      "A.8.28": "Secure coding: queries are built in a way that prevents injection."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for the secure coding standard and for evidence that injection is tested for, such as a penetration test report.",
+  "remediation_hint": "Pass every value as a bound parameter and take dynamic identifiers from an allow-list."
+}

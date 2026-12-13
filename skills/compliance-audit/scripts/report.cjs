@@ -9,6 +9,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const util = require('./lib/util.cjs');
 
+/** @typedef {import('./lib/types').ControlRow} ControlRow */
+/** @typedef {import('./lib/types').Evidence} Evidence */
+/** @typedef {import('./lib/types').Finding} Finding */
+/** @typedef {import('./lib/types').Report} Report */
+/** @typedef {import('./lib/types').ReportRepository} ReportRepository */
+/** @typedef {import('./lib/types').SnippetEvidence} SnippetEvidence */
+
 const VERDICT_LABEL = {
   verified: 'Verified',
   failed: 'Failed',
@@ -16,18 +23,34 @@ const VERDICT_LABEL = {
   outside_repo: 'Outside the repository',
   not_covered: 'No check yet',
 };
+/** @type {Record<string, string>} */
 const SHORT_NAME = { soc2: 'SOC 2', iso27001_2022: 'ISO 27001' };
 const VERDICT_ORDER = ['failed', 'inconclusive', 'verified'];
+/** @type {Record<string, string>} */
 const LANG = { js: 'js', cjs: 'js', mjs: 'js', ts: 'ts', tsx: 'tsx', py: 'python', go: 'go', tf: 'hcl', yml: 'yaml', yaml: 'yaml', json: 'json', sh: 'bash' };
 
+/**
+ * @param {number} part
+ * @param {number} whole
+ * @returns {string}
+ */
 function pct(part, whole) {
   return whole === 0 ? '0%' : `${Math.round((part / whole) * 100)}%`;
 }
 
+/**
+ * @param {unknown} text
+ * @returns {string}
+ */
 function cell(text) {
   return String(text ?? '').replace(/\|/g, '\\|').replace(/\n+/g, ' ');
 }
 
+/**
+ * @param {SnippetEvidence} ev
+ * @param {ReportRepository} repository
+ * @returns {string}
+ */
 function evidenceRef(ev, repository) {
   const range = ev.start_line === ev.end_line ? `${ev.start_line}` : `${ev.start_line}-${ev.end_line}`;
   const label = `${ev.path}:${range}`;
@@ -40,7 +63,13 @@ function evidenceRef(ev, repository) {
   return `\`${label}\``;
 }
 
+/**
+ * @param {Evidence[]} list
+ * @param {ReportRepository} repository
+ * @returns {string[]}
+ */
 function renderEvidence(list, repository) {
+  /** @type {string[]} */
   const out = [];
   list.forEach((ev, i) => {
     if (ev.kind === 'absence') {
@@ -53,7 +82,8 @@ function renderEvidence(list, repository) {
       );
       return;
     }
-    const ext = ev.path.split('.').pop();
+    // split() returns at least one element, so pop() returns a string.
+    const ext = /** @type {string} */ (ev.path.split('.').pop());
     const origin = ev.source === 'collected' ? ' · collected from the GitHub API during this run' : '';
     out.push(
       `${i + 1}. ${evidenceRef(ev, repository)} · sha256 \`${ev.snippet_sha256.slice(0, 12)}\`${origin}`,
@@ -67,6 +97,11 @@ function renderEvidence(list, repository) {
   return out;
 }
 
+/**
+ * @param {Finding} finding
+ * @param {Report['scope']} scope
+ * @returns {string}
+ */
 function controlList(finding, scope) {
   return Object.entries(finding.mappings)
     .filter(([, ids]) => ids.length > 0)
@@ -74,13 +109,18 @@ function controlList(finding, scope) {
     .join(' · ');
 }
 
+/**
+ * @param {Report} report
+ * @returns {string}
+ */
 function renderMarkdown(report) {
   const { run, scope, findings, controls } = report;
   const repo = run.repository;
+  /** @type {string[]} */
   const md = [];
-  const push = (...lines) => md.push(...lines);
-  const anchor = (id) => id.toLowerCase();
-  const link = (id) => `[${id}](#${anchor(id)})`;
+  const push = (/** @type {string[]} */ ...lines) => md.push(...lines);
+  const anchor = (/** @type {string} */ id) => id.toLowerCase();
+  const link = (/** @type {string} */ id) => `[${id}](#${anchor(id)})`;
 
   push(`# Compliance readiness report: ${repo.name}`, '');
   push(
@@ -231,12 +271,21 @@ function renderMarkdown(report) {
   return `${md.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
 }
 
+/**
+ * @param {unknown} value
+ * @returns {string}
+ */
 function csvField(value) {
   const text = String(value ?? '');
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
+/**
+ * @param {Report} report
+ * @returns {string}
+ */
 function renderCsv(report) {
+  /** @type {Array<Array<string | null>>} */
   const rows = [['framework', 'control', 'category', 'topic', 'status', 'checks', 'evidence_an_auditor_would_ask_for']];
   for (const [fw, controls] of Object.entries(report.controls)) {
     for (const c of controls) rows.push([fw, c.id, c.category, c.topic, c.status, c.checks.join(' '), c.evidence_requested]);
@@ -244,6 +293,9 @@ function renderCsv(report) {
   return `${rows.map((r) => r.map(csvField).join(',')).join('\n')}\n`;
 }
 
+/**
+ * @param {Report} report
+ */
 function renderSarif(report) {
   const failed = report.findings.filter((f) => f.verdict === 'failed');
   const prefix = report.run.repository.git_prefix || '';
@@ -270,7 +322,7 @@ function renderSarif(report) {
           level: 'warning',
           message: { text: `${f.title}: ${f.rationale}` },
           locations: f.evidence
-            .filter((ev) => ev.kind === 'snippet' && ev.source === 'repo')
+            .filter(/** @type {(ev: Evidence) => ev is SnippetEvidence} */ ((ev) => ev.kind === 'snippet' && ev.source === 'repo'))
             .map((ev) => ({
               physicalLocation: {
                 artifactLocation: { uri: `${prefix}${ev.path}` },
@@ -283,6 +335,11 @@ function renderSarif(report) {
   };
 }
 
+/**
+ * @param {Report} report
+ * @param {string} runDir
+ * @returns {string[]} the names of the files written
+ */
 function writeReports(report, runDir) {
   fs.writeFileSync(path.join(runDir, 'REPORT.md'), renderMarkdown(report));
   fs.writeFileSync(path.join(runDir, 'coverage.csv'), renderCsv(report));
@@ -294,11 +351,13 @@ if (require.main === module) {
   try {
     const args = util.parseArgs(process.argv.slice(2), { run: 'string' });
     if (!args.run) util.fail('--run <run-dir> is required');
-    const runDir = path.resolve(args.run);
-    const written = writeReports(util.readJson(path.join(runDir, 'findings.json')), runDir);
+    // util.fail exits, but TypeScript does not narrow after a call made through `util.`.
+    const runDir = path.resolve(/** @type {string} */ (args.run));
+    // Not validated here: report.cjs renders a findings.json that merge.cjs wrote.
+    const written = writeReports(/** @type {Report} */ (util.readJson(path.join(runDir, 'findings.json'))), runDir);
     process.stdout.write(`${written.map((f) => path.join(runDir, f)).join('\n')}\n`);
   } catch (err) {
-    util.fail(err.message);
+    util.fail(/** @type {Error} */ (err).message);
   }
 }
 

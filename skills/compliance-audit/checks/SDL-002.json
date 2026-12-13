@@ -1,0 +1,88 @@
+{
+  "id": "SDL-002",
+  "title": "Static security analysis runs in CI",
+  "domain": "secure-development",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "A CI job runs a static analysis tool with security rules (CodeQL, Semgrep, gosec, Bandit, a security lint plugin, SonarQube)",
+    "The job runs for changes proposed to the default branch",
+    "The job can fail, or its results are uploaded where they are reviewed (code scanning)"
+  ],
+  "pass_criteria": "A CI workflow triggered for changes proposed to the default branch runs a static analysis tool that has security rules, over the languages the repository uses, and the step either fails the job on findings or uploads its results to a code scanning service.",
+  "fail_criteria": "No CI job runs a static security analysis tool, or the only such step is disabled, or cannot fail and uploads nothing.",
+  "inconclusive_when": "Static analysis is referred to but configured outside the tree (for example GitHub default CodeQL setup, or an organization-level scanner), so the tree alone does not show it.",
+  "applies_when": {
+    "any": [
+      "node",
+      "python",
+      "go"
+    ]
+  },
+  "when_not_applicable": "No supported application stack (Node.js, Python, Go) was detected, so there is no code for a static analyser to read.",
+  "collectors": [
+    {
+      "id": "sast_in_ci",
+      "type": "grep",
+      "globs": [
+        ".github/workflows/*.{yml,yaml}",
+        ".gitlab-ci.yml",
+        ".circleci/config.yml",
+        "Jenkinsfile",
+        "azure-pipelines.yml",
+        "bitbucket-pipelines.yml"
+      ],
+      "regex": "codeql|semgrep|gosec|bandit|sonar|snyk code|eslint-plugin-security|brakeman|staticcheck|upload-sarif|continue-on-error|\\|\\| true"
+    },
+    {
+      "id": "sast_config",
+      "type": "files",
+      "globs": [
+        ".semgrep.yml",
+        ".semgrep/**",
+        ".github/codeql/**",
+        "sonar-project.properties",
+        ".bandit",
+        "bandit.yml",
+        ".gosec.json"
+      ]
+    },
+    {
+      "id": "lint_security_plugins",
+      "type": "grep",
+      "globs": [
+        "**/.eslintrc*",
+        "**/eslint.config.*",
+        "**/package.json",
+        "**/pyproject.toml",
+        "**/.golangci.{yml,yaml}"
+      ],
+      "regex": "eslint-plugin-security|plugin:security|bandit|gosec|\\\"S\\\"|flake8-bandit"
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC8.1"
+    ],
+    "iso27001_2022": [
+      "A.8.29",
+      "A.8.28"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC8.1": "The criterion covers testing changes before they are implemented; static security analysis is a test applied to every proposed change."
+    },
+    "iso27001_2022": {
+      "A.8.29": "Security testing in development and acceptance: security testing is part of the development process.",
+      "A.8.28": "Secure coding: automated analysis enforces secure coding rules."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks which security testing is part of the development process and for the results on a sample of changes.",
+  "remediation_hint": "Add a static analysis job with security rules to the pull request workflow and let it fail or upload its results."
+}

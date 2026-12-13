@@ -1,0 +1,64 @@
+{
+  "id": "INF-002",
+  "title": "Object storage is not publicly accessible",
+  "domain": "infrastructure",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Buckets have a public access block or uniform access with public access prevention",
+    "No bucket policy or ACL grants access to everyone",
+    "Buckets meant to be public (static sites) are evidently so and hold no application data"
+  ],
+  "pass_criteria": "Every storage bucket declared in the infrastructure code that holds application data blocks public access explicitly, and no policy or ACL in the tree grants access to all principals.",
+  "fail_criteria": "A bucket that holds application data has a public ACL, a policy that allows a wildcard principal without a narrowing condition, or a public access block with a setting turned off.",
+  "inconclusive_when": "The tree declares no buckets, or a bucket has no explicit setting and the provider or account default decides.",
+  "applies_when": {
+    "any": [
+      "terraform"
+    ]
+  },
+  "when_not_applicable": "The repository contains no Terraform, so this setting cannot be read from source. CloudFormation, Pulumi, and Kubernetes manifests are not covered by this check yet.",
+  "collectors": [
+    {
+      "id": "buckets",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "resource\\s+\\\"(aws_s3_bucket|google_storage_bucket|azurerm_storage_account|azurerm_storage_container)\\\""
+    },
+    {
+      "id": "public_settings",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "aws_s3_bucket_public_access_block|block_public_(acls|policy)|ignore_public_acls|restrict_public_buckets|acl\\s*=|public-read|allUsers|allAuthenticatedUsers|public_access_prevention|uniform_bucket_level_access|allow_blob_public_access|container_access_type|Principal.*\\\"\\*\\\""
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC6.1",
+      "CC6.6"
+    ],
+    "iso27001_2022": [
+      "A.8.3"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.1": "The criterion covers restricting logical access to protected information assets.",
+      "CC6.6": "The criterion covers protection against threats from outside the system boundary."
+    },
+    "iso27001_2022": {
+      "A.8.3": "Information access restriction: stored information is not available to unauthorized parties."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for the access settings of each storage bucket, as configuration or as output of a cloud posture tool.",
+  "remediation_hint": "Block public access on every bucket that holds application data."
+}

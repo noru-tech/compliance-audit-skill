@@ -1,0 +1,75 @@
+{
+  "id": "ACC-005",
+  "title": "Authentication endpoints are protected against brute force",
+  "domain": "access-control",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Login, token, password reset and similar endpoints are rate limited or lock out after repeated failures",
+    "The limit is applied to those endpoints specifically or globally",
+    "Alternatively the control is configured in infrastructure code (WAF rate rule, gateway throttling)"
+  ],
+  "pass_criteria": "The tree shows a rate limit, lockout, or throttling rule that covers every endpoint where a credential is guessed (login, token issue, password reset, one-time code check), in application code or in infrastructure code.",
+  "fail_criteria": "The application has such endpoints and neither the code nor the infrastructure code in the tree limits repeated attempts against them.",
+  "inconclusive_when": "The application has no endpoint where a credential is guessed (it only verifies tokens issued elsewhere), or the tree refers to a gateway, WAF, or identity provider whose configuration is not in the repository.",
+  "applies_when": {
+    "any": [
+      "web_service"
+    ]
+  },
+  "when_not_applicable": "No web framework was detected in the dependency manifests, so there is no application code for this check to read.",
+  "collectors": [
+    {
+      "id": "credential_endpoints",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "login|signin|sign-in|/token|/auth|password.?reset|forgot|otp|verify.?code|mfa",
+      "max": 150
+    },
+    {
+      "id": "rate_limits",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go",
+        "**/package.json",
+        "**/requirements*.txt",
+        "**/pyproject.toml",
+        "**/go.mod",
+        "**/*.tf"
+      ],
+      "regex": "rate.?limit|ratelimit|throttle|slowapi|express-rate-limit|express-slow-down|limiter|lockout|max.?attempts|failed.?attempts|aws_wafv2|rate_based_statement|throttling_(rate|burst)_limit",
+      "max": 150
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC6.1",
+      "CC6.6"
+    ],
+    "iso27001_2022": [
+      "A.8.5"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.1": "The criterion covers logical access security measures that protect authentication from attack.",
+      "CC6.6": "The criterion covers protection against threats from sources outside the system boundary."
+    },
+    "iso27001_2022": {
+      "A.8.5": "Secure authentication: the log-on procedure protects against repeated guessing."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for lockout or throttling settings and may test repeated failed logins.",
+  "remediation_hint": "Rate limit or lock out repeated attempts on every endpoint where a credential is guessed."
+}

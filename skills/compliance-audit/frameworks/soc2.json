@@ -104,7 +104,17 @@
   "topics": {
     "CC6.1": "Logical access to systems and data",
     "CC7.1": "Detecting vulnerabilities and configuration changes",
-    "CC8.1": "Authorizing, testing and approving changes"
+    "CC8.1": "Authorizing, testing and approving changes",
+    "CC6.3": "Role-based access and least privilege",
+    "CC6.6": "Protection against threats from outside the system boundary",
+    "CC6.7": "Protecting information in transmission and movement",
+    "CC7.2": "Monitoring for anomalies and security events",
+    "A1.2": "Backup, recovery infrastructure and environmental protections",
+    "C1.1": "Identifying and protecting confidential information",
+    "C1.2": "Disposing of confidential information",
+    "PI1.2": "Controls over system inputs",
+    "P4.2": "Retention of personal information",
+    "P4.3": "Disposal of personal information"
   },
   "outside_repo": {
     "CC1.1": {
@@ -162,6 +172,122 @@
     "CC4.2": {
       "topic": "Reporting control deficiencies",
       "evidence": "Tracked deficiencies with owners and remediation dates, and evidence that management reviewed them."
+    },
+    "CC5.1": {
+      "topic": "Selecting control activities",
+      "evidence": "The control matrix that links risks to the controls chosen to mitigate them."
+    },
+    "CC5.2": {
+      "topic": "General controls over technology",
+      "evidence": "The description of technology general controls (access, change, operations) and who owns each."
+    },
+    "CC5.3": {
+      "topic": "Policies and procedures",
+      "evidence": "Approved policies and procedures, their review history, and staff acknowledgements."
+    },
+    "CC6.2": {
+      "topic": "Registering and authorizing users",
+      "evidence": "Access request and approval records for a sample of new users, and the joiner process."
+    },
+    "CC6.4": {
+      "topic": "Physical access",
+      "evidence": "Physical access lists and logs for offices and data centres, or the provider's assurance report."
+    },
+    "CC6.5": {
+      "topic": "Disposal of physical assets",
+      "evidence": "Device and media disposal records, including wipe or destruction certificates."
+    },
+    "CC6.8": {
+      "topic": "Unauthorized and malicious software",
+      "evidence": "Endpoint protection coverage reports and the rules for who may install software on production systems."
+    },
+    "CC7.3": {
+      "topic": "Evaluating security events",
+      "evidence": "Triage records showing how events were assessed and which became incidents."
+    },
+    "CC7.4": {
+      "topic": "Incident response",
+      "evidence": "The incident response plan and the records of incidents handled in the period."
+    },
+    "CC7.5": {
+      "topic": "Recovery from incidents",
+      "evidence": "Post-incident reviews and evidence that recovery actions and improvements were completed."
+    },
+    "CC9.1": {
+      "topic": "Mitigating business disruption risk",
+      "evidence": "Business continuity plan, risk treatment for disruption scenarios, and insurance where relevant."
+    },
+    "CC9.2": {
+      "topic": "Vendor and partner risk",
+      "evidence": "Vendor inventory, due diligence and review records, and security terms in contracts."
+    },
+    "A1.3": {
+      "topic": "Testing recovery plans",
+      "evidence": "Results of restore tests and disaster recovery exercises, with dates and outcomes."
+    },
+    "PI1.1": {
+      "topic": "Information about processing objectives",
+      "evidence": "Published specifications of what the system processes and delivers, such as product documentation and service descriptions."
+    },
+    "P1.1": {
+      "topic": "Privacy notice",
+      "evidence": "The privacy notice, its change history, and how it is presented to data subjects."
+    },
+    "P2.1": {
+      "topic": "Choice and consent",
+      "evidence": "Records of consent and of the choices offered to data subjects."
+    },
+    "P3.1": {
+      "topic": "Collection limited to stated purposes",
+      "evidence": "A data inventory that links each personal data element to a purpose."
+    },
+    "P3.2": {
+      "topic": "Explicit consent for sensitive information",
+      "evidence": "Consent records for the categories that require explicit consent."
+    },
+    "P4.1": {
+      "topic": "Use limited to stated purposes",
+      "evidence": "Records of processing activities and reviews of new uses of personal data."
+    },
+    "P5.2": {
+      "topic": "Correction of personal information",
+      "evidence": "A sample of handled correction requests."
+    },
+    "P6.1": {
+      "topic": "Disclosure to third parties with consent",
+      "evidence": "Records of disclosures and the consent that covers each."
+    },
+    "P6.2": {
+      "topic": "Record of authorized disclosures",
+      "evidence": "The disclosure register."
+    },
+    "P6.3": {
+      "topic": "Record of unauthorized disclosures",
+      "evidence": "The breach and incident register."
+    },
+    "P6.4": {
+      "topic": "Privacy commitments from vendors",
+      "evidence": "Data processing agreements and vendor privacy assessments."
+    },
+    "P6.5": {
+      "topic": "Vendor breach notification commitments",
+      "evidence": "Contract clauses that require vendors to notify of breaches, and notifications received."
+    },
+    "P6.6": {
+      "topic": "Breach notification to data subjects and regulators",
+      "evidence": "The breach notification procedure and notifications sent."
+    },
+    "P6.7": {
+      "topic": "Accounting of disclosures to data subjects",
+      "evidence": "A sample of handled requests for an account of data held and disclosed."
+    },
+    "P7.1": {
+      "topic": "Quality of personal information",
+      "evidence": "Procedures for keeping personal data accurate and complete."
+    },
+    "P8.1": {
+      "topic": "Inquiries, complaints and disputes",
+      "evidence": "The complaint handling process and a log of privacy inquiries with their resolution."
     }
   },
   "verification": {
@@ -169,5 +295,6 @@
     "identifiers": "Confirmed. All 61 criterion identifiers match two independently maintained public outlines of the 2017 Trust Services Criteria: the intuitem/ciso-assistant-community library soc2-2017.yaml (version 1) and the GRCEngClub/claude-grc-engineering framework files.",
     "topics_and_notes": "Confirmed against the criteria wording carried in the ciso-assistant library, including the points of focus. Not yet compared with the document as published by the AICPA.",
     "mappings_basis": "criteria_text"
-  }
+  },
+  "not_yet_covered_note": "A1.1, P5.1, PI1.3, PI1.4 and PI1.5 can be shown in part from code and have no check yet."
 }

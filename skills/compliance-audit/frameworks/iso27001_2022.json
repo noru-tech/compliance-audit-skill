@@ -48,7 +48,24 @@
     "A.8.8": "Managing technical vulnerabilities",
     "A.8.24": "Use of cryptography",
     "A.8.25": "Secure development life cycle",
-    "A.8.32": "Change management"
+    "A.8.32": "Change management",
+    "A.5.17": "Authentication information",
+    "A.8.2": "Privileged access rights",
+    "A.8.9": "Configuration management",
+    "A.8.10": "Information deletion",
+    "A.8.11": "Data masking",
+    "A.8.12": "Data leakage prevention",
+    "A.8.13": "Information backup",
+    "A.8.14": "Redundancy of processing facilities",
+    "A.8.15": "Logging",
+    "A.8.16": "Monitoring activities",
+    "A.8.20": "Network security",
+    "A.8.22": "Segregation of networks",
+    "A.8.26": "Application security requirements",
+    "A.8.28": "Secure coding",
+    "A.8.29": "Security testing in development and acceptance",
+    "A.8.31": "Separation of development, test and production",
+    "A.8.33": "Test information"
   },
   "outside_repo": {
     "A.6.1": {
@@ -138,6 +155,190 @@
     "A.7.14": {
       "topic": "Secure disposal or re-use of equipment",
       "evidence": "Disposal and wipe records or certificates for retired devices."
+    },
+    "A.5.1": {
+      "topic": "Information security policies",
+      "evidence": "The approved policy set, its review dates, and how it is communicated."
+    },
+    "A.5.2": {
+      "topic": "Security roles and responsibilities",
+      "evidence": "Documented roles and the people assigned to them."
+    },
+    "A.5.3": {
+      "topic": "Segregation of duties",
+      "evidence": "The analysis of conflicting duties and how they are separated or compensated."
+    },
+    "A.5.4": {
+      "topic": "Management responsibilities",
+      "evidence": "Evidence that management requires staff to follow the security policies, such as objectives and communications."
+    },
+    "A.5.5": {
+      "topic": "Contact with authorities",
+      "evidence": "The list of authorities to contact and who is responsible for doing so."
+    },
+    "A.5.6": {
+      "topic": "Contact with special interest groups",
+      "evidence": "Memberships and subscriptions to security forums and advisories."
+    },
+    "A.5.7": {
+      "topic": "Threat intelligence",
+      "evidence": "Threat intelligence sources and records of how the information was used."
+    },
+    "A.5.8": {
+      "topic": "Security in project management",
+      "evidence": "Project templates or records that show security requirements and risk were considered."
+    },
+    "A.5.9": {
+      "topic": "Inventory of information and assets",
+      "evidence": "The asset inventory with owners."
+    },
+    "A.5.10": {
+      "topic": "Acceptable use",
+      "evidence": "The acceptable use policy and staff acknowledgements."
+    },
+    "A.5.11": {
+      "topic": "Return of assets",
+      "evidence": "Offboarding records showing that assets were returned."
+    },
+    "A.5.12": {
+      "topic": "Classification of information",
+      "evidence": "The classification scheme and examples of classified information."
+    },
+    "A.5.13": {
+      "topic": "Labelling of information",
+      "evidence": "The labelling procedure and examples of labelled documents or data."
+    },
+    "A.5.14": {
+      "topic": "Information transfer",
+      "evidence": "Transfer rules and agreements, and the approved transfer channels."
+    },
+    "A.5.15": {
+      "topic": "Access control rules",
+      "evidence": "The access control policy and the rules derived from it."
+    },
+    "A.5.16": {
+      "topic": "Identity management",
+      "evidence": "Joiner, mover and leaver records, and the identity provider's user list."
+    },
+    "A.5.18": {
+      "topic": "Access rights",
+      "evidence": "Access provisioning records and periodic access review results."
+    },
+    "A.5.19": {
+      "topic": "Security in supplier relationships",
+      "evidence": "The supplier security policy and supplier risk assessments."
+    },
+    "A.5.20": {
+      "topic": "Security in supplier agreements",
+      "evidence": "Contracts with security and data protection clauses for a sample of suppliers."
+    },
+    "A.5.21": {
+      "topic": "Security in the ICT supply chain",
+      "evidence": "Requirements passed down the supply chain and how critical components are assessed."
+    },
+    "A.5.22": {
+      "topic": "Monitoring and review of supplier services",
+      "evidence": "Supplier review records, including assurance reports received."
+    },
+    "A.5.23": {
+      "topic": "Security for use of cloud services",
+      "evidence": "The cloud service policy, the shared responsibility analysis, and provider assurance reports."
+    },
+    "A.5.24": {
+      "topic": "Incident management planning",
+      "evidence": "The incident response plan, roles, and contact lists."
+    },
+    "A.5.25": {
+      "topic": "Assessment of security events",
+      "evidence": "Triage criteria and records of how events were classified."
+    },
+    "A.5.26": {
+      "topic": "Response to incidents",
+      "evidence": "Incident records with timeline and actions."
+    },
+    "A.5.27": {
+      "topic": "Learning from incidents",
+      "evidence": "Post-incident reviews and the improvements that followed."
+    },
+    "A.5.28": {
+      "topic": "Collection of evidence",
+      "evidence": "The procedure for preserving evidence, and examples of its use."
+    },
+    "A.5.29": {
+      "topic": "Security during disruption",
+      "evidence": "Continuity plans that state how security is maintained during a disruption."
+    },
+    "A.5.30": {
+      "topic": "ICT readiness for business continuity",
+      "evidence": "Recovery objectives, continuity plans, and the results of continuity tests."
+    },
+    "A.5.31": {
+      "topic": "Legal, regulatory and contractual requirements",
+      "evidence": "The register of applicable requirements and how each is met."
+    },
+    "A.5.32": {
+      "topic": "Intellectual property rights",
+      "evidence": "Licence inventory and the procedure for use of third-party software and content."
+    },
+    "A.5.33": {
+      "topic": "Protection of records",
+      "evidence": "The records retention schedule and how records are protected."
+    },
+    "A.5.34": {
+      "topic": "Privacy and protection of personal data",
+      "evidence": "The privacy programme: records of processing, impact assessments, and data subject request handling."
+    },
+    "A.5.35": {
+      "topic": "Independent review of information security",
+      "evidence": "Internal audit or external review reports."
+    },
+    "A.5.36": {
+      "topic": "Compliance with policies and standards",
+      "evidence": "Results of compliance checks and the follow-up of deviations."
+    },
+    "A.5.37": {
+      "topic": "Documented operating procedures",
+      "evidence": "Runbooks and operating procedures for the systems in scope."
+    },
+    "A.8.1": {
+      "topic": "User endpoint devices",
+      "evidence": "Device management reports showing encryption, screen lock and patch status of staff devices."
+    },
+    "A.8.7": {
+      "topic": "Protection against malware",
+      "evidence": "Endpoint protection coverage and alert handling records."
+    },
+    "A.8.17": {
+      "topic": "Clock synchronization",
+      "evidence": "The time source configuration of systems, or the cloud provider's statement where time is managed."
+    },
+    "A.8.18": {
+      "topic": "Use of privileged utility programs",
+      "evidence": "The list of privileged utilities, who may use them, and usage logs."
+    },
+    "A.8.19": {
+      "topic": "Installation of software on operational systems",
+      "evidence": "The rules for installing software on production systems and records of who did."
+    },
+    "A.8.21": {
+      "topic": "Security of network services",
+      "evidence": "Service agreements and security features of the network services in use."
+    },
+    "A.8.23": {
+      "topic": "Web filtering",
+      "evidence": "The web filtering configuration applied to staff devices or networks."
+    },
+    "A.8.27": {
+      "topic": "Secure architecture and engineering principles",
+      "evidence": "The documented engineering principles and design reviews that applied them."
+    },
+    "A.8.30": {
+      "topic": "Outsourced development",
+      "evidence": "Contracts and oversight records for development done by third parties."
+    },
+    "A.8.34": {
+      "topic": "Protecting systems during audit testing",
+      "evidence": "Agreements on the scope and timing of audit tests and the access granted for them."
     }
   },
   "verification": {
@@ -145,5 +346,6 @@
     "identifiers": "Confirmed. All 93 Annex A control identifiers and the 37/8/14/34 split match the intuitem/ciso-assistant-community library iso27001-2022.yaml (version 21), and every identifier used in GRCEngClub/claude-grc-engineering exists in this list.",
     "topics_and_notes": "Confirmed against the control titles in those outlines. The normative control text is sold by ISO and has not been read for this verification.",
     "mappings_basis": "control_titles"
-  }
+  },
+  "not_yet_covered_note": "A.8.6 (capacity management) can be shown in part from infrastructure code and has no check yet."
 }

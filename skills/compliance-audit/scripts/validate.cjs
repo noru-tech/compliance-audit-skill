@@ -15,8 +15,18 @@ const util = require('./lib/util.cjs');
 const { validate } = require('./lib/schema.cjs');
 const { recheckStored } = require('./lib/evidence.cjs');
 
+/** @typedef {import('./lib/types').JsonSchema} JsonSchema */
+/** @typedef {import('./lib/types').Report} Report */
+/** @typedef {import('./lib/types').TreeContext} TreeContext */
+
+/**
+ * @param {Report} report a parsed findings.json; nothing below the schema check
+ *   runs unless it has the shape of a Report
+ * @param {TreeContext} ctx
+ * @returns {string[]}
+ */
 function validateFindings(report, ctx) {
-  const schema = util.readJson(path.join(util.SKILL_DIR, 'report-schema.json'));
+  const schema = /** @type {JsonSchema} */ (util.readJson(path.join(util.SKILL_DIR, 'report-schema.json')));
   const problems = validate(schema, report).map((e) => `schema: ${e}`);
   if (problems.length > 0) return problems;
   for (const f of report.findings) {
@@ -27,6 +37,14 @@ function validateFindings(report, ctx) {
       problems.push(`${f.check_id}: ${f.verdict} without an upheld verification`);
     }
     for (const ev of [...f.evidence, ...f.verifier_evidence]) {
+      const shaped =
+        ev.kind === 'absence'
+          ? Array.isArray(ev.globs)
+          : typeof ev.path === 'string' && Number.isInteger(ev.start_line) && Number.isInteger(ev.end_line) && typeof ev.snippet === 'string' && typeof ev.snippet_sha256 === 'string';
+      if (!shaped) {
+        problems.push(`${f.check_id}: a citation is missing required fields`);
+        continue;
+      }
       const error = recheckStored(ev, ctx);
       if (error) problems.push(`${f.check_id}: ${error}`);
     }
@@ -38,9 +56,10 @@ if (require.main === module) {
   try {
     const args = util.parseArgs(process.argv.slice(2), { findings: 'string', repo: 'string', run: 'string' });
     if (!args.findings || !args.repo) util.fail('--findings <file> and --repo <dir> are required');
-    const file = path.resolve(args.findings);
-    const repo = path.resolve(args.repo);
-    const report = util.readJson(file);
+    // util.fail exits, but TypeScript does not narrow after a call made through `util.`.
+    const file = path.resolve(/** @type {string} */ (args.findings));
+    const repo = path.resolve(/** @type {string} */ (args.repo));
+    const report = /** @type {Report} */ (util.readJson(file));
     const ctx = { repo, runDir: path.resolve(args.run || path.dirname(file)), files: util.listFiles(repo) };
     const problems = validateFindings(report, ctx);
     const head = util.gitInfo(repo).commit;
@@ -53,7 +72,7 @@ if (require.main === module) {
     }
     process.stdout.write(`valid: ${report.findings.length} finding(s), every citation matches ${repo}\n`);
   } catch (err) {
-    util.fail(err.message);
+    util.fail(/** @type {Error} */ (err).message);
   }
 }
 

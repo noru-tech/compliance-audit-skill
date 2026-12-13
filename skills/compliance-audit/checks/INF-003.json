@@ -1,0 +1,75 @@
+{
+  "id": "INF-003",
+  "title": "Network access to data stores and administration ports is restricted",
+  "domain": "infrastructure",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Databases and caches are not publicly accessible",
+    "Security groups and firewall rules do not open administration or database ports to 0.0.0.0/0",
+    "Data stores sit in private subnets"
+  ],
+  "pass_criteria": "Every database and cache declared in the infrastructure code has public access disabled, and no security group or firewall rule in the tree opens SSH, RDP, or a database port to the whole internet.",
+  "fail_criteria": "A database or cache is declared publicly accessible, or a rule allows 0.0.0.0/0 or ::/0 to SSH, RDP, or a database port.",
+  "inconclusive_when": "A data store does not state its public access setting and the network it sits in (subnets, security groups) is defined outside the tree, so reachability cannot be settled.",
+  "applies_when": {
+    "any": [
+      "terraform"
+    ]
+  },
+  "when_not_applicable": "The repository contains no Terraform, so this setting cannot be read from source. CloudFormation, Pulumi, and Kubernetes manifests are not covered by this check yet.",
+  "collectors": [
+    {
+      "id": "public_flags",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "publicly_accessible|public_network_access_enabled|ipv4_enabled|authorized_networks|assign_public_ip|associate_public_ip_address"
+    },
+    {
+      "id": "open_rules",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "0\\.0\\.0\\.0/0|::/0|source_ranges|cidr_blocks|ingress|from_port|to_port|ports\\s*=",
+      "max": 150
+    },
+    {
+      "id": "network_placement",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "db_subnet_group|subnet_ids?|vpc_security_group_ids|security_groups|private_network|aws_security_group\\b|google_compute_firewall|azurerm_network_security"
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC6.6",
+      "CC6.1"
+    ],
+    "iso27001_2022": [
+      "A.8.20",
+      "A.8.22"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.6": "The criterion covers logical access security measures against threats from outside the system boundary.",
+      "CC6.1": "The criterion's points of focus include network segmentation and managing points of access."
+    },
+    "iso27001_2022": {
+      "A.8.20": "Networks security: networks are controlled to protect the systems on them.",
+      "A.8.22": "Segregation of networks: data stores are separated from public networks."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for a network diagram and the firewall rules for production data stores.",
+  "remediation_hint": "Disable public access on data stores and limit administration and database ports to named private ranges."
+}

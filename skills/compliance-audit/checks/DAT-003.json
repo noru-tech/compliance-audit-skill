@@ -1,0 +1,75 @@
+{
+  "id": "DAT-003",
+  "title": "Non-production environments do not use production data",
+  "domain": "data-lifecycle",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Seed data and fixtures are synthetic",
+    "No script copies or restores the production database into another environment without masking",
+    "Non-production configuration does not point at production data stores"
+  ],
+  "pass_criteria": "The tree shows where non-production data comes from, and it is synthetic: seed scripts, factories, or fixtures with invented values; and no script, job, or document in the tree copies production data into a non-production environment unmasked.",
+  "fail_criteria": "A script, job, or document in the tree copies, dumps, or restores production data into a non-production environment without a masking or anonymisation step, or fixtures contain what is evidently real personal data.",
+  "inconclusive_when": "The tree has no seed data, fixtures, or environment tooling, so the origin of non-production data cannot be read.",
+  "applies_when": {
+    "any": [
+      "node",
+      "python",
+      "go"
+    ]
+  },
+  "when_not_applicable": "No supported application stack (Node.js, Python, Go) was detected.",
+  "collectors": [
+    {
+      "id": "seed_and_fixtures",
+      "type": "files",
+      "globs": [
+        "**/seed*",
+        "**/seeds/**",
+        "**/fixtures/**",
+        "**/factories/**",
+        "**/testdata/**",
+        "**/*.fixture.*",
+        "**/mock*/**"
+      ],
+      "max": 100
+    },
+    {
+      "id": "data_copy",
+      "type": "grep",
+      "globs": [
+        "**/*.{sh,sql,py,js,ts,yml,yaml,md}",
+        "Makefile",
+        "**/Makefile"
+      ],
+      "regex": "pg_dump|pg_restore|mysqldump|mongodump|restore.*(prod|production)|(prod|production).*(dump|snapshot|copy|clone|sync|restore)|snapshot_identifier|restore_to_point_in_time|anonymi[sz]e|mask|faker|scrub",
+      "max": 100
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC8.1"
+    ],
+    "iso27001_2022": [
+      "A.8.33",
+      "A.8.11"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC8.1": "The criterion's points of focus include protecting confidential and personal information during development and testing."
+    },
+    "iso27001_2022": {
+      "A.8.33": "Test information: information used for testing is selected and protected.",
+      "A.8.11": "Data masking: data is masked where real values are not needed."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks what data is used in test environments and how production data is kept out or masked.",
+  "remediation_hint": "Use synthetic seed data, and mask production data before any copy leaves production."
+}

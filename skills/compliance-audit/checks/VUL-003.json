@@ -1,0 +1,73 @@
+{
+  "id": "VUL-003",
+  "title": "Infrastructure code is scanned for misconfiguration",
+  "domain": "vulnerability-management",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "A CI job runs an infrastructure scanner (tfsec, Checkov, Trivy config, Terrascan, KICS)",
+    "The job runs for changes proposed to the default branch",
+    "The job can fail or uploads its results"
+  ],
+  "pass_criteria": "A CI workflow triggered for proposed changes runs a misconfiguration scanner over the infrastructure code, and the step fails on findings or uploads its results.",
+  "fail_criteria": "The tree contains infrastructure code and no CI job scans it for misconfiguration.",
+  "inconclusive_when": "Scanning is done by a platform outside the repository (for example a policy check in a managed Terraform service), which the tree references but does not configure.",
+  "applies_when": {
+    "any": [
+      "terraform"
+    ]
+  },
+  "when_not_applicable": "The repository contains no Terraform, so this setting cannot be read from source. CloudFormation, Pulumi, and Kubernetes manifests are not covered by this check yet.",
+  "collectors": [
+    {
+      "id": "iac_scanners",
+      "type": "grep",
+      "globs": [
+        ".github/workflows/*.{yml,yaml}",
+        ".gitlab-ci.yml",
+        ".circleci/config.yml",
+        "Jenkinsfile",
+        "azure-pipelines.yml",
+        "bitbucket-pipelines.yml",
+        ".pre-commit-config.yaml"
+      ],
+      "regex": "tfsec|checkov|trivy (config|fs|iac)|terrascan|kics|tflint|conftest|opa |sentinel|continue-on-error|\\|\\| true"
+    },
+    {
+      "id": "scanner_config",
+      "type": "files",
+      "globs": [
+        ".tfsec/**",
+        ".checkov.{yml,yaml}",
+        ".tflint.hcl",
+        "**/policy/**/*.rego",
+        ".trivyignore"
+      ]
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC7.1"
+    ],
+    "iso27001_2022": [
+      "A.8.9",
+      "A.8.8"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC7.1": "The criterion covers detecting changes to configurations that introduce new vulnerabilities."
+    },
+    "iso27001_2022": {
+      "A.8.9": "Configuration management: security configurations are defined and checked.",
+      "A.8.8": "Management of technical vulnerabilities: weaknesses in configuration are identified."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks how infrastructure configuration is checked against a baseline and for a sample of scan results.",
+  "remediation_hint": "Add an infrastructure scanner to the pull request workflow and let it fail on findings."
+}

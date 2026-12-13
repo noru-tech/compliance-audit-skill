@@ -13,20 +13,35 @@ const path = require('node:path');
 const util = require('./lib/util.cjs');
 const { frameworkControls } = require('./lib/run.cjs');
 
+/** @typedef {import('./lib/types').Plan} Plan */
+/** @typedef {import('./lib/types').PlanGroup} PlanGroup */
+/** @typedef {import('./lib/types').PlannedCheck} PlannedCheck */
+
 const WEB_FRAMEWORKS = {
   node: ['express', 'fastify', 'koa', '@hapi/hapi', '@nestjs/core', 'next', 'hono', 'restify'],
   python: ['django', 'fastapi', 'flask', 'starlette', 'aiohttp', 'tornado', 'falcon'],
   go: ['github.com/gin-gonic/gin', 'github.com/labstack/echo', 'github.com/go-chi/chi', 'github.com/gorilla/mux', 'github.com/gofiber/fiber', 'net/http'],
 };
 
+/**
+ * @param {string} repo
+ * @param {string} rel
+ * @returns {string}
+ */
 function readIfSmall(repo, rel) {
   const lines = util.readTextLines(path.join(repo, rel));
   return lines ? lines.join('\n') : '';
 }
 
+/**
+ * @param {string} repo
+ * @param {string[]} files
+ * @returns {string[]}
+ */
 function detectStack(repo, files) {
+  /** @type {Set<string>} */
   const tags = new Set();
-  const has = (globs) => util.matchGlobs(files, globs);
+  const has = (/** @type {string[]} */ globs) => util.matchGlobs(files, globs);
   const pkgs = has(['**/package.json']);
   const py = has(['**/requirements*.txt', '**/pyproject.toml', '**/setup.py', '**/Pipfile']);
   const gomods = has(['**/go.mod']);
@@ -64,13 +79,18 @@ function detectStack(repo, files) {
   return [...tags].sort();
 }
 
+/**
+ * @param {string} base
+ * @returns {string}
+ */
 function nextRunDir(base) {
   fs.mkdirSync(base, { recursive: true });
   const taken = fs
     .readdirSync(base)
     .map((name) => /^run-(\d+)$/.exec(name))
     .filter(Boolean)
-    .map((m) => Number(m[1]));
+    // filter(Boolean) dropped the names that did not match.
+    .map((m) => Number(/** @type {RegExpExecArray} */ (m)[1]));
   const n = (taken.length ? Math.max(...taken) : 0) + 1;
   const dir = path.join(base, `run-${n}`);
   fs.mkdirSync(dir);
@@ -87,7 +107,8 @@ function main() {
     'allow-in-repo': 'boolean',
   });
   if (!args.repo) util.fail('--repo <dir> is required');
-  const repo = fs.realpathSync(path.resolve(args.repo));
+  // util.fail exits, but TypeScript does not narrow after a call made through `util.`.
+  const repo = fs.realpathSync(path.resolve(/** @type {string} */ (args.repo)));
   const name = path.basename(repo);
   const base = path.resolve(args.out || path.join(os.homedir(), 'compliance-audit', name));
   if (!args['allow-in-repo'] && (base === repo || base.startsWith(repo + path.sep))) {
@@ -98,6 +119,7 @@ function main() {
   for (const id of frameworks) {
     if (!util.FRAMEWORK_IDS.includes(id)) util.fail(`unknown framework "${id}"; known: ${util.FRAMEWORK_IDS.join(', ')}`);
   }
+  /** @type {Plan['categories']} */
   const categories = {};
   for (const id of frameworks) {
     const fw = util.loadFramework(id);
@@ -114,24 +136,28 @@ function main() {
   const files = util.listFiles(repo);
   const stack = detectStack(repo, files);
 
+  /** @type {Plan['github']} */
   let github = { requested: false, repo: null };
   if (args.github) {
     const slug = args.github === 'auto' ? info.remote && `${info.remote.owner}/${info.remote.name}` : args.github;
     if (!slug || !/^[\w.-]+\/[\w.-]+$/.test(slug)) util.fail('--github needs owner/name, or "auto" with a github.com origin remote');
-    github = { requested: true, repo: slug };
+    // util.fail exits, but TypeScript does not narrow after a call made through `util.`.
+    github = { requested: true, repo: /** @type {string} */ (slug) };
   }
 
   const checks = util.loadChecks().map((check) => {
     const needs = check.applies_when && check.applies_when.any;
     const applicable = !needs || needs.some((tag) => stack.includes(tag));
-    return {
+    // The reason is null exactly when the check applies, which is what PlannedCheck says.
+    return /** @type {PlannedCheck} */ ({
       id: check.id,
       domain: check.domain,
       applicable,
       reason: applicable ? null : check.when_not_applicable || 'The check does not apply to the detected stack.',
-    };
+    });
   });
   // One reviewer per domain: checks of one domain read the same files.
+  /** @type {PlanGroup[]} */
   const groups = [];
   for (const check of checks.filter((c) => c.applicable)) {
     let group = groups.find((g) => g.id === check.domain);
@@ -141,6 +167,7 @@ function main() {
   const applicable = checks.filter((c) => c.applicable).length;
 
   const runDir = nextRunDir(base);
+  /** @type {Plan} */
   const plan = {
     schema_version: '0.1',
     skill_version: util.SKILL_VERSION,
@@ -184,7 +211,7 @@ if (require.main === module) {
   try {
     main();
   } catch (err) {
-    util.fail(err.message);
+    util.fail(/** @type {Error} */ (err).message);
   }
 }
 

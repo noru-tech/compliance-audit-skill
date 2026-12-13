@@ -18,7 +18,8 @@ test('every check file is well formed', () => {
   const dir = path.join(util.SKILL_DIR, 'checks');
   const ids = new Set();
   for (const file of fs.readdirSync(dir)) {
-    const check = util.readJson(path.join(dir, file));
+    // Read as `any`: this test is what checks the shape of a check file.
+    const check = /** @type {any} */ (util.readJson(path.join(dir, file)));
     assert.strictEqual(file, `${check.id}.json`, 'file name must be the check id');
     assert.match(check.id, /^[A-Z]{3}-\d{3}$/);
     assert.ok(!ids.has(check.id));
@@ -28,7 +29,7 @@ test('every check file is well formed', () => {
       assert.ok(typeof check[key] === 'string' && check[key].length > 10, `${check.id}: ${key}`);
     }
     assert.ok(Array.isArray(check.signals) && check.signals.length > 0);
-    assert.ok(check.provable_from.every((p) => ['repo', 'github_api'].includes(p)));
+    assert.ok(check.provable_from.every((/** @type {string} */ p) => ['repo', 'github_api'].includes(p)));
     for (const [fwId, controls] of Object.entries(check.mappings)) {
       assert.strictEqual(typeof check.mappings_confirmed[fwId], 'boolean', `${check.id}: mappings_confirmed.${fwId}`);
       // Every mapping states why the check is evidence for that control.
@@ -36,7 +37,7 @@ test('every check file is well formed', () => {
       for (const why of Object.values(check.mapping_basis[fwId])) assert.ok(why.length > 30);
     }
     if (check.applies_when) {
-      assert.ok(check.applies_when.any.every((t) => TAGS.includes(t)), `${check.id}: unknown stack tag`);
+      assert.ok(check.applies_when.any.every((/** @type {string} */ t) => TAGS.includes(t)), `${check.id}: unknown stack tag`);
       assert.ok(check.when_not_applicable, `${check.id}: needs when_not_applicable`);
     }
     assert.ok(check.collectors.length > 0);
@@ -45,7 +46,7 @@ test('every check file is well formed', () => {
       assert.ok(c.id && !collectorIds.has(c.id), `${check.id}: collector ids must be unique`);
       collectorIds.add(c.id);
       assert.ok(['files', 'grep', 'github_api'].includes(c.type));
-      if (c.type !== 'github_api') c.globs.forEach((g) => globToRegExp(g));
+      if (c.type !== 'github_api') c.globs.forEach((/** @type {string} */ g) => globToRegExp(g));
       if (c.type === 'grep') new RegExp(c.regex, c.flags || '');
       if (c.type === 'github_api') assert.ok(check.provable_from.includes('github_api'));
     }
@@ -66,6 +67,7 @@ test('every mapping names a control that the framework file lists', () => {
 
 // Number of controls per series, as verified against the published outlines
 // (see docs/framework-sources.md). A typo in a framework file fails here.
+/** @type {Record<string, Record<string, number>>} */
 const SERIES = {
   soc2: {
     CC1: 5, CC2: 3, CC3: 4, CC4: 2, CC5: 3, CC6: 8, CC7: 5, CC8: 1, CC9: 2, A1: 3, C1: 2, PI1: 5,
@@ -75,11 +77,13 @@ const SERIES = {
 };
 
 test('framework files are consistent', () => {
+  /** @type {Record<string, number>} */
   const expected = { soc2: 61, iso27001_2022: 93 };
   for (const fwId of util.FRAMEWORK_IDS) {
     const fw = util.loadFramework(fwId);
     const all = frameworkControls(fw, fw.categories.map((c) => c.id)).map((c) => c.id);
     assert.strictEqual(all.length, expected[fwId]);
+    /** @type {Record<string, number>} */
     const series = {};
     for (const id of all) {
       const key = id.replace(/\.\d+$/, '');
@@ -97,14 +101,14 @@ test('framework files are consistent', () => {
 });
 
 test('report-schema.json rejects a verdict outside the allowed set', () => {
-  const schema = util.readJson(path.join(util.SKILL_DIR, 'report-schema.json'));
+  const schema = /** @type {any} */ (util.readJson(path.join(util.SKILL_DIR, 'report-schema.json')));
   const errors = validate(schema.definitions.finding, { check_id: 'ACC-001', verdict: 'passed' }, schema);
   assert.ok(errors.some((e) => e.includes('$.verdict')));
   assert.ok(errors.some((e) => e.includes('missing "evidence"')));
 });
 
 test('globs', () => {
-  const m = (glob, p) => globToRegExp(glob).test(p);
+  const m = (/** @type {string} */ glob, /** @type {string} */ p) => globToRegExp(glob).test(p);
   assert.ok(m('**/*.tf', 'main.tf'));
   assert.ok(m('**/*.tf', 'infra/prod/main.tf'));
   assert.ok(!m('*.tf', 'infra/main.tf'));
@@ -112,4 +116,13 @@ test('globs', () => {
   assert.ok(!m('.github/workflows/*.{yml,yaml}', '.github/workflows/ci.json'));
   assert.ok(m('test/**', 'test/a/b.js'));
   assert.ok(!m('renovate.json', 'renovate_json'));
+});
+
+test('the README lists every check with its current mappings', () => {
+  const readme = fs.readFileSync(path.join(util.SKILL_DIR, '..', '..', 'README.md'), 'utf8');
+  const table = readme.slice(readme.indexOf('<!-- checks:start -->'), readme.indexOf('<!-- checks:end -->'));
+  for (const check of util.loadChecks()) {
+    const row = `| ${check.id} | ${check.title} | ${check.mappings.soc2.join(', ') || '-'} | ${check.mappings.iso27001_2022.join(', ') || '-'} |`;
+    assert.ok(table.includes(row), `README row for ${check.id} is missing or stale`);
+  }
 });

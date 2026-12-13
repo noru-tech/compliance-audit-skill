@@ -68,7 +68,7 @@
       "required": [
         "check_id", "title", "domain", "verdict", "decided_by", "mappings", "evidence", "rationale",
         "reviewer_verdict", "verifier_verdict", "verifier_rationale", "verifier_evidence",
-        "remediation", "auditor_note", "notes"
+        "remediation", "auditor_note", "notes", "gaps_considered", "mapping_basis", "mappings_confirmed"
       ],
       "additionalProperties": false,
       "properties": {

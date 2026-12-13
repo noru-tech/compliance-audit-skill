@@ -3,6 +3,12 @@
 // schema use (type, enum, const, required, properties, additionalProperties,
 // items, minItems, minLength, pattern, $ref to #/definitions).
 
+/** @typedef {import('./types').JsonSchema} JsonSchema */
+
+/**
+ * @param {unknown} value
+ * @returns {string}
+ */
 function typeOf(value) {
   if (value === null) return 'null';
   if (Array.isArray(value)) return 'array';
@@ -10,11 +16,24 @@ function typeOf(value) {
   return typeof value;
 }
 
+/**
+ * @param {string} type
+ * @param {unknown} value
+ * @returns {boolean}
+ */
 function typeMatches(type, value) {
   const actual = typeOf(value);
   return actual === type || (type === 'number' && actual === 'integer');
 }
 
+/**
+ * @param {JsonSchema} schema
+ * @param {unknown} value
+ * @param {JsonSchema} [root]
+ * @param {string} [at]
+ * @param {string[]} [errors]
+ * @returns {string[]} the errors found; empty when the value matches
+ */
 function validate(schema, value, root = schema, at = '$', errors = []) {
   if (schema.$ref) {
     const name = schema.$ref.replace('#/definitions/', '');
@@ -47,14 +66,16 @@ function validate(schema, value, root = schema, at = '$', errors = []) {
     if (schema.minItems !== undefined && value.length < schema.minItems) {
       errors.push(`${at}: needs at least ${schema.minItems} item(s)`);
     }
-    if (schema.items) value.forEach((v, i) => validate(schema.items, v, root, `${at}[${i}]`, errors));
+    if (schema.items) value.forEach((v, i) => validate(/** @type {JsonSchema} */ (schema.items), v, root, `${at}[${i}]`, errors));
   }
   if (typeOf(value) === 'object') {
+    // typeOf says "object" only for a non-null, non-array object.
+    const object = /** @type {Record<string, unknown>} */ (value);
     for (const key of schema.required || []) {
-      if (!(key in value)) errors.push(`${at}: missing "${key}"`);
+      if (!(key in object)) errors.push(`${at}: missing "${key}"`);
     }
     const props = schema.properties || {};
-    for (const [key, v] of Object.entries(value)) {
+    for (const [key, v] of Object.entries(object)) {
       if (props[key]) validate(props[key], v, root, `${at}.${key}`, errors);
       else if (schema.additionalProperties === false) errors.push(`${at}: unexpected "${key}"`);
       else if (typeof schema.additionalProperties === 'object') {

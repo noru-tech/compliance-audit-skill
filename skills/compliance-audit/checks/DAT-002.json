@@ -1,0 +1,75 @@
+{
+  "id": "DAT-002",
+  "title": "Retention limits are enforced on stored data",
+  "domain": "data-lifecycle",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Buckets and log stores have lifecycle or expiration rules",
+    "Tables with expiring data have a time-to-live or a scheduled clean-up job",
+    "Retention periods are set in code, not left unlimited by default"
+  ],
+  "pass_criteria": "The tree shows that data with a limited useful life is removed on a schedule: a lifecycle or expiration rule on each bucket that holds such data, a time-to-live setting, or a scheduled clean-up job in the application.",
+  "fail_criteria": "The tree declares stores that accumulate personal or confidential data (uploads, exports, sessions, logs) and defines no lifecycle rule, time-to-live, or clean-up job for any of them.",
+  "inconclusive_when": "The tree does not show what the stored data is, so whether a limit is needed cannot be settled; or retention is evidently enforced by another system.",
+  "applies_when": {
+    "any": [
+      "terraform",
+      "web_service"
+    ]
+  },
+  "when_not_applicable": "No infrastructure code and no web service were detected, so there is no stored data for this check to read about.",
+  "collectors": [
+    {
+      "id": "lifecycle_rules",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "aws_s3_bucket_lifecycle_configuration|lifecycle_rule|expiration|noncurrent_version_expiration|ttl\\s*\\{|time_to_live|retention_in_days|retention_policy|delete_after"
+    },
+    {
+      "id": "cleanup_jobs",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go",
+        ".github/workflows/*.{yml,yaml}",
+        ".gitlab-ci.yml",
+        ".circleci/config.yml",
+        "Jenkinsfile",
+        "azure-pipelines.yml",
+        "bitbucket-pipelines.yml",
+        "**/*.sql"
+      ],
+      "regex": "cron|schedule|retention|expire|expires_at|cleanup|clean_up|purge|prune|ttl|older than|INTERVAL",
+      "max": 150
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "C1.2",
+      "P4.2"
+    ],
+    "iso27001_2022": [
+      "A.8.10"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "C1.2": "The criterion covers disposing of confidential information once it is no longer needed.",
+      "P4.2": "The criterion covers retaining personal information only as long as its purpose requires."
+    },
+    "iso27001_2022": {
+      "A.8.10": "Information deletion: information is not kept longer than required."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks for the retention schedule and for the settings or jobs that enforce it.",
+  "remediation_hint": "Add lifecycle or time-to-live rules to stores that hold data with a limited useful life."
+}

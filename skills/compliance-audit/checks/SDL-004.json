@@ -1,0 +1,85 @@
+{
+  "id": "SDL-004",
+  "title": "Request input is validated at the API boundary",
+  "domain": "secure-development",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "Handlers that accept a body, query, or path parameters validate them against a schema or explicit rules before use",
+    "Validation is applied to every state-changing route, not a sample",
+    "Invalid input is rejected with an error and is not passed on"
+  ],
+  "pass_criteria": "Every route that accepts client input and changes state validates that input before using it: a schema library (zod, joi, yup, ajv, class-validator, pydantic, marshmallow, a Go validator) or explicit type and range checks that reject invalid input. Trace each state-changing handler.",
+  "fail_criteria": "At least one state-changing route passes client input to business logic, a query, or storage without validating its type and shape.",
+  "inconclusive_when": "Validation happens in a layer that is not in the repository (an API gateway with request models), or handlers are generated in a way that cannot be read from source.",
+  "applies_when": {
+    "any": [
+      "web_service"
+    ]
+  },
+  "when_not_applicable": "No web framework was detected in the dependency manifests, so there is no application code for this check to read.",
+  "collectors": [
+    {
+      "id": "state_changing_routes",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "\\.(post|put|patch|delete)\\(|@(app|router|api)\\.(post|put|patch|delete)\\(|methods=\\[|http\\.Method(Post|Put|Patch|Delete)|\\.(POST|PUT|PATCH|DELETE)\\(",
+      "max": 200
+    },
+    {
+      "id": "validation",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go",
+        "**/package.json",
+        "**/requirements*.txt",
+        "**/pyproject.toml",
+        "**/go.mod"
+      ],
+      "regex": "\\b(zod|joi|yup|ajv|class-validator|express-validator|pydantic|marshmallow|cerberus|go-playground/validator|ozzo-validation)\\b|BaseModel|\\.safeParse\\(|\\.validate\\(|typeof .* !==|Number\\.isInteger",
+      "max": 200
+    },
+    {
+      "id": "raw_input_use",
+      "type": "grep",
+      "globs": [
+        "**/*.{js,cjs,mjs,ts,tsx}",
+        "**/*.py",
+        "**/*.go"
+      ],
+      "regex": "req\\.(body|query|params)|request\\.(json|form|args|data|POST|GET)|c\\.(Bind|ShouldBind|Param|Query)|r\\.(FormValue|URL\\.Query)",
+      "max": 200
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "PI1.2"
+    ],
+    "iso27001_2022": [
+      "A.8.28",
+      "A.8.26"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "PI1.2": "The criterion covers controls over system inputs, including their completeness and accuracy."
+    },
+    "iso27001_2022": {
+      "A.8.28": "Secure coding: input is validated before it is used.",
+      "A.8.26": "Application security requirements: the application enforces its input requirements."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks how the application protects against malformed and malicious input, and reviews the secure coding standard and a penetration test report.",
+  "remediation_hint": "Validate the body, query and path parameters of every state-changing route against a schema and reject what does not match."
+}

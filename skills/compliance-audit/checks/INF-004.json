@@ -1,0 +1,63 @@
+{
+  "id": "INF-004",
+  "title": "Infrastructure state is stored remotely, encrypted and locked",
+  "domain": "infrastructure",
+  "provable_from": [
+    "repo"
+  ],
+  "signals": [
+    "A remote backend is configured for Terraform state",
+    "The backend encrypts the state and supports locking",
+    "No state file is committed to the repository"
+  ],
+  "pass_criteria": "The Terraform configuration declares a remote backend with encryption (and locking where the backend needs it to be configured), and no state file is committed.",
+  "fail_criteria": "A state file is committed to the repository, or a remote backend is declared with encryption explicitly disabled.",
+  "inconclusive_when": "No backend is declared in the tree (state location is supplied at run time by a wrapper or a managed service), and no state file is committed.",
+  "applies_when": {
+    "any": [
+      "terraform"
+    ]
+  },
+  "when_not_applicable": "The repository contains no Terraform, so this setting cannot be read from source. CloudFormation, Pulumi, and Kubernetes manifests are not covered by this check yet.",
+  "collectors": [
+    {
+      "id": "backend",
+      "type": "grep",
+      "globs": [
+        "**/*.tf"
+      ],
+      "regex": "backend\\s+\\\"|encrypt\\s*=|dynamodb_table|use_lockfile|kms_key_id|cloud\\s*\\{|organization\\s*="
+    },
+    {
+      "id": "state_files",
+      "type": "files",
+      "globs": [
+        "**/*.tfstate",
+        "**/*.tfstate.backup",
+        "**/.terraform/**"
+      ]
+    }
+  ],
+  "mappings": {
+    "soc2": [
+      "CC6.1"
+    ],
+    "iso27001_2022": [
+      "A.8.9"
+    ]
+  },
+  "mapping_basis": {
+    "soc2": {
+      "CC6.1": "The criterion covers protecting information assets; infrastructure state holds resource details and often secrets."
+    },
+    "iso27001_2022": {
+      "A.8.9": "Configuration management: configuration records are stored and protected from unauthorized change."
+    }
+  },
+  "mappings_confirmed": {
+    "soc2": true,
+    "iso27001_2022": false
+  },
+  "auditor_note": "An auditor typically asks where infrastructure state is kept and who can read or change it.",
+  "remediation_hint": "Declare a remote backend with encryption and locking, and remove any committed state file."
+}
