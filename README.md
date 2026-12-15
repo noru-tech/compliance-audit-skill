@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./docs/assets/compliance-audit-skill-logo.png" alt="compliance-audit-skill logo" width="480">
+</p>
+
 # compliance-audit
 
 A coding-agent skill that audits a repository against SOC 2 and ISO/IEC 27001:2022, and on request the FedRAMP 20x Key Security Indicators, and reports, control by control, what the code itself proves. Every verdict cites files and lines. A script checks each citation against the working tree, and a second agent that took no part in the review tries to disprove the verdict before it reaches the report.
